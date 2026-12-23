@@ -46,7 +46,7 @@ const Gravure = (() => {
     f(c);
   }
   // Fond d'un bandeau : le dessin est à droite sur grand écran, en bas sur téléphone
-  const fond = (cv, id, part) => { cv._o?.disconnect(); const d = () => { const m = innerWidth < 761; dessine(cv, id, m ? { k: (W, H) => 118, cx: W => W / 2, cy: (W, H) => H - 125, a: 1.1 } : part ? { k: (W, H) => H * .46, cx: W => W * .6, a: .8 } : { k: (W, H) => H * .56, cx: (W, H) => W - Math.max(W * .06, (W - 1220) / 2) - H * .62, a: 1.1 }); }; cv._o = new ResizeObserver(d); cv._o.observe(cv); };
+  const fond = (cv, id, part) => { cv._o?.disconnect(); const d = () => { const m = innerWidth < 761; dessine(cv, id, m ? { k: (W, H) => 84, cx: W => W / 2, cy: (W, H) => H - 92, a: 1.1 } : part ? { k: (W, H) => H * .46, cx: W => W * .6, a: .8 } : { k: (W, H) => H * .56, cx: (W, H) => W - Math.max(W * .06, (W - 1220) / 2) - H * .62, a: 1.1 }); }; cv._o = new ResizeObserver(d); cv._o.observe(cv); };
   const vignette = cv => dessine(cv, cv.dataset.art, { a: 1.25, w: .75, k: (W, H) => H * .44, leger: 1 });
   return { dessine, fond, vignette, ids: Object.keys(A) };
 })();

@@ -79,7 +79,7 @@ if ($('ber')) trace($('ber'), { nom: 'La fonction |2x − 1| et son polynôme de
 /* Exercices : filtre par difficulté, corrigés mis en forme à l'ouverture */
 // Une formule en ligne plus large que l'écran défile seule
 const large = z => z.querySelectorAll('.katex').forEach(k => { const b = k.closest('p,li,td,div').clientWidth; if (!k.closest('.katex-display') && [...k.querySelectorAll('.base')].some(x => x.offsetWidth > b)) k.classList.add('large'); });
-const tex = s => s.replace(/\\\((.*?)\\\)|\\\[(.*?)\\\]/gs, (m, a, b) => katex.renderToString((a ?? b).replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { displayMode: b !== undefined, throwOnError: false, strict: false }));
+const tex = s => s.replace(/\\\((.*?)\\\)([.,;)]+|(?:&nbsp;|\u00a0| )[;:?!](?=\s|<|$))?|\\\[(.*?)\\\]/gs, (m, a, f, b) => { const h = katex.renderToString((a ?? b).replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { displayMode: b !== undefined, throwOnError: false, strict: false }); return f ? `<span class="nb">${h}${f.replace(/^ /, '&nbsp;')}</span>` : h; });
 if ($('the')) {
   const E = [...document.querySelectorAll('.ex')], vu = $('vide');
   $('thf').hidden = false; $('thf').onclick = e => {

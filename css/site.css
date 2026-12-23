@@ -73,3 +73,14 @@ footer{border-top:1px solid var(--enc);font-size:15px;color:var(--gris)}footer .
 /* le texte des bandeaux ne croise plus la gravure ; listes de formules aérées */
 @media(min-width:761px){.band:has(.ent)>canvas{-webkit-mask-image:linear-gradient(to right,transparent 48%,#000 68%);mask-image:linear-gradient(to right,transparent 48%,#000 68%)}}
 li:has(>.katex .mfrac),li:has(>p>.katex .mfrac){margin-block:14px!important}
+/* confort de lecture : formules, titres d'exercices, accueil, téléphone */
+.cx .katex{font-size:1.2em}.exc>.m{font-size:20px}.cx .exc>.m .katex,.cx .exc details .m .katex{font-size:1.21em}
+.ex{padding-block:34px}.ex h3{font-size:25px}.et{font-size:19px}.exc+.exc{padding-top:22px}.exc{padding-bottom:20px}summary{font-size:19px;padding-block:4px}
+.lis>*{min-height:70px}.lis h3{font-size:24px}.lis .m{font-size:20px}.th .m{font-size:17px}
+.portes a>span{font-size:20px}.portes .m{color:#f0ede4}.tit .g,.tit .fil{color:#d5dde6}.nuit .g{color:#d5dde6}
+nav>ul>li>a{font-size:19px}nav>ul>li>a[aria-current]{box-shadow:inset 0 -4px var(--gren)}
+@media(max-width:860px){nav>ul>li>a{font-size:22px}nav>ul>li>a[aria-current]{box-shadow:none}}
+@media(max-width:760px){.portes a>span{font-size:18px}.lis h3{font-size:22px}.lis .m{font-size:18px}.cx .katex{font-size:1.14em}.tit{padding-block:18px 190px;min-height:0}.tit .g{margin-top:10px}.tit .m{margin-top:12px}.band>canvas{-webkit-mask-image:linear-gradient(to bottom,transparent calc(100% - 200px),#000 calc(100% - 150px));mask-image:linear-gradient(to bottom,transparent calc(100% - 200px),#000 calc(100% - 150px))}.band+.pg{padding-top:20px}}
+@media(max-width:380px){.th .m{font-size:15px}}
+/* une formule dans le texte passe entière à la ligne suivante plutôt que d'être coupée */
+.cx :not(.katex-display)>.katex{display:inline-block;max-width:100%;text-indent:0;white-space:normal}.nb{white-space:nowrap}
