@@ -67,3 +67,9 @@ footer{border-top:1px solid var(--enc);font-size:15px;color:var(--gris)}footer .
 .feu{margin-top:60px}.feu .g{margin:10px 0 20px}.feu img{display:block;width:100%;max-width:920px;height:auto;margin:0 auto 18px;border:1px solid var(--fil)}
 .plan{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--enc);counter-reset:p}.plan li{padding:14px 0;border-bottom:1px solid var(--fil);display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 0}.plan li::before{counter-increment:p;content:counter(p,upper-roman);font:400 23px/1.25 var(--t);color:var(--gren)}.plan p{grid-column:2}
 .m .katex,.ph .katex{white-space:nowrap}.ph{line-height:1.75;max-width:none!important}.nom{display:inline-flex;align-items:center;gap:12px}.nom img{display:block}
+
+/* la légende du portrait reste lisible sur la gravure */
+.band .ent figure{background:var(--nuit)}.band .ent figcaption{margin-top:0;padding-top:8px;color:#d5dde6}
+/* le texte des bandeaux ne croise plus la gravure ; listes de formules aérées */
+@media(min-width:761px){.band:has(.ent)>canvas{-webkit-mask-image:linear-gradient(to right,transparent 48%,#000 68%);mask-image:linear-gradient(to right,transparent 48%,#000 68%)}}
+li:has(>.katex .mfrac),li:has(>p>.katex .mfrac){margin-block:14px!important}
