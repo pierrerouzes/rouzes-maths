@@ -59,6 +59,10 @@ footer{border-top:1px solid var(--enc);font-size:15px;color:var(--gris)}footer .
 .portes .m{min-height:78px}@media(max-width:760px){.portes .m{min-height:0}.portes a::after{background:linear-gradient(to right,#0e1b2e 45%,#13233ab3 64%,#13233a00)}}
 .band.part p{max-width:27em}@media(min-width:761px){.tit .g{max-width:50%}.band>canvas{-webkit-mask-image:linear-gradient(to right,transparent 40%,#000 66%);mask-image:linear-gradient(to right,transparent 40%,#000 66%)}.band.part>canvas{-webkit-mask-image:linear-gradient(to right,transparent 42%,#000c 62%);mask-image:linear-gradient(to right,transparent 42%,#000c 62%)}}
 .num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:4px 24px}
+/* Planches de calcul CPGE */
+.calc .cons{font-size:21px;margin-top:12px}.calc .ex{grid-template-columns:136px minmax(0,1fr);padding-block:24px}.calc .ex>div:first-child{display:flex;gap:14px;align-items:baseline;white-space:nowrap}.calc p .katex .base{margin-block:.2em}.calc .co p{line-height:2.1}@media(max-width:760px){.calc .ex{grid-template-columns:minmax(0,1fr)}.calc .co p{line-height:1.9}.cx.calc .katex{font-size:1.02em}.calc p{overflow-x:auto;overflow-y:hidden;padding-block:3px}}
+@media(max-width:480px){.suite[aria-label="Autres planches"]{grid-template-columns:minmax(0,1fr)}}
+
 /* version en ligne */
 .saut{position:absolute;left:-999px;top:0;z-index:20;background:#fff;padding:10px 16px}.saut:focus{left:8px;top:8px}
 #cth a{font:400 21px var(--t);padding:9px 0;border-bottom:2px solid transparent;color:var(--gris);text-decoration:none}#cth [aria-current]{color:var(--enc);border-color:var(--gren)}
