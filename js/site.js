@@ -91,6 +91,10 @@ if ($('the')) {
   $('the').addEventListener('toggle', e => met(e.target), true); large($('the')); document.fonts?.ready.then(() => large($('the')));
 }
 
+/* Chapitres de lycée : mêmes formules larges, à l'ouverture de la page puis à celle d'un corrigé */
+const chap = $('essentiel')?.parentElement;
+if (chap) { large(chap); document.fonts?.ready.then(() => large(chap)); chap.addEventListener('toggle', e => { if (e.target.open) large(e.target); }, true); }
+
 /* Entraînement au calcul */
 if ($('sea')) {
   const fe = Site.figure($('fe'), 'ell', { nu: 1, fixe: 1, v: 1.6 }), ni = +(location.hash.match(/^#niveau-([0-3])$/)?.[1] ?? 1);
