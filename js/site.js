@@ -82,15 +82,21 @@ const large = z => z.querySelectorAll('.katex').forEach(k => { const b = k.close
 { const z = document.querySelector('.dvt'); if (z) { large(z); document.fonts?.ready.then(() => large(z)); } }
 const tex = s => s.replace(/\\\((.*?)\\\)([.,;)]+|(?:&nbsp;|\u00a0| )[;:?!](?=\s|<|$))?|\\\[(.*?)\\\]/gs, (m, a, f, b) => { const h = katex.renderToString((a ?? b).replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { displayMode: b !== undefined, throwOnError: false, strict: false }); return f ? `<span class="nb">${h}${f.replace(/^ /, '&nbsp;')}</span>` : h; });
 if ($('the')) {
-  const E = [...document.querySelectorAll('.ex')], vu = $('vide');
+  const E = [...document.querySelectorAll('.ex')];
   $('thf').hidden = false; $('thf').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset.d;
     $('thf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); E.forEach(x => x.hidden = d !== '0' && x.dataset.d !== d);
-    document.querySelectorAll('#the>section').forEach(s => s.hidden = !s.querySelector('.ex:not([hidden])')); vu.hidden = E.some(x => !x.hidden); large($('the'));
+    document.querySelectorAll('#the>section').forEach(s => s.hidden = !s.querySelector('.ex:not([hidden])')); document.querySelectorAll('.som a').forEach(a => a.parentElement.hidden = $(a.hash.slice(1)).hidden); large($('the'));
+    const h = $('the').getBoundingClientRect().top; if (h < 0) scrollTo({ top: scrollY + h - 70 });
   };
   const met = d => { const z = d.querySelector('.co'); if (d.open && !z.dataset.fait) { z.dataset.fait = 1; z.innerHTML = tex(z.innerHTML); large(z); } };
   $('the').addEventListener('toggle', e => met(e.target), true); large($('the')); document.fonts?.ready.then(() => large($('the')));
 }
+
+/* Sommaire : la partie en cours de lecture est marquée */
+{ const A = [...document.querySelectorAll('.som a')], C = A.map(a => $(decodeURIComponent(a.hash.slice(1)))); let at = 0;
+  const ou = () => { at = 0; let k = -1; C.forEach((c, i) => { if (c && c.offsetParent && c.getBoundingClientRect().top < innerHeight * .3) k = i; }); A.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  if (A.length) { addEventListener('scroll', () => { if (!at) at = requestAnimationFrame(ou); }, { passive: true }); ou(); } }
 
 /* Chapitres de lycée : mêmes formules larges, à l'ouverture de la page puis à celle d'un corrigé */
 const chap = $('essentiel')?.parentElement;
