@@ -1,0 +1,265 @@
+/* Styles communs aux six simulations.
+   Toutes les règles sont limitées aux conteneurs .sim. */
+
+.sim {
+  min-width: 0;
+  color: var(--enc);
+}
+
+/* Commandes */
+
+.sim .sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
+  gap: .55rem 1rem;
+  margin: 0 0 .75rem;
+  min-width: 0;
+}
+
+.sim .sim-controls label {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) minmax(0, 4.7rem);
+  gap: .5rem;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.sim .sim-controls .sim-choice {
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+}
+
+.sim .sim-controls label > i,
+.sim .sim-controls label > span {
+  overflow-wrap: anywhere;
+}
+
+.sim .sim-controls input,
+.sim .sim-controls select,
+.sim .sim-controls button,
+.sim .sim-controls output {
+  box-sizing: border-box;
+  min-width: 0;
+  font: inherit;
+  font-size: max(15px, 1em);
+}
+
+.sim .sim-controls input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--gren);
+}
+
+.sim .sim-controls output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sim .sim-controls select {
+  color: var(--enc);
+  background: var(--pap);
+  border: 1px solid var(--fil);
+  border-radius: 0;
+  box-shadow: none;
+  padding: .35rem .5rem;
+}
+
+.sim .sim-controls select {
+  width: 100%;
+}
+
+
+.sim .sim-controls button:disabled {
+  color: var(--gris);
+  cursor: default;
+  opacity: .7;
+}
+
+.sim .sim-controls input:focus-visible,
+.sim .sim-controls select:focus-visible,
+.sim .sim-controls button:focus-visible {
+  outline: 2px solid var(--gren);
+  outline-offset: 2px;
+}
+
+.sim .sim-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  grid-column: 1 / -1;
+}
+
+.sim .sim-note {
+  grid-column: 1 / -1;
+  color: var(--gris);
+  margin: 0;
+}
+
+/* Conteneur SVG et textes */
+
+.sim .sim-frame {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.sim .sim-svg {
+  display: block;
+  width: 100%;
+  height: 340px;
+  background: var(--pap);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.sim .sim-svg text {
+  stroke: none;
+  font-size: 15px;
+  fill: var(--enc);
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.sim .sim-svg .sim-tick {
+  fill: var(--gris);
+}
+
+.sim .sim-svg .sim-text-important {
+  fill: var(--gren);
+  font-weight: bold;
+}
+
+/* Repères */
+
+.sim .sim-grid {
+  stroke: var(--fil);
+  stroke-width: 1;
+}
+
+.sim .sim-border {
+  fill: none;
+  stroke: var(--fil);
+  stroke-width: 1;
+}
+
+.sim .sim-axis {
+  stroke: var(--gris);
+  stroke-width: 1.2;
+}
+
+/* Courbes, droites, tangentes */
+
+.sim .sim-curve,
+.sim .sim-dashed,
+.sim .sim-step,
+.sim .sim-important-line {
+  fill: none;
+  stroke: var(--bleu);
+  stroke-width: 2;
+}
+
+.sim .sim-dashed {
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+
+.sim .sim-step {
+  stroke: var(--gris);
+  stroke-width: 1.2;
+}
+
+.sim .sim-important-line {
+  stroke: var(--gren);
+  stroke-width: 2.2;
+}
+
+/* Points */
+
+.sim .sim-point {
+  fill: var(--bleu);
+  stroke: var(--pap);
+  stroke-width: 1;
+}
+
+.sim .sim-point-important {
+  fill: var(--gren);
+  stroke: var(--pap);
+  stroke-width: 1.5;
+}
+
+.sim .sim-open {
+  fill: var(--pap);
+  stroke: var(--bleu);
+  stroke-width: 1.5;
+}
+
+/* Histogrammes et barres proportionnelles */
+
+.sim .sim-bar {
+  fill: var(--bleu);
+}
+
+.sim .sim-bar-important {
+  fill: var(--gren);
+}
+
+.sim .sim-bar-muted {
+  fill: var(--gris);
+}
+
+.sim .sim-track {
+  fill: var(--voile);
+  stroke: var(--fil);
+  stroke-width: 1;
+}
+
+/* Bande de convergence et polygone de Jensen */
+
+.sim .sim-band {
+  fill: var(--voile);
+  opacity: .75;
+}
+
+.sim .sim-limit-edge {
+  stroke: var(--bleu);
+  stroke-width: 5;
+  opacity: .6;
+}
+
+.sim .sim-polygon {
+  fill: var(--voile);
+  stroke: var(--bleu);
+  stroke-width: 1.2;
+}
+
+/* Saisie au pointeur : zone de diamètre 30 px.
+   Le défilement tactile n'est bloqué que sur ces zones. */
+
+.sim .sim-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sim .sim-hit:active {
+  cursor: grabbing;
+}
+
+/* Résultats accessibles sous la figure */
+
+.sim .dit {
+  margin: .65rem 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: max(15px, 1em);
+  font-variant-numeric: tabular-nums;
+}
+/* Place dans la page */
+.simu{border-top:1px solid var(--fil);margin-top:56px;padding-top:36px;scroll-margin-top:80px}.simu>h2{margin-top:0}.simu>p{max-width:44em;margin:14px 0 24px}.simu .qs{max-width:44em;margin-top:28px}.simu .qs p,.simu>p{font-size:inherit}
+@media print{.simu .sim,.simu details{display:none}}
+[data-simulation="jensen"] .sim-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))!important}[data-simulation="jensen"] .sim-choice{grid-column:1/-1;max-width:400px}

@@ -98,7 +98,7 @@ if ($('the')) {
     const b = e.target.closest('button'); if (!b) return; if (b.dataset.an) an = an === b.dataset.an ? '' : b.dataset.an; else d = b.dataset.d;
     $('thf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.an ? x.dataset.an === an : x.dataset.d === d)); E.forEach(x => x.hidden = (d !== '0' && x.dataset.d !== d) || (an !== '' && x.dataset.an !== an));
     let v = $('rien'); if (!v) { v = document.createElement('p'); v.id = 'rien'; v.className = 'g'; v.setAttribute('role', 'status'); $('the').prepend(v); } v.textContent = E.every(x => x.hidden) ? 'Aucun exercice pour ce choix.' : '';
-    document.querySelectorAll('#the>section').forEach(s => s.hidden = !s.querySelector('.ex:not([hidden])')); document.querySelectorAll('.som a').forEach(a => a.parentElement.hidden = $(a.hash.slice(1)).hidden); large($('the'));
+    document.querySelectorAll('#the>section:not(.simu)').forEach(s => s.hidden = !s.querySelector('.ex:not([hidden])')); document.querySelectorAll('.som a').forEach(a => a.parentElement.hidden = $(a.hash.slice(1)).hidden); large($('the'));
     const h = $('the').getBoundingClientRect().top; if (h < 0) scrollTo({ top: scrollY + h - 120 });
   };
   const met = d => { const z = d.querySelector('.co'); if (d.open && !z.dataset.fait) { z.dataset.fait = 1; z.innerHTML = tex(z.innerHTML); large(z); } };

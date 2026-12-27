@@ -9,3 +9,6 @@
 .dvt .katex{position:relative}
 @media(max-width:760px){.en{padding-left:14px}.ds{overflow-x:auto}}
 .tb .katex{white-space:nowrap!important;max-width:none!important}
+
+/* développements par leçon */
+.lec{margin:18px 0 0}.lec dt{border-top:1px solid var(--fil);padding-top:16px;margin-top:16px;scroll-margin-top:90px;line-height:1.45}.lec dt b{color:var(--gren);margin-right:.5em}.lec dd{margin:6px 0 0 2.9em;display:flex;flex-wrap:wrap;gap:4px 22px}.lec dd a{padding:4px 0}.lec dd span{color:var(--gris);font-style:italic}.lec dt:target{background:rgba(0,0,0,.05)}@media(max-width:600px){.lec dd{margin-left:0;flex-direction:column}}
