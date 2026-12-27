@@ -8,12 +8,13 @@ function toile(cv, f) {
   new ResizeObserver(go).observe(cv); return go;
 }
 // Boutons d'une figure ; pas() avance l'animation et renvoie false quand elle est finie
-function figure(id, { pas, dessine, actions = {}, choix }) {
+function figure(id, { pas, dessine, actions = {}, choix, fini }) {
   const z = $(id); if (!z) return; const cv = z.querySelector('canvas'), go = z.querySelector('[data-a="go"]'), dit = z.querySelector('.dit'); let rq = 0;
   const peint = toile(cv, (c, W, H) => { const t = dessine(c, W, H); if (t !== undefined) Formules.ecrit(dit, t); });
   const stop = () => { cancelAnimationFrame(rq); rq = 0; go.textContent = 'Lancer'; }, tour = () => { if (!cv.clientWidth) return stop(); const suite = pas(cv.clientWidth, cv.clientHeight); peint(); if (suite === false) stop(); else rq = requestAnimationFrame(tour); };
   const lance = () => { go.textContent = 'Pause'; rq = requestAnimationFrame(tour); };
-  go.onclick = () => rq ? stop() : lance();
+  // Une figure terminée repart du début quand on la relance
+  go.onclick = () => { if (rq) return stop(); if (actions.raz && fini?.(cv.clientWidth, cv.clientHeight)) actions.raz(cv.clientWidth, cv.clientHeight); lance(); };
   for (const [a, f] of Object.entries(actions)) z.querySelector(`[data-a="${a}"]`).onclick = e => { if (f(cv.clientWidth, cv.clientHeight, e.currentTarget) === 'stop') stop(); peint(); };
   const g = z.querySelector('[data-choix]'); if (g) g.onclick = e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); stop(); choix(b.dataset.v, cv.clientWidth, cv.clientHeight); peint(); };
   z.querySelectorAll('input').forEach(r => { const o = r.closest('label').querySelector('output'), m = () => { Formules.note(o, r.dataset.txt || r.value.replace('.', ',')); }; r.addEventListener('input', () => { r.oninput2 && r.oninput2(); m(); peint(); }); r.maj = m; m(); });
@@ -39,7 +40,7 @@ if ($('p-fourmi')) {
   const NEUF = ['-2,1', '2,7', '3,4', '3,14', '4,4', '4,7', '4,11', '5,5', '5,8']; let N, x, y, dx, dy, n, neuf = false, m = 0; const raz = () => { N = new Set(neuf ? NEUF : []); m = 14; x = y = n = 0; dx = 0; dy = 1; }, un = () => { const k = x + ',' + y; if (N.has(k)) { [dx, dy] = [-dy, dx]; N.delete(k); } else { [dx, dy] = [dy, -dx]; N.add(k); } x += dx; y += dy; n++; m = Math.max(m, Math.abs(x), Math.abs(y)); };
   const fin = () => neuf ? 100000 : 11000, t = (W, H) => neuf ? Math.min(W, H) / (2 * m + 6) : Math.min(W / 76, H / 50), hors = (W, H) => { if (neuf) return n >= 1e6; const u = t(W, H); return Math.abs(x) * u > W / 2 + 2 * u || Math.abs(y) * u > H / 2 + 2 * u; }, r = $('p-fourmi-v'), VIT = [1, 5, 25, 100, 400]; let im = 0;
   raz(); while (n < fin()) un(); r.dataset.txt = '×25';
-  const F = figure('p-fourmi', { pas: (W, H) => { const v = +r.value; if (v === 0 && ++im % 6) return; for (let i = 0; i < VIT[v]; i++) { if (hors(W, H)) return false; un(); } }, actions: { fin: () => { raz(); while (n < fin()) un(); return 'stop'; }, raz: () => { raz(); return 'stop'; } },
+  const F = figure('p-fourmi', { fini: hors, pas: (W, H) => { const v = +r.value; if (v === 0 && ++im % 6) return; for (let i = 0; i < VIT[v]; i++) { if (hors(W, H)) return false; un(); } }, actions: { fin: () => { raz(); while (n < fin()) un(); return 'stop'; }, raz: () => { raz(); return 'stop'; } },
     choix: v => { neuf = v === '9'; $('p-fourmi').querySelector('[data-a="fin"]').textContent = `Aller à ${nb(fin())} pas`; raz(); while (n < fin()) un(); },
     dessine: (c, W, H) => { const u = t(W, H), X = a => W / 2 + (a + (neuf ? 0 : 4)) * u, Y = b => H / 2 - b * u; c.fillStyle = NUIT; N.forEach(q => { const [a, b] = q.split(',').map(Number); c.fillRect(X(a) - u / 2, Y(b) - u / 2, u + .3, u + .3); }); c.fillStyle = GREN; c.beginPath(); c.arc(X(x), Y(y), Math.max(3, u * .6), 0, 7); c.fill(); return `$${nb(n)}$ pas, $${nb(N.size)}$ cases noires. La fourmi est le point grenat.`; } });
   r.oninput2 = () => { r.dataset.txt = '×' + VIT[+r.value]; };
@@ -51,7 +52,7 @@ if ($('p-ulam')) {
   let mode = '1', gros = false, m = 0, H0 = new Uint8Array(MAX + 60), pret = false; const pos = [[0, 0]]; { let x = 0, y = 0, dx = 1, dy = 0, l = 1; while (pos.length < MAX) { for (let k = 0; k < 2; k++) { for (let i = 0; i < l; i++) { x += dx; y += dy; pos.push([x, y]); } [dx, dy] = [-dy, dx]; } l++; } }
   const tirage = () => { for (let n = 3; n < H0.length; n += 2) H0[n] = al() < 2 / Math.log(n) ? 1 : 0; }; tirage();
   const taille = W => gros ? Math.max(30, W / 26) : Math.max(3.5, W / 210), total = (W, H) => Math.min(MAX, (2 * Math.ceil(Math.max(W, H) / 2 / taille(W)) + 1) ** 2);
-  figure('p-ulam', { pas: (W, H) => { m = Math.min(total(W, H), m + (gros ? .25 : 1 + m / 45)); return m < total(W, H); }, choix: (v, W, H) => { mode = v; if (v === 'h') tirage(); m = total(W, H); },
+  figure('p-ulam', { fini: (W, H) => m >= total(W, H), pas: (W, H) => { m = Math.min(total(W, H), m + (gros ? .25 : 1 + m / 45)); return m < total(W, H); }, choix: (v, W, H) => { mode = v; if (v === 'h') tirage(); m = total(W, H); },
     actions: { fin: (W, H) => { m = total(W, H); return 'stop'; }, raz: () => { m = 1; return 'stop'; }, nb: (W, H, b) => { gros = !gros; b.textContent = gros ? 'Voir de loin' : 'Voir les nombres'; m = total(W, H); return 'stop'; } },
     dessine: (c, W, H) => { if (!pret) { pret = true; m = total(W, H); } const t = taille(W), d = mode === '41' ? 41 : 1, tab = mode === 'h' ? H0 : P, k = Math.min(Math.floor(m), total(W, H)); let q = 0; const E = new Set(); if (d === 41) for (let i = 0; i < 40; i++) E.add(i * i + i + 41); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.min(17, t * .42)}px 'STIX Two Text',serif`;
       for (let i = 0; i < k; i++) { const n = d + i, [a, b] = pos[i], X = W / 2 + a * t, Y = H / 2 - b * t, on = tab[n]; if (on) q++; if (X < -t || X > W + t || Y < -t || Y > H + t || (!on && !gros)) continue; if (on) { c.fillStyle = E.has(n) ? GREN : BLEU; const e = gros ? 1.5 : t > 5 ? .5 : .2; c.fillRect(X - t / 2 + e, Y - t / 2 + e, t - 2 * e, t - 2 * e); } if (gros) { c.fillStyle = on ? '#fff' : '#555c69'; c.fillText(n, X, Y + 1); } }

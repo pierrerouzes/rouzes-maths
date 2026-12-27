@@ -954,13 +954,7 @@ const Simulations = (() => {
           ", sa limite simple en ce point est " + dol(num(lx, 0)) +
           " et l’écart vaut " + dol(precise(Math.abs(fx - lx))) + ".\n" +
           "La borne supérieure de l’écart sur $[0\\,;1]$ est " +
-          sup + ".\n" +
-          (power
-            ? "La limite simple vaut $0$ sur $[0\\,;1[$ et $1$ en $1$. En $x=1$, seule la bande centrée en $1$ est à considérer. "
-            : "La limite simple est la fonction nulle. ") +
-          "La bande correspond à une tolérance $\\varepsilon=" +
-          num(E, 2) +
-          "$ de part et d’autre de la limite (en pointillés)."
+          sup + "."
         );
       });
     },
