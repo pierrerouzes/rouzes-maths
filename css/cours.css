@@ -1,0 +1,23 @@
+/* Présentation des cours de Pierre (Mapresentation.sty) reprise dans les pages : Latin Modern, textes noirs, couleur réservée aux cadres et aux filets */
+@font-face{font-family:'Latin Modern';font-weight:400;font-display:swap;src:url(polices/latin-modern-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Latin Modern';font-weight:700;font-display:swap;src:url(polices/latin-modern-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Latin Modern';font-style:italic;font-weight:400;font-display:swap;src:url(polices/latin-modern-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Latin Modern';font-style:italic;font-weight:700;font-display:swap;src:url(polices/latin-modern-700-italic.woff2) format('woff2')}
+.mp{--bl:#183e70;--ciel:#e8f3fb;--ocre:#b07014;--sable:#fcf6ea;--vert:#1e6e50;--menthe:#ebf7f1;--gr:#f2f2f2;--gf:#737373;font-family:'Latin Modern',KaTeX_Main,var(--c);color:#000;max-width:920px;margin-inline:auto;font-size:18.5px;line-height:1.5}
+.mp .katex{font-size:1.02em}.mp h2,.mp h3,.mp h4{font-family:inherit;font-weight:700;letter-spacing:0;color:#000;text-wrap:wrap}
+.mp .tch{font-size:clamp(25px,3vw,32px);text-align:center;border-block:1px solid #000;padding:20px 0;margin:64px 0 22px}
+.mp .sec1{font-size:clamp(21px,2.3vw,25px);line-height:1.25;border-bottom:1.5px solid var(--bl);padding-bottom:5px;margin:38px 0 16px;display:flex;gap:.7em}
+.mp p{margin:0 0 .45em}.mp ul,.mp ol{margin:0 0 .45em;padding-left:1.8em}.mp li{margin-bottom:.25em}
+.mp .bx{padding:11px 18px 11px 20px;margin:15px 0;border-left:5px solid var(--gf);background:var(--gr)}.mp .bx>:last-child,.mp .nu>:last-child{margin-bottom:0}
+.mp .bx.def{border-top:0;border-color:var(--ocre);background:var(--sable)}.mp .bx.pro{border-color:var(--bl);background:var(--ciel)}.mp .bx.app{border-color:var(--vert);background:var(--menthe)}
+.mp .thm{position:relative;border:1.5px solid var(--bl);border-radius:5px;background:var(--ciel);padding:25px 20px 12px;margin:32px 0 15px}.mp .thm>.eti{position:absolute;left:16px;top:-16px;margin:0;background:var(--bl);color:#fff;font-weight:700;border-radius:3px;padding:2px 9px}.mp .thm>:last-child{margin-bottom:0}
+.mp .nu{margin:15px 0}.mp .nu .it{font-weight:700;font-style:italic}.mp .dgr{display:inline-block;width:1.35em;height:1.2em;vertical-align:-.2em;margin-right:.35em}
+.mp table{margin:10px auto;background:none}.mp td,.mp th{border:1px solid #000;padding:6px 16px;text-align:center;font-weight:400}
+.mp .exo{margin:0;padding:18px 0;scroll-margin-top:80px}.mp .exo+.exo{border-top:1px solid #0003}.mp .exo ol{list-style:none;counter-reset:q;padding-left:1.7em}.mp .exo ol>li{counter-increment:q;position:relative}.mp .exo ol>li::before{content:counter(q) ')';position:absolute;left:-1.6em}
+.mp .exo .t{font-weight:700}.mp .exo .t span{font-weight:400}.mp summary{color:#000;font-weight:700;font-size:inherit;text-decoration:none;padding:6px 0}.mp details>div{border-left:0;padding:0;margin:4px 0 0;padding-left:20px}
+.mp .cq{text-align:right;color:var(--bl);line-height:1;margin:0}.mp .av{font-style:italic;margin-bottom:10px}
+.mp a{text-decoration-color:#183e7080}
+.mp .pdf{text-align:center;margin:-6px 0 20px}
+/* développements par leçon */
+.mp .lecon{scroll-margin-top:90px;margin:20px 0}.mp .lecon .bx{margin:0 0 8px}.mp .lecon ul{columns:2;column-gap:34px}.mp .lecon li{break-inside:avoid}
+@media(max-width:700px){.mp{font-size:17.5px}.mp .bx{padding-inline:13px}.mp .thm{padding-inline:14px}.mp .lecon ul{columns:1}.mp td,.mp th{padding:5px 8px}}
