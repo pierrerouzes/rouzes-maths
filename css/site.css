@@ -91,3 +91,5 @@ nav>ul>li>a{font-size:19px}nav>ul>li>a[aria-current]{box-shadow:inset 0 -4px var
 #essentiel table,#exercices table{margin-block:6px 16px}
 /* un tableau trop large défile seul sur téléphone */
 @media(max-width:760px){.cx table{display:block;width:max-content;max-width:100%;overflow-x:auto}}
+/* page de PDF avec une ancre au début de la feuille d'exercices */
+.fp{position:relative}.fp>span{position:absolute;left:0}
