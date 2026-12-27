@@ -39,9 +39,9 @@ if ($('p-fourmi')) {
   // Départ à 9 cases noires de B. Naskręcki (26 décembre 2026), qui ne mène pas à l'autoroute : (x, y), y vers le haut
   const NEUF = ['-2,1', '2,7', '3,4', '3,14', '4,4', '4,7', '4,11', '5,5', '5,8']; let N, x, y, dx, dy, n, neuf = false, m = 0; const raz = () => { N = new Set(neuf ? NEUF : []); m = 14; x = y = n = 0; dx = 0; dy = 1; }, un = () => { const k = x + ',' + y; if (N.has(k)) { [dx, dy] = [-dy, dx]; N.delete(k); } else { [dx, dy] = [dy, -dx]; N.add(k); } x += dx; y += dy; n++; m = Math.max(m, Math.abs(x), Math.abs(y)); };
   const fin = () => neuf ? 100000 : 11000, t = (W, H) => neuf ? Math.min(W, H) / (2 * m + 6) : Math.min(W / 76, H / 50), hors = (W, H) => { if (neuf) return n >= 1e6; const u = t(W, H); return Math.abs(x) * u > W / 2 + 2 * u || Math.abs(y) * u > H / 2 + 2 * u; }, r = $('p-fourmi-v'), VIT = [1, 5, 25, 100, 400]; let im = 0;
-  raz(); while (n < fin()) un(); r.dataset.txt = '×25';
+  const debut = () => { raz(); while (n < (neuf ? fin() : 8000)) un(); }; debut(); r.dataset.txt = '×25';
   const F = figure('p-fourmi', { fini: hors, pas: (W, H) => { const v = +r.value; if (v === 0 && ++im % 6) return; for (let i = 0; i < VIT[v]; i++) { if (hors(W, H)) return false; un(); } }, actions: { fin: () => { raz(); while (n < fin()) un(); return 'stop'; }, raz: () => { raz(); return 'stop'; } },
-    choix: v => { neuf = v === '9'; $('p-fourmi').querySelector('[data-a="fin"]').textContent = `Aller à ${nb(fin())} pas`; raz(); while (n < fin()) un(); },
+    choix: v => { neuf = v === '9'; $('p-fourmi').querySelector('[data-a="fin"]').textContent = `Aller à ${nb(fin())} pas`; debut(); },
     dessine: (c, W, H) => { const u = t(W, H), X = a => W / 2 + (a + (neuf ? 0 : 4)) * u, Y = b => H / 2 - b * u; c.fillStyle = NUIT; N.forEach(q => { const [a, b] = q.split(',').map(Number); c.fillRect(X(a) - u / 2, Y(b) - u / 2, u + .3, u + .3); }); c.fillStyle = GREN; c.beginPath(); c.arc(X(x), Y(y), Math.max(3, u * .6), 0, 7); c.fill(); return `$${nb(n)}$ pas, $${nb(N.size)}$ cases noires. La fourmi est le point grenat.`; } });
   r.oninput2 = () => { r.dataset.txt = '×' + VIT[+r.value]; };
 }

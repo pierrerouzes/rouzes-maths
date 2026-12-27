@@ -137,3 +137,10 @@ details:not([open]) .ou,details[open] .fe{display:none}
 #rien:empty{display:none}#rien{margin-top:24px}
 /* cours écrits, simulations */
 .bac{margin-top:56px;max-width:44em}.bac li{margin:8px 0}#erreurs>h2+p{margin-top:16px}#essentiel td .katex{line-height:1.6}#essentiel th{padding:6px 12px}.dem>p:first-child{margin-top:32px}
+
+/* accueil, écrans larges : têtes entières au-dessus du texte ; titres, descriptions et formules alignés d'une porte à l'autre */
+@media(min-width:761px){.portes{--h:clamp(520px,calc(100vh - 244px),820px);--w:min(33.34vw,calc((var(--h) - 285px)/.64));--f:clamp(0px,calc(33.34vw - var(--w)),calc(.3*var(--w)));height:var(--h);gap:0 3px;grid-template-rows:minmax(0,1fr) auto auto auto}
+.portes a{display:grid;grid-row:1/span 4;grid-template-rows:subgrid;height:auto;padding-bottom:20px}.portes a>span{display:contents}.portes a>span>*{position:relative;z-index:1;margin:0 20px 0 max(20px,3vw)}.portes b{grid-row:2}.portes a>span>.m{grid-row:4}.portes a>span>span:not(.m){grid-row:3;margin-top:4px;text-wrap:balance}
+.portes img{--a:.11;inset:calc(var(--a)*var(--w)*-1) auto auto calc(50% - var(--w)/2);width:var(--w);height:calc(var(--h) + var(--a)*var(--w));object-position:50% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}.portes a:nth-child(2) img{--a:.03}.portes a:nth-child(3) img{--a:.13}
+.portes a::after{background:linear-gradient(to top,#0e1b2e 90px,#13233ae6 230px,#13233a00 340px)}.portes .m{min-height:0;margin-top:10px!important;font-size:clamp(14px,calc(2vw - 2px),30px)}}
+@media(max-width:760px){.portes .m{font-size:18px;margin-right:-20%}}
