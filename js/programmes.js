@@ -1,4 +1,4 @@
-// Figures animées des programmes (pages « Curiosités »). Chaque bloc ne démarre que si sa figure est dans la page.
+// Figures animées des programmes (rubrique « Animations »). Chaque bloc ne démarre que si sa figure est dans la page.
 {
 const NUIT = '#13233a', BLEU = '#1f4470', GREN = '#8b1a2f', ENC = '#1a1f2b', FILC = '#1a1f2b22', al = Math.random, $ = i => document.getElementById(i);
 const nb = v => v.toLocaleString('fr-FR'), dec = (v, k) => v.toFixed(k).replace('.', ',');
@@ -44,19 +44,6 @@ if ($('p-fourmi')) {
     choix: v => { neuf = v === '9'; $('p-fourmi').querySelector('[data-a="fin"]').textContent = `Aller à ${nb(fin())} pas`; raz(); while (n < fin()) un(); },
     dessine: (c, W, H) => { const u = t(W, H), X = a => W / 2 + (a + (neuf ? 0 : 4)) * u, Y = b => H / 2 - b * u; c.fillStyle = NUIT; N.forEach(q => { const [a, b] = q.split(',').map(Number); c.fillRect(X(a) - u / 2, Y(b) - u / 2, u + .3, u + .3); }); c.fillStyle = GREN; c.beginPath(); c.arc(X(x), Y(y), Math.max(3, u * .6), 0, 7); c.fill(); return `$${nb(n)}$ pas, $${nb(N.size)}$ cases noires. La fourmi est le point grenat.`; } });
   r.oninput2 = () => { r.dataset.txt = '×' + VIT[+r.value]; };
-}
-
-/* Spirale d'Ulam */
-if ($('p-ulam')) {
-  const MAX = 90000, P = new Uint8Array(MAX + 60).fill(1); P[0] = P[1] = 0; for (let k = 2; k * k < P.length; k++) if (P[k]) for (let j = k * k; j < P.length; j += k) P[j] = 0;
-  let mode = '1', gros = false, m = 0, H0 = new Uint8Array(MAX + 60), pret = false; const pos = [[0, 0]]; { let x = 0, y = 0, dx = 1, dy = 0, l = 1; while (pos.length < MAX) { for (let k = 0; k < 2; k++) { for (let i = 0; i < l; i++) { x += dx; y += dy; pos.push([x, y]); } [dx, dy] = [-dy, dx]; } l++; } }
-  const tirage = () => { for (let n = 3; n < H0.length; n += 2) H0[n] = al() < 2 / Math.log(n) ? 1 : 0; }; tirage();
-  const taille = W => gros ? Math.max(30, W / 26) : Math.max(3.5, W / 210), total = (W, H) => Math.min(MAX, (2 * Math.ceil(Math.max(W, H) / 2 / taille(W)) + 1) ** 2);
-  figure('p-ulam', { fini: (W, H) => m >= total(W, H), pas: (W, H) => { m = Math.min(total(W, H), m + (gros ? .25 : 1 + m / 45)); return m < total(W, H); }, choix: (v, W, H) => { mode = v; if (v === 'h') tirage(); m = total(W, H); },
-    actions: { fin: (W, H) => { m = total(W, H); return 'stop'; }, raz: () => { m = 1; return 'stop'; }, nb: (W, H, b) => { gros = !gros; b.textContent = gros ? 'Voir de loin' : 'Voir les nombres'; m = total(W, H); return 'stop'; } },
-    dessine: (c, W, H) => { if (!pret) { pret = true; m = total(W, H); } const t = taille(W), d = mode === '41' ? 41 : 1, tab = mode === 'h' ? H0 : P, k = Math.min(Math.floor(m), total(W, H)); let q = 0; const E = new Set(); if (d === 41) for (let i = 0; i < 40; i++) E.add(i * i + i + 41); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.min(17, t * .42)}px 'STIX Two Text',serif`;
-      for (let i = 0; i < k; i++) { const n = d + i, [a, b] = pos[i], X = W / 2 + a * t, Y = H / 2 - b * t, on = tab[n]; if (on) q++; if (X < -t || X > W + t || Y < -t || Y > H + t || (!on && !gros)) continue; if (on) { c.fillStyle = E.has(n) ? GREN : BLEU; const e = gros ? 1.5 : t > 5 ? .5 : .2; c.fillRect(X - t / 2 + e, Y - t / 2 + e, t - 2 * e, t - 2 * e); } if (gros) { c.fillStyle = on ? '#fff' : '#555c69'; c.fillText(n, X, Y + 1); } }
-      return `Entiers de $${d}$ à $${nb(d + k - 1)}$, dont $${nb(q)}$ ${mode === 'h' ? 'marqués au hasard parmi les impairs' : 'premiers'}.${d === 41 ? ' En grenat, les quarante valeurs du polynôme d’Euler.' : ''}`; } });
 }
 
 /* Mandelbrot et Julia */
