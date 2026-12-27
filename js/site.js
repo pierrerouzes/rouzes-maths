@@ -4,6 +4,11 @@ const $ = i => document.getElementById(i), n = (v, d = 1) => v.toFixed(d).replac
 
 /* Menu et gravures */
 $('men').onclick = () => $('men').setAttribute('aria-expanded', $('nav').classList.toggle('o'));
+// En descendant, l'en-tête s'efface ; il revient, plus petit, dès qu'on remonte ou qu'on y entre au clavier
+{ const t = document.querySelector('.tete'), B = document.body.classList; let y0 = scrollY;
+  const etat = (petit, cache) => { t.classList.toggle('petit', petit); t.classList.toggle('cache', cache); B.toggle('menu-la', petit && !cache); };
+  addEventListener('scroll', () => { const y = Math.max(0, scrollY), d = y - y0; if ($('nav').classList.contains('o')) { y0 = y; return; } if (y < 130) etat(y > 70 && t.classList.contains('petit'), false); else if (Math.abs(d) > 6) etat(true, d > 0 && !t.contains(document.activeElement)); if (Math.abs(d) > 6) y0 = y; }, { passive: true });
+  t.addEventListener('focusin', () => etat(t.classList.contains('petit'), false)); }
 document.querySelectorAll('[data-fond]').forEach(z => Gravure.fond(z, z.dataset.fond, !!z.closest('.part')));
 document.querySelectorAll('[data-art]').forEach(Gravure.vignette);
 
@@ -81,16 +86,65 @@ if ($('ber')) trace($('ber'), { nom: 'La fonction |2x − 1| et son polynôme de
 const large = z => z.querySelectorAll('.katex').forEach(k => { const b = k.closest('p,li,td,div').clientWidth; if (!k.closest('.katex-display') && [...k.querySelectorAll('.base')].some(x => x.offsetWidth > b)) k.classList.add('large'); });
 { const z = document.querySelector('.dvt'); if (z) { large(z); document.fonts?.ready.then(() => large(z)); } }
 const tex = s => s.replace(/\\\((.*?)\\\)([.,;)]+|(?:&nbsp;|\u00a0| )[;:?!](?=\s|<|$))?|\\\[(.*?)\\\]/gs, (m, a, f, b) => { const h = katex.renderToString((a ?? b).replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { displayMode: b !== undefined, throwOnError: false, strict: false }); return f ? `<span class="nb">${h}${f.replace(/^ /, '&nbsp;')}</span>` : h; });
+// Bouton « Copier le lien » d'un exercice, et impression des énoncés seuls
+const copie = (b, url) => { const t = b.textContent; b.onclick = () => navigator.clipboard.writeText(url()).then(() => { b.textContent = 'Lien copié'; setTimeout(() => b.textContent = t, 1800); }, () => prompt('Lien à copier :', url())); };
+const lier = (x, url) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lien'; b.textContent = 'Copier le lien'; b.setAttribute('aria-label', `Copier le lien de l’exercice ${x.querySelector('h3').textContent.split('.')[0]}`); copie(b, () => url); x.firstElementChild.append(b); };
+document.querySelectorAll('[data-imprime]').forEach(b => { b.hidden = false; b.onclick = () => { document.body.classList.add('sans'); addEventListener('afterprint', () => document.body.classList.remove('sans'), { once: true }); print(); }; });
 if ($('the')) {
+  document.querySelectorAll('.ex').forEach(x => lier(x, location.href.split('#')[0] + '#' + x.id));
   const E = [...document.querySelectorAll('.ex')];
+  let d = '0', an = '';
   $('thf').hidden = false; $('thf').onclick = e => {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset.d;
-    $('thf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); E.forEach(x => x.hidden = d !== '0' && x.dataset.d !== d);
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.an) an = an === b.dataset.an ? '' : b.dataset.an; else d = b.dataset.d;
+    $('thf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.an ? x.dataset.an === an : x.dataset.d === d)); E.forEach(x => x.hidden = (d !== '0' && x.dataset.d !== d) || (an !== '' && x.dataset.an !== an));
+    let v = $('rien'); if (!v) { v = document.createElement('p'); v.id = 'rien'; v.className = 'g'; v.setAttribute('role', 'status'); $('the').prepend(v); } v.textContent = E.every(x => x.hidden) ? 'Aucun exercice pour ce choix.' : '';
     document.querySelectorAll('#the>section').forEach(s => s.hidden = !s.querySelector('.ex:not([hidden])')); document.querySelectorAll('.som a').forEach(a => a.parentElement.hidden = $(a.hash.slice(1)).hidden); large($('the'));
-    const h = $('the').getBoundingClientRect().top; if (h < 0) scrollTo({ top: scrollY + h - 70 });
+    const h = $('the').getBoundingClientRect().top; if (h < 0) scrollTo({ top: scrollY + h - 120 });
   };
   const met = d => { const z = d.querySelector('.co'); if (d.open && !z.dataset.fait) { z.dataset.fait = 1; z.innerHTML = tex(z.innerHTML); large(z); } };
   $('the').addEventListener('toggle', e => met(e.target), true); large($('the')); document.fonts?.ready.then(() => large($('the')));
+}
+
+/* Recherche dans les titres des exercices */
+const nu = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[’'\-–]/g, ' ');
+if ($('q')) {
+  let L; const charge = () => L ||= fetch('exercices.json').then(r => r.json()).then(T => T.flatMap(t => t.e.map(e => ({ u: `${t.id}/#exercice-${e[0]}`, d: Math.abs(e[1]), h: e[5] || e[2].replace(/&/g, '&amp;').replace(/</g, '&lt;'), th: t.t, a: nu(e[2]), b: nu(`${e[2]} ${e[3]} ${t.t}`), c: nu(`${e[2]} ${e[3]} ${t.t} ${e[4]}`) }))));
+  const cherche = async () => {
+    const v = $('q').value.trim(), M = nu(v).split(/\s+/).filter(Boolean); if (nu(v).length < 2) { $('qr').innerHTML = ''; $('qn').textContent = $('qn').dataset.n; return; }
+    let E; try { E = await charge(); } catch { L = 0; $('qn').textContent = 'La liste des exercices n’a pas pu être chargée.'; return; } if (v !== $('q').value.trim()) return;
+    const mot = (s, m) => (' ' + s).includes(' ' + m), rang = e => M.every(m => mot(e.a, m)) ? 3 : M.every(m => mot(e.b, m)) ? 2 : M.every(m => mot(e.c, m)) ? 1 : 0, R = E.filter(rang).sort((x, y) => rang(y) - rang(x));
+    $('qn').textContent = R.length ? `${R.length} exercice${R.length > 1 ? 's' : ''}${R.length > 40 ? ', les 40 premiers sont affichés' : ''}` : 'Aucun exercice trouvé. Essaie un seul mot, ou le nom du thème.';
+    $('qr').innerHTML = R.slice(0, 40).map(e => `<li><a href="${e.u}"><span>${e.h}</span> <span class="et" role="img" aria-label="Difficulté ${e.d} sur 3">${'★'.repeat(e.d)}</span><small>${e.th}</small></a></li>`).join('');
+  };
+  $('qn').dataset.n = $('qn').textContent; $('q').oninput = cherche; $('q').onfocus = () => charge().catch(() => L = 0); if ($('q').value) cherche();
+}
+
+/* Colle au hasard. L'adresse garde le tirage : #suites-12,series-4,matrices-7 */
+if ($('colle')) {
+  let L, T; const pages = {}, hasard = a => a[Math.floor(Math.random() * a.length)];
+  const charge = () => L ||= fetch('../exercices.json').then(r => r.json()).then(t => { T = Object.fromEntries(t.map(x => [x.id, x])); return t.flatMap(x => x.e.map(e => ({ id: x.id, gr: x.gr, k: e[0], d: Math.abs(e[1]), a: Math.sign(e[1]) }))); });
+  const lire = id => pages[id] ||= fetch(`../${id}/`).then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => new DOMParser().parseFromString(h, 'text/html'));
+  const possibles = (E, n) => { const t = $('cot').value; return E.filter(e => (!t || e.id === t || e.gr === t) && (!$('cop').value || e.a === +$('cop').value) && (!n || e.d === +n)); };
+  // Un exercice encore absent de la colle, si possible d'un autre thème que les autres
+  const tire = (E, n, C) => { const cle = e => e.id + e.k, libre = L => L.filter(e => !C.some(c => cle(c) === cle(e))), P = libre(possibles(E, n)), Q = P.length ? P : libre(possibles(E, '')), N = Q.filter(e => !C.some(c => c.id === e.id)); return hasard(N.length ? N : Q); };
+  const niveau = i => $('con').value === '123' ? String(i + 1) : $('con').value;
+  let colle = [], tour = 0;
+  async function montre() {
+    const moi = ++tour, A = [];
+    try { for (const e of colle) { const d = await lire(e.id), a = d.getElementById('exercice-' + e.k); if (!a) throw 0; A.push(document.importNode(a, true)); } } catch { $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifie ta connexion, puis recommence.'; return; }
+    if (moi !== tour) return; const vus = new Set();
+    A.forEach((a, i) => { const e = colle[i], h = a.querySelector('h3'), t = h.firstChild; a.id = 'colle-' + (i + 1); t.data = t.data.replace(/^\d+/, i + 1); a.querySelectorAll('a[href^="#"]').forEach(l => l.href = `../${e.id}/${l.getAttribute('href')}`);
+      const s = document.createElement('span'); s.className = 'g pt'; s.innerHTML = `<a href="../${e.id}/#exercice-${e.k}">${T[e.id].t}, exercice ${e.k}</a>`; a.firstElementChild.append(s);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lien'; b.textContent = 'Changer cet exercice'; b.onclick = async () => { const E = await charge(); const n = tire(E, niveau(i), colle); if (n) { colle[i] = n; garde(); await montre(); $('colle-' + (i + 1)).querySelector('button').focus(); } }; a.firstElementChild.append(b); });
+    $('cor').replaceChildren(...A); $('coa').hidden = false; large($('cor')); document.fonts?.ready.then(() => large($('cor')));
+    $('cod').textContent = !colle.length ? 'Aucun exercice pour ce choix.' : colle.length < 3 ? `Il n’y a que ${colle.length} exercice${colle.length > 1 ? 's' : ''} pour ce choix.` : $('con').value === '123' && new Set(colle.map(e => e.d)).size < 3 ? 'Ce thème n’a pas d’exercice de chaque niveau : la colle est complétée avec un autre niveau.' : '';
+  }
+  const garde = () => history.replaceState(null, '', '#' + colle.map(e => `${e.id}-${e.k}`).join(','));
+  $('colle').onsubmit = async ev => { ev.preventDefault(); let E; try { E = await charge(); } catch { L = 0; $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifie ta connexion, puis recommence.'; return; } colle = []; for (let i = 0; i < 3; i++) { const e = tire(E, niveau(i), colle); if (e) colle.push(e); } garde(); montre(); };
+  $('cor').addEventListener('toggle', e => { const z = e.target.querySelector?.('.co'); if (e.target.open && z && !z.dataset.fait) { z.dataset.fait = 1; z.innerHTML = tex(z.innerHTML).replace(/href="#/g, `href="../${colle[+e.target.closest('.ex').id.slice(6) - 1].id}/#`); large(z); } }, true);
+  copie($('col'), () => location.href);
+  const depuis = async () => { const H = location.hash.slice(1).split(',').map(x => x.match(/^([a-z-]+)-(\d+)$/)).filter(Boolean).slice(0, 5); if (!H.length) return; const E = await charge().catch(() => []); colle = H.map(([, id, k]) => E.find(e => e.id === id && e.k === +k)).filter(Boolean); if (colle.length) montre(); };
+  addEventListener('hashchange', depuis); depuis();
 }
 
 /* Sommaire : la partie en cours de lecture est marquée */
