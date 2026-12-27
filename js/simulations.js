@@ -9,7 +9,6 @@ const Simulations = (() => {
 
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const sum = xs => xs.reduce((a, b) => a + b, 0);
-  const subs = i => String(i).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
   const formats = new Map();
 
   /* ================================================================
@@ -44,6 +43,9 @@ const Simulations = (() => {
   }
 
   const pct = x => precise(100 * x, 2) + "\u00a0%";
+
+  // Un nombre dans une phrase, en formule ; un nombre non défini reste un mot.
+  const dol = t => /\d/.test(t) ? "$" + t + "$" : t;
 
   function html(tag, cls, content) {
     const e = document.createElement(tag);
@@ -127,9 +129,7 @@ const Simulations = (() => {
       redraw,
 
       say(t) {
-        if (status.textContent !== t) {
-          status.textContent = t;
-        }
+        Formules.ecrit(status, t);
       },
 
       start(fn) {
@@ -168,12 +168,15 @@ const Simulations = (() => {
     const out = html("output");
     out.setAttribute("aria-live", "off");
 
-    lab.append(html("i", "", name), input, out);
+    const nom = html("span");
+    Formules.ecrit(nom, name);
+    lab.append(nom, input, out);
     parent.append(lab);
 
     function sync() {
-      out.value = format(Number(input.value));
-      input.setAttribute("aria-valuetext", out.value);
+      const t = format(Number(input.value));
+      Formules.note(out, t);
+      input.setAttribute("aria-valuetext", t);
     }
 
     input.addEventListener("input", () => {
@@ -210,6 +213,42 @@ const Simulations = (() => {
         sync();
       }
     };
+  }
+
+  // Choix entre des formules : des boutons, car un menu déroulant
+  // ne peut pas afficher de formule composée.
+  function formulas(parent, name, items, change) {
+    const group = html("div", "sim-formules");
+    const boxes = html("div");
+
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", name);
+
+    const state = { value: items[0][0] };
+
+    const buttons = items.map(([value, title]) => {
+      const b = html("button");
+
+      b.type = "button";
+      Formules.ecrit(b, title);
+      b.setAttribute("aria-pressed", value === state.value);
+
+      b.addEventListener("click", () => {
+        if (state.value === value) return;
+
+        state.value = value;
+        buttons.forEach(o => o.setAttribute("aria-pressed", o === b));
+        change();
+      });
+
+      boxes.append(b);
+      return b;
+    });
+
+    group.append(html("span", "", name), boxes);
+    parent.append(group);
+
+    return state;
   }
 
   function choice(parent, name, items, change) {
@@ -428,7 +467,8 @@ const Simulations = (() => {
     const u = p.X(x);
     const v = p.Y(y);
 
-    const t = label(ui.svg, 0, 0, content, cls, "start");
+    const t = label(ui.svg, 0, 0, "", cls + " sim-math", "start");
+    t.innerHTML = Formules.svg(content);
     const width = Math.ceil(t.getComputedTextLength()) + 4;
     const height = 20;
 
@@ -545,7 +585,7 @@ const Simulations = (() => {
       const ui = panel(el, "Histogramme de la loi binomiale");
 
       const n = range(
-        ui.controls, "n", 1, 100, 1, 20,
+        ui.controls, "$n$", 1, 100, 1, 20,
         v => num(v, 0),
         () => {
           k.bounds(0, n.value);
@@ -555,12 +595,12 @@ const Simulations = (() => {
       );
 
       const p = range(
-        ui.controls, "p", 0, 1, 0.01, 0.5,
+        ui.controls, "$p$", 0, 1, 0.01, 0.5,
         v => num(v, 2), ui.redraw, "Probabilité de succès"
       );
 
       const k = range(
-        ui.controls, "k", 0, n.value, 1, 10,
+        ui.controls, "$k$", 0, n.value, 1, 10,
         v => num(v, 0), ui.redraw, "Seuil"
       );
 
@@ -613,11 +653,11 @@ const Simulations = (() => {
 
         ui.say(
           "La probabilité d’obtenir " + event + " " +
-          num(K, 0) + " succès est d’environ " +
-          pct(probability) + ".\n" +
-          "L’espérance est " + num(N * P, 4) +
+          dol(num(K, 0)) + " succès est d’environ " +
+          dol(pct(probability)) + ".\n" +
+          "L’espérance est " + dol(num(N * P, 4)) +
           " et l’écart type vaut environ " +
-          num(Math.sqrt(N * P * (1 - P)), 4) + "."
+          dol(num(Math.sqrt(N * P * (1 - P)), 4)) + "."
         );
       });
     },
@@ -694,15 +734,15 @@ const Simulations = (() => {
         const msg = flagged === 0
           ? "Aucune pièce n’est signalée : la probabilité conditionnelle n’est pas définie."
           : "La probabilité qu’une pièce signalée soit défectueuse vaut environ "
-            + pct(tp / flagged) + ".";
+            + dol(pct(tp / flagged)) + ".";
 
         ui.say(
-          "Sur " + num(N, 0) + " pièces, on attend " +
-          num(tp, 2) + " pièces défectueuses signalées, " +
-          num(fn, 2) + " défectueuses non signalées, " +
-          num(fp, 2) + " saines signalées et " +
-          num(tn, 2) + " saines non signalées.\n" +
-          "Soit " + num(flagged, 2) +
+          "Sur " + dol(num(N, 0)) + " pièces, on attend " +
+          dol(num(tp, 2)) + " pièces défectueuses signalées, " +
+          dol(num(fn, 2)) + " défectueuses non signalées, " +
+          dol(num(fp, 2)) + " saines signalées et " +
+          dol(num(tn, 2)) + " saines non signalées.\n" +
+          "Soit " + dol(num(flagged, 2)) +
           " pièces signalées en moyenne. " + msg
         );
       });
@@ -736,13 +776,13 @@ const Simulations = (() => {
       const without = fit(base);
 
       const x = range(
-        ui.controls, "x", -12, 12, 0.1, 7,
+        ui.controls, "$x$", -12, 12, 0.1, 7,
         v => num(v, 1), ui.redraw,
         "Abscisse du point grenat"
       );
 
       const y = range(
-        ui.controls, "y", -12, 12, 0.1, -6,
+        ui.controls, "$y$", -12, 12, 0.1, -6,
         v => num(v, 1), ui.redraw,
         "Ordonnée du point grenat"
       );
@@ -758,9 +798,9 @@ const Simulations = (() => {
 
       function describe(f) {
         return f
-          ? "pente " + precise(f.a, 4) +
-            ", ordonnée à l’origine " + precise(f.b, 4) +
-            ", coefficient de corrélation " + precise(f.r, 4) + "."
+          ? "pente " + dol(precise(f.a, 4)) +
+            ", ordonnée à l’origine " + dol(precise(f.b, 4)) +
+            ", coefficient de corrélation " + dol(precise(f.r, 4)) + "."
           : "droite non définie.";
       }
 
@@ -814,24 +854,24 @@ const Simulations = (() => {
         el, "Suite de fonctions, limite simple et bande de tolérance"
       );
 
-      const type = choice(ui.controls, "Suite", [
-        ["power", "xⁿ"],
-        ["bump", "n x e⁻ⁿˣ"],
-        ["sin", "sin(nx)/n"]
+      const type = formulas(ui.controls, "Suite", [
+        ["power", "$f_n(x)=x^n$"],
+        ["bump", "$f_n(x)=nx\\,\\mathrm e^{-nx}$"],
+        ["sin", "$f_n(x)=\\dfrac{\\sin(nx)}{n}$"]
       ], ui.redraw);
 
       const n = range(
-        ui.controls, "n", 1, 60, 1, 6,
+        ui.controls, "$n$", 1, 60, 1, 6,
         v => num(v, 0), ui.redraw, "Rang"
       );
 
       const x = range(
-        ui.controls, "x", 0, 1, 0.001, 0.7,
+        ui.controls, "$x$", 0, 1, 0.001, 0.7,
         v => num(v, 3), ui.redraw, "Abscisse fixée"
       );
 
       const eps = range(
-        ui.controls, "ε", 0.01, 0.5, 0.01, 0.1,
+        ui.controls, "$\\varepsilon$", 0.01, 0.5, 0.01, 0.1,
         v => num(v, 2), ui.redraw, "Tolérance"
       );
 
@@ -898,29 +938,29 @@ const Simulations = (() => {
         // Borne supérieure calculée par les formules exactes,
         // jamais par échantillonnage de la courbe.
         const sup = power
-          ? "1, non atteinte"
+          ? "$1$, non atteinte"
           : type.value === "bump"
-            ? "1/e, atteinte en x = 1/n (environ " +
-              num(1 / Math.E, 6) + ")"
+            ? "$\\dfrac{1}{\\mathrm e}\\approx" + num(1 / Math.E, 6) +
+              "$, atteinte en $x=\\dfrac1n$"
             : N === 1
-              ? "sin(1), atteinte en x = 1 (environ " +
-                num(Math.sin(1), 6) + ")"
-              : "1/n = 1/" + num(N, 0) +
-                ", atteinte en x = π/(2n)";
+              ? "$\\sin(1)\\approx" + num(Math.sin(1), 6) +
+                "$, atteinte en $x=1$"
+              : "$\\dfrac1n=\\dfrac{1}{" + num(N, 0) +
+                "}$, atteinte en $x=\\dfrac{\\pi}{2n}$";
 
         ui.say(
-          "Pour x = " + num(X, 3) +
-          ", la valeur de fₙ est " + precise(fx) +
-          ", sa limite simple en ce point est " + num(lx, 0) +
-          " et l’écart vaut " + precise(Math.abs(fx - lx)) + ".\n" +
-          "La borne supérieure de l’écart sur [0\u00a0;1] est " +
-          sup + ". " +
+          "Pour $x=" + num(X, 3) + "$ et $n=" + num(N, 0) +
+          "$, la valeur de $f_n(x)$ est " + dol(precise(fx)) +
+          ", sa limite simple en ce point est " + dol(num(lx, 0)) +
+          " et l’écart vaut " + dol(precise(Math.abs(fx - lx))) + ".\n" +
+          "La borne supérieure de l’écart sur $[0\\,;1]$ est " +
+          sup + ".\n" +
           (power
-            ? "La limite simple vaut 0 sur [0\u00a0;1[ et 1 en 1. En x = 1, seule la bande centrée en 1 est à considérer. "
+            ? "La limite simple vaut $0$ sur $[0\\,;1[$ et $1$ en $1$. En $x=1$, seule la bande centrée en $1$ est à considérer. "
             : "La limite simple est la fonction nulle. ") +
-          "La bande correspond à une tolérance ε = " +
+          "La bande correspond à une tolérance $\\varepsilon=" +
           num(E, 2) +
-          " de part et d’autre de la limite (en pointillés)."
+          "$ de part et d’autre de la limite (en pointillés)."
         );
       });
     },
@@ -968,10 +1008,10 @@ const Simulations = (() => {
       let stop = "";
       let horizontal = false;
 
-      const type = choice(ui.controls, "Fonction", [
-        ["square", "x² − 2"],
-        ["cubic", "x³ − 2x + 2"],
-        ["atan", "arctan x"]
+      const type = formulas(ui.controls, "Fonction", [
+        ["square", "$f(x)=x^2-2$"],
+        ["cubic", "$f(x)=x^3-2x+2$"],
+        ["atan", "$f(x)=\\arctan(x)$"]
       ], () => {
         model = models[type.value];
 
@@ -982,7 +1022,7 @@ const Simulations = (() => {
       });
 
       const x0 = range(
-        ui.controls, "x₀", ...model.range, 0.01, model.start,
+        ui.controls, "$x_0$", ...model.range, 0.01, model.start,
         v => num(v, 2), reset, "Point de départ"
       );
 
@@ -1011,7 +1051,7 @@ const Simulations = (() => {
         const d = model.df(x);
 
         if (y === 0) {
-          stop = "Le calcul donne f(x) = 0 : on s’arrête.";
+          stop = "Le calcul donne $f(x)=0$ : on s’arrête.";
         } else if (d === 0) {
           horizontal = true;
 
@@ -1035,9 +1075,9 @@ const Simulations = (() => {
 
               stop = type.value === "cubic" &&
                 (z === 0 || z === 1) && period === 2
-                  ? "On a atteint le cycle de période 2 : 0 → 1 → 0."
+                  ? "On a atteint le cycle de période $2$ : $0\\to1\\to0$."
                   : "Les valeurs calculées se répètent avec une période de " +
-                    num(period, 0) + " étapes.";
+                    dol(num(period, 0)) + " étapes.";
             } else if (values.length >= 31) {
               // Limite volontaire pour garder la construction lisible.
               stop = "Trente étapes ont été effectuées. Recommence pour choisir un autre départ.";
@@ -1105,7 +1145,7 @@ const Simulations = (() => {
         ui.say(
           "Itérés : " +
           values.map((v, i) =>
-            "x" + subs(i) + " = " + precise(v)
+            "$x_{" + i + "}=" + precise(v) + "$"
           ).join(" ; ") +
           ".\n" +
           (stop ||
@@ -1140,10 +1180,10 @@ const Simulations = (() => {
         }
       };
 
-      const type = choice(ui.controls, "Fonction", [
-        ["square", "x²"],
-        ["exp", "eˣ"],
-        ["abs", "|x|"]
+      const type = formulas(ui.controls, "Fonction", [
+        ["square", "$f(x)=x^2$"],
+        ["exp", "$f(x)=\\mathrm e^x$"],
+        ["abs", "$f(x)=|x|$"]
       ], ui.redraw);
 
       const xs = [];
@@ -1151,7 +1191,7 @@ const Simulations = (() => {
 
       [-1.7, -0.5, 0.7, 1.6].forEach((v, i) => {
         xs.push(range(
-          ui.controls, "x" + subs(i + 1),
+          ui.controls, "$x_" + (i + 1) + "$",
           -2, 2, 0.01, v,
           t => num(t, 2), ui.redraw,
           "Abscisse du point " + (i + 1)
@@ -1222,7 +1262,7 @@ const Simulations = (() => {
 
         if (total === 0) {
           ui.say(
-            "Les quatre poids sont nuls : on ne peut pas les normaliser. G, M et leur écart ne sont pas définis."
+            "Les quatre poids sont nuls : on ne peut pas les normaliser. $G$, $M$ et leur écart ne sont pas définis."
           );
         } else {
           const active = x.filter((_, i) => weight[i] > 0);
@@ -1288,20 +1328,20 @@ const Simulations = (() => {
 
           ui.say(
             "Poids normalisés (arrondis) : " +
-            weight.map(v => pct(v / total)).join(" ; ") +
-            ".\nG a pour coordonnées (" +
-            precise(gx, 4) + " ; " + precise(gy) +
-            "), M a pour coordonnées (" +
-            precise(gx, 4) + " ; " + precise(my) +
-            "). L’écart GM vaut " + precise(gap) + ". " +
+            weight.map(v => dol(pct(v / total))).join(" ; ") +
+            ".\n$G$ a pour coordonnées $(" +
+            precise(gx, 4) + "\\,;" + precise(gy) +
+            ")$ et $M$ a pour coordonnées $(" +
+            precise(gx, 4) + "\\,;" + precise(my) +
+            ")$. L’écart $GM$ vaut " + dol(precise(gap)) + ". " +
             (equal
-              ? "Les points G et M sont confondus."
-              : "Le point G est au-dessus de M.")
+              ? "Les points $G$ et $M$ sont confondus."
+              : "Le point $G$ est au-dessus de $M$.")
           );
         }
 
         points.forEach(p => {
-          annotate(ui, g, occupied, p.x, p.y, "A" + subs(p.i + 1));
+          annotate(ui, g, occupied, p.x, p.y, "A_" + (p.i + 1));
         });
 
         points.forEach(p => {

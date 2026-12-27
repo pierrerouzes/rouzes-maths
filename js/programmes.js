@@ -10,13 +10,13 @@ function toile(cv, f) {
 // Boutons d'une figure ; pas() avance l'animation et renvoie false quand elle est finie
 function figure(id, { pas, dessine, actions = {}, choix }) {
   const z = $(id); if (!z) return; const cv = z.querySelector('canvas'), go = z.querySelector('[data-a="go"]'), dit = z.querySelector('.dit'); let rq = 0;
-  const peint = toile(cv, (c, W, H) => { const t = dessine(c, W, H); if (t !== undefined) dit.innerHTML = t; });
+  const peint = toile(cv, (c, W, H) => { const t = dessine(c, W, H); if (t !== undefined) Formules.ecrit(dit, t); });
   const stop = () => { cancelAnimationFrame(rq); rq = 0; go.textContent = 'Lancer'; }, tour = () => { if (!cv.clientWidth) return stop(); const suite = pas(cv.clientWidth, cv.clientHeight); peint(); if (suite === false) stop(); else rq = requestAnimationFrame(tour); };
   const lance = () => { go.textContent = 'Pause'; rq = requestAnimationFrame(tour); };
   go.onclick = () => rq ? stop() : lance();
   for (const [a, f] of Object.entries(actions)) z.querySelector(`[data-a="${a}"]`).onclick = e => { if (f(cv.clientWidth, cv.clientHeight, e.currentTarget) === 'stop') stop(); peint(); };
   const g = z.querySelector('[data-choix]'); if (g) g.onclick = e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); stop(); choix(b.dataset.v, cv.clientWidth, cv.clientHeight); peint(); };
-  z.querySelectorAll('input').forEach(r => { const o = r.closest('label').querySelector('output'), m = () => { o.textContent = r.dataset.txt || r.value.replace('.', ','); }; r.addEventListener('input', () => { r.oninput2 && r.oninput2(); m(); peint(); }); r.maj = m; m(); });
+  z.querySelectorAll('input').forEach(r => { const o = r.closest('label').querySelector('output'), m = () => { Formules.note(o, r.dataset.txt || r.value.replace('.', ',')); }; r.addEventListener('input', () => { r.oninput2 && r.oninput2(); m(); peint(); }); r.maj = m; m(); });
   return { cv, peint, stop, lance };
 }
 
@@ -29,7 +29,7 @@ if ($('p-vie')) {
   const F = figure('p-vie', {
     pas: (W, H) => { if (++im % 4 === 0) suivante(W, H); return V.size > 0; },
     actions: { pas: (W, H) => { suivante(W, H); return 'stop'; }, raz: (W, H) => { pose(W, H); return 'stop'; } }, choix: (v, W, H) => { motif = v; pose(W, H); },
-    dessine: (c, W, H) => { if (!pret) { pret = true; pose(W, H); for (let i = 0; i < 100; i++) suivante(W, H); } const [, , t] = bords(W, H); c.strokeStyle = FILC; c.lineWidth = .6; c.beginPath(); for (let x = (W / 2) % t; x < W; x += t) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = (H / 2) % t; y < H; y += t) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); c.fillStyle = BLEU; V.forEach(q => { const [x, y] = q.split(',').map(Number); c.fillRect(W / 2 + x * t + .7, H / 2 + y * t + .7, t - 1.4, t - 1.4); }); return `Génération ${nb(gen)}, ${nb(V.size)} case${V.size > 1 ? 's' : ''} vivante${V.size > 1 ? 's' : ''}.`; } });
+    dessine: (c, W, H) => { if (!pret) { pret = true; pose(W, H); for (let i = 0; i < 100; i++) suivante(W, H); } const [, , t] = bords(W, H); c.strokeStyle = FILC; c.lineWidth = .6; c.beginPath(); for (let x = (W / 2) % t; x < W; x += t) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = (H / 2) % t; y < H; y += t) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); c.fillStyle = BLEU; V.forEach(q => { const [x, y] = q.split(',').map(Number); c.fillRect(W / 2 + x * t + .7, H / 2 + y * t + .7, t - 1.4, t - 1.4); }); return `Génération $${nb(gen)}$, $${nb(V.size)}$ case${V.size > 1 ? 's' : ''} vivante${V.size > 1 ? 's' : ''}.`; } });
   F.cv.style.cursor = 'cell'; F.cv.onclick = e => { const r = F.cv.getBoundingClientRect(), t = T(r.width), k = cle(Math.floor((e.clientX - r.left - r.width / 2) / t), Math.floor((e.clientY - r.top - r.height / 2) / t)); V.has(k) ? V.delete(k) : V.add(k); F.peint(); };
 }
 
@@ -41,7 +41,7 @@ if ($('p-fourmi')) {
   raz(); while (n < fin()) un(); r.dataset.txt = '×25';
   const F = figure('p-fourmi', { pas: (W, H) => { const v = +r.value; if (v === 0 && ++im % 6) return; for (let i = 0; i < VIT[v]; i++) { if (hors(W, H)) return false; un(); } }, actions: { fin: () => { raz(); while (n < fin()) un(); return 'stop'; }, raz: () => { raz(); return 'stop'; } },
     choix: v => { neuf = v === '9'; $('p-fourmi').querySelector('[data-a="fin"]').textContent = `Aller à ${nb(fin())} pas`; raz(); while (n < fin()) un(); },
-    dessine: (c, W, H) => { const u = t(W, H), X = a => W / 2 + (a + (neuf ? 0 : 4)) * u, Y = b => H / 2 - b * u; c.fillStyle = NUIT; N.forEach(q => { const [a, b] = q.split(',').map(Number); c.fillRect(X(a) - u / 2, Y(b) - u / 2, u + .3, u + .3); }); c.fillStyle = GREN; c.beginPath(); c.arc(X(x), Y(y), Math.max(3, u * .6), 0, 7); c.fill(); return `${nb(n)} pas, ${nb(N.size)} cases noires. La fourmi est le point grenat.`; } });
+    dessine: (c, W, H) => { const u = t(W, H), X = a => W / 2 + (a + (neuf ? 0 : 4)) * u, Y = b => H / 2 - b * u; c.fillStyle = NUIT; N.forEach(q => { const [a, b] = q.split(',').map(Number); c.fillRect(X(a) - u / 2, Y(b) - u / 2, u + .3, u + .3); }); c.fillStyle = GREN; c.beginPath(); c.arc(X(x), Y(y), Math.max(3, u * .6), 0, 7); c.fill(); return `$${nb(n)}$ pas, $${nb(N.size)}$ cases noires. La fourmi est le point grenat.`; } });
   r.oninput2 = () => { r.dataset.txt = '×' + VIT[+r.value]; };
 }
 
@@ -55,7 +55,7 @@ if ($('p-ulam')) {
     actions: { fin: (W, H) => { m = total(W, H); return 'stop'; }, raz: () => { m = 1; return 'stop'; }, nb: (W, H, b) => { gros = !gros; b.textContent = gros ? 'Voir de loin' : 'Voir les nombres'; m = total(W, H); return 'stop'; } },
     dessine: (c, W, H) => { if (!pret) { pret = true; m = total(W, H); } const t = taille(W), d = mode === '41' ? 41 : 1, tab = mode === 'h' ? H0 : P, k = Math.min(Math.floor(m), total(W, H)); let q = 0; const E = new Set(); if (d === 41) for (let i = 0; i < 40; i++) E.add(i * i + i + 41); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.min(17, t * .42)}px 'STIX Two Text',serif`;
       for (let i = 0; i < k; i++) { const n = d + i, [a, b] = pos[i], X = W / 2 + a * t, Y = H / 2 - b * t, on = tab[n]; if (on) q++; if (X < -t || X > W + t || Y < -t || Y > H + t || (!on && !gros)) continue; if (on) { c.fillStyle = E.has(n) ? GREN : BLEU; const e = gros ? 1.5 : t > 5 ? .5 : .2; c.fillRect(X - t / 2 + e, Y - t / 2 + e, t - 2 * e, t - 2 * e); } if (gros) { c.fillStyle = on ? '#fff' : '#555c69'; c.fillText(n, X, Y + 1); } }
-      return `Entiers de ${d} à ${nb(d + k - 1)}, dont ${nb(q)} ${mode === 'h' ? 'marqués au hasard parmi les impairs' : 'premiers'}.${d === 41 ? ' En grenat, les quarante valeurs du polynôme d’Euler.' : ''}`; } });
+      return `Entiers de $${d}$ à $${nb(d + k - 1)}$, dont $${nb(q)}$ ${mode === 'h' ? 'marqués au hasard parmi les impairs' : 'premiers'}.${d === 41 ? ' En grenat, les quarante valeurs du polynôme d’Euler.' : ''}`; } });
 }
 
 /* Mandelbrot et Julia */
@@ -118,7 +118,7 @@ if (mj) {
   const plus = mj.querySelector('[data-a="plus"]'), moins = mj.querySelector('[data-a="moins"]'), tout = mj.querySelector('[data-a="tout"]'), plein = mj.querySelector('[data-a="plein"]'), bts = [...mj.querySelectorAll('[data-v]')];
   const texte = () => {
     let x = 0, y = 0, n = 0; while (n < 2000 && x * x + y * y <= 4) { [x, y] = [x * x - y * y + c[0], 2 * x * y + c[1]]; n++; }
-    const k = Math.min(14, Math.max(4, 3 + Math.ceil(-Math.log10(v.z)))); dit.textContent = `c = ${dec(c[0], k).replace('-', '−')} ${c[1] < 0 ? '−' : '+'} ${dec(Math.abs(c[1]), k)} i. ` + (n < 2000 ? `La suite partie de 0 s’échappe après ${n} étape${n > 1 ? 's' : ''} : l’ensemble de Julia est en poussière.` : 'Après 2 000 étapes, la suite partie de 0 n’a pas dépassé 2 : l’ensemble de Julia semble d’un seul tenant, mais ce test ne le prouve pas.') + (v.z < 1 ? ` Zoom : × ${v.z > .1 ? dec(1 / v.z, 1) : nb(Number((1 / v.z).toPrecision(2)))}.` : '');
+    const k = Math.min(14, Math.max(4, 3 + Math.ceil(-Math.log10(v.z)))); Formules.ecrit(dit, `$c=${dec(c[0], k)}${c[1] < 0 ? '-' : '+'}${dec(Math.abs(c[1]), k)}\\,\\mathrm i$. ` + (n < 2000 ? `La suite partie de $0$ s’échappe après $${n}$ étape${n > 1 ? 's' : ''} : l’ensemble de Julia est en poussière.` : 'Après $2\\,000$ étapes, la suite partie de $0$ n’a pas dépassé $2$ : l’ensemble de Julia semble d’un seul tenant, mais ce test ne le prouve pas.') + (v.z < 1 ? ` Zoom : $\\times ${v.z > .1 ? dec(1 / v.z, 1) : nb(Number((1 / v.z).toPrecision(2)))}$.` : ''));
     plus.disabled = v.z <= RAP; moins.disabled = tout.disabled = v.z >= 1;
   };
   const vers = (x, y, z) => {
@@ -177,7 +177,7 @@ if ($('p-galton')) {
       if (N) { c.fillStyle = GREN; bi.forEach((b, k) => { c.beginPath(); c.arc(X(n, k), bas - b * N / m * hm, 3.4, 0, 7); c.fill(); }); }
       c.fillStyle = ENC; c.font = "15px KaTeX_Main,'STIX Two Text',serif"; c.textAlign = 'center'; if (u > 17) cases.forEach((_, k) => c.fillText(k, X(n, k), bas + 18));
       c.fillStyle = BLEU; for (const b of B) { const a = X(b.r, b.d), z = b.r < n ? X(b.r + 1, b.d + (b.s ? 1 : 0)) : a, y0 = Y(b.r), e = b.t; c.beginPath(); c.arc(a + (z - a) * e, y0 + v * e * e - 7 * Math.sin(Math.PI * e) * (1 - e), 4.2, 0, 7); c.fill(); }
-      const moy = N ? cases.reduce((s, q, k) => s + q * k, 0) / N : 0; return `${nb(N)} billes.` + (N ? ` Case moyenne : ${dec(moy, 2)}, pour une espérance de ${dec(n * p, 2)}.` : ''); } });
+      const moy = N ? cases.reduce((s, q, k) => s + q * k, 0) / N : 0; return `$${nb(N)}$ billes.` + (N ? ` Case moyenne : $${dec(moy, 2)}$, pour une espérance de $${dec(n * p, 2)}$.` : ''); } });
   rn.oninput2 = rp.oninput2 = () => { vide(); mille(400); };
 }
 
@@ -187,7 +187,7 @@ if ($('p-buffon')) {
   vide(); jette(150);
   figure('p-buffon', { pas: () => { jette(N < 60 ? (al() < .15 ? 1 : 0) : Math.min(40, Math.ceil(N / 200))); return N < 1e6; }, actions: { mille: () => jette(1000), raz: () => { vide(); return 'stop'; } },
     dessine: (c, W, H) => { const a = H / LAMES; c.strokeStyle = '#6b7f96'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i <= LAMES; i++) { const y = Math.min(H - .5, Math.max(.5, i * a)); c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); c.lineCap = 'round'; const f = Math.min(1, 220 / A.length + .3); for (const q of [false, true]) { c.strokeStyle = q ? GREN : BLEU; c.lineWidth = 1.6; c.globalAlpha = f; c.beginPath(); for (const [u, y, t, s] of A) if (s === q) { const X = u * W, dx = l * a / 2 * Math.cos(t), dy = l * a / 2 * Math.sin(t); c.moveTo(X - dx, y * a - dy); c.lineTo(X + dx, y * a + dy); } c.stroke(); } c.globalAlpha = 1;
-      return `${nb(N)} aiguilles, ${nb(C)} touchent une rainure (en grenat).` + (C ? ` Estimation de π : <b>${dec(2 * l * N / C, 4)}</b>` : '') + (N > 700 ? ' On ne voit que les 700 dernières.' : ''); } });
+      return `$${nb(N)}$ aiguilles, $${nb(C)}$ touchent une rainure (en grenat).` + (C ? ` Estimation de $\\pi$ : $${dec(2 * l * N / C, 4)}$.` : '') + (N > 700 ? ' On ne voit que les $700$ dernières.' : ''); } });
   r.oninput2 = () => { vide(); jette(150); };
 }
 }

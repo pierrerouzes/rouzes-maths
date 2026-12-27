@@ -33,20 +33,20 @@ const Site = (() => {
         for (const y of ell ? [a, b] : [a]) s += `<path class="ed" d="M${g} ${Y(y)}H${W - dr}"/>`;
       }
       if (ell) s += `<path class="ti" d="M${g} ${Y(2)}H${W - dr}"/>`;
-      if (G.as) s += `<path class="ti" d="M${X(G.as)} 0V${H - 28}"/><text x="${X(G.as)}" y="${Y(0) + 21}" text-anchor="middle">a</text>`;
+      if (G.as) s += `<path class="ti" d="M${X(G.as)} 0V${H - 28}"/><text x="${X(G.as)}" y="${Y(0) + 21}" text-anchor="middle">${Formules.svg('a')}</text>`;
       s += `<path class="ax" d="M${g} ${Y(0)}H${W}${o.bord ? '' : `M${g} ${H - 20}V4`}"/>`;
       const seg = G.as ? [P.filter(p => p[0] < G.as), P.filter(p => p[0] > G.as)] : [P];
       for (const q of seg) s += `<path class="cb" d="${path(q)}"/>`;
       if (z) {
         for (const q of seg) { const r = q.filter(p => p[0] >= z[0] && p[0] <= z[1]); if (r.length > 1) s += `<path class="in" d="${path(r)}"/>`; }
-        s += `<path class="in" d="M${X(z[0])} ${Y(0)}H${X(z[1])}"/>`; if (!G.as) s += `<text class="x0" x="${X(z[0])}" y="${Y(0) + 22}" text-anchor="middle">x₀</text>`;
-      } else s += `<path class="ti" d="M${X(v)} ${Y(f(v))}V${Y(0)}"/><circle class="pt" cx="${X(v)}" cy="${Y(f(v))}" r="8"/><text x="${X(v)}" y="${Y(0) + 21}" text-anchor="middle">n = ${v}</text>`;
+        s += `<path class="in" d="M${X(z[0])} ${Y(0)}H${X(z[1])}"/>`; if (!G.as) s += `<text class="x0" x="${X(z[0])}" y="${Y(0) + 22}" text-anchor="middle">${Formules.svg('x_0')}</text>`;
+      } else s += `<path class="ti" d="M${X(v)} ${Y(f(v))}V${Y(0)}"/><circle class="pt" cx="${X(v)}" cy="${Y(f(v))}" r="8"/><text x="${X(v)}" y="${Y(0) + 21}" text-anchor="middle">${Formules.svg('n = ' + v)}</text>`;
       const serre = ell && Y(2 - v) - Y(2) < 19;
-      for (const [y, t] of G.lab(v)) { if (serre && t === 'ℓ') continue; const k = o.bord ? (t.includes('−') ? 21 : -8) : 5 + (serre ? (y > 2 ? -5 : 7) : 0); s += `<text x="${lx}" y="${Y(y) + k}" text-anchor="${an}">${t}</text>`; }
+      for (const [y, t] of G.lab(v)) { if (serre && t === 'ℓ') continue; const k = o.bord ? (t.includes('−') ? 21 : -8) : 5 + (serre ? (y > 2 ? -5 : 7) : 0); s += `<text x="${lx}" y="${Y(y) + k}" text-anchor="${an}">${Formules.svg(t)}</text>`; }
       if (z && !o.fixe) { const y = Y(ell ? 2 + v : v), x = g + (W - g - dr) * (o.poi ?? .5); s += `<g class="h"><path d="M${g} ${y}H${W - dr}" stroke="transparent" stroke-width="34"/><circle class="ph" cx="${x}" cy="${y}" r="13"/><path class="fl" d="M${x - 4} ${y - 2}l4 -4l4 4M${x - 4} ${y + 2}l4 4l4 -4"/></g>`; }
       svg.innerHTML = s;
-      if (inp) { inp.value = v; el.querySelector('output').textContent = n(v, id === 'exp' ? 0 : ell ? 2 : 1); }
-      const d = el.querySelector('.dit'); if (d) d.textContent = G.dit(v, [z]);
+      if (inp) { inp.value = v; Formules.note(el.querySelector('output'), n(v, id === 'exp' ? 0 : ell ? 2 : 1)); }
+      const d = el.querySelector('.dit'); if (d) Formules.ecrit(d, G.dit(v, [z]));
       o.on && o.on(v, z, geo);
     }
     const met = w => { const p = G.s[3]; v = Math.max(G.s[1], Math.min(G.s[2], Math.round(w / p) * p)); draw(); };

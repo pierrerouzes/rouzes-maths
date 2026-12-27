@@ -110,7 +110,7 @@
   width: 100%;
   height: 340px;
   background: var(--pap);
-  font-family: inherit;
+  font-family: KaTeX_Main, 'STIX Two Text', serif;
   font-size: 15px;
 }
 
@@ -263,3 +263,9 @@
 .simu{border-top:1px solid var(--fil);margin-top:56px;padding-top:36px;scroll-margin-top:80px}.simu>h2{margin-top:0}.simu>p{max-width:44em;margin:14px 0 24px}.simu .qs{max-width:44em;margin-top:28px}.simu .qs p,.simu>p{font-size:inherit}
 @media print{.simu .sim,.simu details{display:none}}
 [data-simulation="jensen"] .sim-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))!important}[data-simulation="jensen"] .sim-choice{grid-column:1/-1;max-width:400px}
+
+/* Choix d'une fonction, écrit en formules */
+.sim .sim-formules{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:.5rem;align-items:center;margin-bottom:.4rem}.sim .sim-formules>div{display:flex;flex-wrap:wrap;gap:8px}
+.sim .sim-formules button{border:1px solid var(--fil);background:var(--pap);color:var(--enc);padding:6px 14px;min-height:46px;cursor:pointer}.sim .sim-formules button:hover{border-color:var(--enc)}.sim .sim-formules button[aria-pressed=true]{border-color:var(--gren);box-shadow:inset 0 0 0 1px var(--gren)}
+.sim .sim-math{font-size:17px!important}.sim .dit{line-height:1.75}.sim .dit .katex{white-space:nowrap}
+@media(max-width:560px){.sim .sim-formules{grid-template-columns:minmax(0,1fr)}}

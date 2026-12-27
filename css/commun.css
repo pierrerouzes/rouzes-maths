@@ -8,3 +8,5 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 @media(max-width:560px){.pts{grid-template-columns:repeat(5,minmax(0,1fr))}.rep{flex-wrap:wrap}.rep input,.rep button{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mi{font-family:KaTeX_Math;font-style:italic}.nb{white-space:nowrap}

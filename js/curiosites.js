@@ -17,7 +17,7 @@ function courbe(c, f, X, Y, x0, x1, pas, coul, ep, al = 1) {
 function repere(c, W, H, hm, P) {
   const g = 22, X = x => g + x * (W - 2 * g), Y = y => H - 34 - y / hm * (H - 48);
   c.strokeStyle = P.axe; c.lineWidth = 1; c.beginPath(); c.moveTo(X(0) - 12, Y(0)); c.lineTo(X(1) + 12, Y(0)); c.stroke();
-  c.fillStyle = P.txt; c.font = "17px KaTeX_Main,'STIX Two Text',serif"; c.textAlign = 'center'; [[0, '0'], [.5, '½'], [1, '1']].forEach(([x, t]) => { c.beginPath(); c.moveTo(X(x), Y(0) - 4); c.lineTo(X(x), Y(0) + 4); c.stroke(); c.fillText(t, X(x), Y(0) + 24); });
+  c.fillStyle = P.txt; c.font = "17px KaTeX_Main,'STIX Two Text',serif"; c.textAlign = 'center'; [[0, '0'], [.5, '0,5'], [1, '1']].forEach(([x, t]) => { c.beginPath(); c.moveTo(X(x), Y(0) - 4); c.lineTo(X(x), Y(0) + 4); c.stroke(); c.fillText(t, X(x), Y(0) + 24); });
   return [X, Y];
 }
 
@@ -30,7 +30,7 @@ if (so) {
     if (N <= 6) courbe(c, x => d(2 ** (N - 1) * x) / 2 ** (N - 1), X, Y, 0, 1, .5, CLAIR.fin, 1.4, .8);
     courbe(c, x => S(x, N), X, Y, 0, 1, .5, CLAIR.fort, 2);
   });
-  const maj = () => { const N = +r.value; o.textContent = N; t.textContent = N === 1 ? 'Un seul terme : la fonction d.' : `En grenat, la somme des ${N} premiers termes.` + (N <= 6 ? ' En bleu soutenu, le dernier terme ajouté.' : ' Les termes suivants changent la courbe de moins d’un centième.'); go(); };
+  const maj = () => { const N = +r.value; Formules.note(o, String(N)); Formules.ecrit(t, N === 1 ? 'Un seul terme : la fonction $d$.' : `En grenat, la somme des $${N}$ premiers termes.` + (N <= 6 ? ' En bleu soutenu, le dernier terme ajouté.' : ' Les termes suivants changent la courbe de moins d’un centième.')); go(); };
   r.oninput = maj; maj();
 }
 
@@ -44,7 +44,7 @@ function vue(c, W, H, z, f, y0, P, voisines) {
 const Tz = z => x => S(x, Math.ceil(2 * z) + 22), calme = matchMedia('(prefers-reduced-motion: reduce)');
 function zoom(boite, canevas, max) {
   let z = 0, but = 0, id = 0; const B = [...boite.querySelectorAll('[data-z]')], o = boite.querySelector('output'), go = canevas.map(([cv, f]) => toile(cv, (c, W, H) => f(c, W, H, z)));
-  const dit = () => { o.textContent = but ? `Grossissement : ${(4 ** but).toLocaleString('fr-FR')}` : 'Grossissement : 1'; B.forEach(b => b.disabled = +b.dataset.z > 0 ? but >= max : but <= 0); };
+  const dit = () => { Formules.ecrit(o, `Grossissement : $${(4 ** but).toLocaleString('fr-FR')}$`); B.forEach(b => b.disabled = +b.dataset.z > 0 ? but >= max : but <= 0); };
   const va = k => { but = Math.max(0, Math.min(max, but + k)); dit(); cancelAnimationFrame(id); const dep = z, t0 = performance.now(); const pas = t => { const u = calme.matches ? 1 : Math.min(1, Math.max(0, t - t0) / 1100), e = u * u * (3 - 2 * u); z = u === 1 ? but : dep + (but - dep) * e; go.forEach(g => g()); if (u < 1) id = requestAnimationFrame(pas); }; id = requestAnimationFrame(pas); };
   B.forEach(b => b.onclick = () => va(+b.dataset.z)); dit();
 }
@@ -56,7 +56,7 @@ document.querySelectorAll('.une2').forEach(un => zoom(un, [[un.querySelector('ca
 const ca = $('cu-a');
 if (ca) {
   const r = ca.querySelector('input'), o = ca.querySelector('output'), t = ca.querySelector('.dit'), go = toile(ca.querySelector('canvas'), (c, W, H) => { const a = +r.value, [X, Y] = repere(c, W, H, .9, CLAIR); if (Math.abs(a - .25) > .001) courbe(c, x => 2 * x * (1 - x), X, Y, 0, 1, 1, CLAIR.fin, 1, .4); courbe(c, x => S(x, 40, a), X, Y, 0, 1, .4, CLAIR.fort, 1.8); });
-  const maj = () => { const a = +r.value; o.textContent = fr(a, 2); t.textContent = a < .245 ? 'Points anguleux tournés vers le haut, en ½, ¼, ¾…' : a < .255 ? 'Une parabole, parfaitement lisse.' : a < .495 ? 'Des creux pointus apparaissent en ½, ¼, ¾… En bleu, la parabole.' : a < .505 ? 'La fonction T : plus aucune tangente, nulle part.' : 'Encore plus rugueuse : toujours continue, toujours dérivable nulle part.'; go(); };
+  const maj = () => { const a = +r.value; Formules.note(o, fr(a, 2)); Formules.ecrit(t, a < .245 ? 'Points anguleux tournés vers le haut, en $\\frac12$, $\\frac14$, $\\frac34$…' : a < .255 ? 'Une parabole, parfaitement lisse.' : a < .495 ? 'Des creux pointus apparaissent en $\\frac12$, $\\frac14$, $\\frac34$… En bleu, la parabole.' : a < .505 ? 'La fonction $T$ : plus aucune tangente, nulle part.' : 'Encore plus rugueuse : toujours continue, toujours dérivable nulle part.'); go(); };
   r.oninput = maj; maj();
 }
 
