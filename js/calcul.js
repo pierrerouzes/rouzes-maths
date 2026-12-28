@@ -377,12 +377,14 @@ const Calcul = (() => {
       const m = forme(e, n); return m ? { ok: false, msg: m, presque: true } : { ok: true };
     } catch { return { ok: null, msg: 'Je n’arrive pas à lire cette réponse. Vérifie les parenthèses.' }; }
   }
+  // Consigne d'un calcul, avec tout ce qui est mathématique entre $…$
+  const consigne = c => c.replace('ℝ', '$\\mathbb{R}$').replace(/ln\((\w)\)/, '$$\\ln($1)$$').replace(/x > 0/, '$$x>0$$').replace(/a√(\d)/, '$$a\\sqrt{$1}$$').replace(/ de f(?=[ .])/, ' de $$f$$').replace(/\]0 ; \+∞\[/, '$$]0\\,;+\\infty[$$').replace(/\[([−\d]+) ; ([−\d]+)\]/, (m, a, b) => `$[${a}\\,;${b}]$`.replace(/−/g, '-'));
   function latex(L, titre) {
     let c = '', o = `% ${titre}\n\\begin{enumerate}\n`, s = '% Corrigé\n\\begin{enumerate}\n';
-    const cs = [...new Set(L.map(e => e.c))], C = t => t.replace('ℝ', '$\\mathbb{R}$').replace(/ln\((\d)\)/, (m, d) => `$\\ln(${d})$`).replace(/a√(\d)/, (m, d) => `$a\\sqrt{${d}}$`);
+    const cs = [...new Set(L.map(e => e.c))], C = consigne;
     for (const e of L) { o += `  \\item ${cs.length > 1 ? C(e.c) + ' ' : ''}$${e.tq}$\n`; s += `  \\item $${e.ta}$\n`; }
     return (cs.length === 1 ? C(cs[0]) + '\n' : '') + o + '\\end{enumerate}\n\n' + s + '\\end{enumerate}\n';
   }
-  return { themes, planche, check, latex, T, rel, limq, parse, ev, near, lval };
+  return { themes, planche, check, latex, consigne, T, rel, limq, parse, ev, near, lval };
 })();
 if (typeof module !== 'undefined') module.exports = Calcul;

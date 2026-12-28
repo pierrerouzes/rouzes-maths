@@ -7,7 +7,7 @@ const Site = (() => {
   const phrase = t => { const L = []; let i = 0, a = 0, p = 0; while (i < t.length) { if (!p && t.startsWith('\\text{', i)) { let j = i + 6, q = 1; do { if (t[j] === '{') q++; if (t[j] === '}') q--; j++; } while (q); if (i > a) L.push([0, t.slice(a, i)]); L.push([1, t.slice(i + 6, j - 1)]); i = a = j; continue; } if (t[i] === '\\') i++; else if (t[i] === '{') p++; else if (t[i] === '}') p--; i++; } if (a < t.length) L.push([0, t.slice(a)]); if (!L.some(([x, y]) => x && y.length > 9)) return `<div class="m">${K(t)}</div>`; try { return `<p class="ph">${L.map(([x, y]) => x ? y.replace(/&/g, '&amp;').replace(/</g, '&lt;') : katex.renderToString('\\displaystyle ' + y, { throwOnError: true, strict: false })).join('')}</p>`; } catch { return `<div class="m">${K(t)}</div>`; } };
   const n = (v, d = 1) => v.toFixed(d).replace('.', ',');
   const tire = () => String(1000 + Math.floor(Math.random() * 9000));
-  const cons = c => c.replace(/ln\((\d)\)/, (m, d) => K('\\ln(' + d + ')', false)).replace(/a√(\d)/, (m, d) => K('a\\sqrt{' + d + '}', false));
+  const cons = c => Calcul.consigne(c).replace(/\$([^$]+)\$/g, (m, t) => K(t, false));
   const exemple = t => K(TH[t].ext ? TH[t].ext : TH[t].exl ? Calcul.limq(...TH[t].exl) : Calcul.rel(TH[t].ex));
 
   /* Figure : on tire la poignée dans le dessin, ou on se sert du curseur */
