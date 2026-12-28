@@ -178,4 +178,52 @@ if ($('p-buffon')) {
       return `$${nb(N)}$ aiguilles, $${nb(C)}$ touchent une rainure (en grenat).` + (C ? ` Estimation de $\\pi$ : $${dec(2 * l * N / C, 4)}$.` : '') + (N > 700 ? ' On ne voit que les $700$ dernières.' : ''); } });
   r.oninput2 = () => { vide(); jette(150); };
 }
+
+/* Diagramme de Feigenbaum : à gauche les termes de la suite, à droite le diagramme (points calculés une fois, gardés en image) */
+if ($('p-feig')) {
+  const ra = $('p-feig-a'), ru = $('p-feig-u'), f = (a, x) => a * x * (1 - x), CADRE = [3.42, 3.68, .26, .74];
+  // a min, a max, u min, u max, pas du curseur, valeur de a au départ, graduations de a et de u
+  const VUES = { droite: [2.9, 4, 0, 1, .01, 3.2, [3, 3.5, 4], [0, .5, 1]], tout: [0, 4, 0, 1, .01, 2.6, [0, 1, 2, 3, 4], [0, .5, 1]], zoom: [...CADRE, .001, 3.5, [3.45, 3.5, 3.55, 3.6, 3.65], [.3, .5, .7]] };
+  let vue = 'droite', img = null, cle = '', zone = null, avant = 0, dit = '', cleDit = '';
+  const fr = v => String(+v.toFixed(3)).replace('.', ','), regle = a => { ra.value = a; ra.maj(); };
+  const image = (w, h) => {
+    const k = [vue, w, h].join(); if (k === cle) return img; cle = k; img = document.createElement('canvas'); img.width = w; img.height = h;
+    const [a0, a1, u0, u1] = VUES[vue], g = img.getContext('2d'), I = g.createImageData(w, h), D = I.data, C = new Uint16Array(h + 1);
+    for (let i = 0; i < w; i++) { const a = a0 + (a1 - a0) * (i + .5) / w; let x = .3; C.fill(0); for (let n = 0; n < 1500; n++) x = f(a, x); for (let n = 0; n < 800; n++) { x = f(a, x); const y = Math.floor((u1 - x) / (u1 - u0) * h); if (y >= 0 && y < h) { C[y]++; C[y + 1]++; } } for (let y = 0; y < h; y++) if (C[y]) { const o = 4 * (y * w + i); D[o] = 31; D[o + 1] = 68; D[o + 2] = 112; D[o + 3] = 255 * (1 - Math.exp(-.35 * C[y])); } }
+    g.putImageData(I, 0, 0); return img;
+  };
+  // Valeurs dont la suite se rapproche : cycle de longueur au plus 64, cherché après 60 000 termes
+  const cycle = (a, u) => { let x = u; for (let n = 0; n < 60000; n++) x = f(a, x); const L = [x]; for (let n = 0; n < 192; n++) L.push(x = f(a, x)); for (let p = 1; p <= 64; p++) { let ok = true; for (let n = 0; ok && n < 128; n++) ok = Math.abs(L[n] - L[n + p]) < 2e-5; if (ok) return L.slice(0, p); } return null; };
+  const phrase = (a, u) => {
+    const k = a + '/' + u; if (k === cleDit) return dit; cleDit = k; const d = `Pour $a=${fr(a)}$ et $u_0=${fr(u)}$, `, l = 1 - 1 / a;
+    if (a <= 1) return dit = d + 'la suite converge vers $0$.';
+    if (a <= 3) return dit = d + `la suite converge vers $1-\\tfrac1a${Math.abs(l * 1000 - Math.round(l * 1000)) < 1e-6 ? `=${fr(l)}` : `\\approx ${dec(l, 3)}`}$.`;
+    const c = cycle(a, u); if (!c) return dit = d + 'on n’observe aucune régularité.';
+    if (c.length === 1) return dit = d + `la suite est constante à partir d’un certain rang, égale à $${fr(c[0])}$.`;
+    const v = c.slice().sort((x, y) => x - y).map(x => `$${dec(x, 3)}$`); return dit = d + `les termes se rapprochent de $${c.length}$ valeurs` + (c.length <= 4 ? ` : environ ${v.slice(0, -1).join(' ; ')} et ${v.at(-1)}.` : '.');
+  };
+  const T = "15px KaTeX_Main,'STIX Two Text',serif", TI = "italic 17px KaTeX_Math,'STIX Two Text',serif";
+  const F = figure('p-feig', {
+    fini: () => +ra.value >= +ra.max, pas: () => { const t = performance.now(); if (t - avant < 80) return; avant = t; regle(+ra.value + +ra.step); return +ra.value < +ra.max; },
+    actions: { raz: () => { regle(ra.min); return 'stop'; } },
+    choix: v => { vue = v; const [a0, a1, , , s, d] = VUES[v], a = +ra.value; ra.min = a0; ra.max = a1; ra.step = s; regle(a >= a0 && a <= a1 && v !== 'zoom' ? a : d); },
+    dessine: (c, W, H) => {
+      const a = +ra.value, u = +ru.value, large = W > 700, m = 40, [a0, a1, u0, u1, , , ga, gu] = VUES[vue];
+      const G = large ? [m, 24, W * .4 - m, H - 24 - 36] : [m, 22, W - m - 14, H * .36 - 22], B = large ? [W * .4 + m + 14, 24, W * .6 - m - 14 - 20, H - 24 - 36] : [m, H * .36 + 58, W - m - 14, H * .64 - 58 - 34];
+      const axes = ([x, y, w, h], gx, gy, X, Y, nx, ny) => { c.strokeStyle = ENC; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); gx.forEach(v => { c.moveTo(X(v), y + h); c.lineTo(X(v), y + h + 5); }); gy.forEach(v => { c.moveTo(x - 5, Y(v)); c.lineTo(x, Y(v)); }); c.stroke(); c.fillStyle = ENC; c.font = T; c.textAlign = 'center'; gx.forEach(v => c.fillText(fr(v), X(v), y + h + 20)); c.textAlign = 'right'; gy.forEach(v => c.fillText(fr(v), x - 8, Y(v) + 5)); c.textAlign = 'left'; c.font = TI; c.fillText(ny, x + 7, y - 6); if (ny === 'u') { const q = c.measureText('u').width; c.font = "italic 12px KaTeX_Math,'STIX Two Text',serif"; c.fillText('n', x + 8 + q, y - 2); c.font = TI; } c.fillText(nx, x + w + 5, y + h + 5); };
+      // Suite
+      const M = 50, X = n => G[0] + 6 + n / M * (G[2] - 12), Y = v => G[1] + (1 - v) * G[3], S = [u]; while (S.length <= M) S.push(f(a, S.at(-1)));
+      c.strokeStyle = '#9db4cc'; c.lineWidth = 1; c.beginPath(); S.forEach((v, n) => c[n ? 'lineTo' : 'moveTo'](X(n), Y(v))); c.stroke(); c.fillStyle = BLEU; S.forEach((v, n) => { c.beginPath(); c.arc(X(n), Y(v), large ? 3 : 2.4, 0, 7); c.fill(); });
+      axes(G, [0, 10, 20, 30, 40, 50], [0, .5, 1], X, Y, 'n', 'u');
+      // Diagramme
+      const r = Math.min(2, devicePixelRatio || 1), U = v => B[0] + (v - a0) / (a1 - a0) * B[2], V = v => B[1] + (u1 - v) / (u1 - u0) * B[3]; zone = B;
+      c.drawImage(image(Math.round(B[2] * r), Math.round(B[3] * r)), ...B); if (vue !== 'zoom') { c.strokeStyle = GREN; c.lineWidth = 1.2; c.strokeRect(U(CADRE[0]), V(CADRE[3]), U(CADRE[1]) - U(CADRE[0]), V(CADRE[2]) - V(CADRE[3])); }
+      axes(B, ga, gu, U, V, 'a', 'u'); c.strokeStyle = GREN; c.lineWidth = 1.6; c.beginPath(); c.moveTo(U(a), B[1]); c.lineTo(U(a), B[1] + B[3]); c.stroke();
+      return phrase(a, u);
+    } });
+  // Cliquer ou glisser sur le diagramme choisit a
+  const vers = e => { const q = F.cv.getBoundingClientRect(), [x, , w] = zone, [a0, a1] = VUES[vue]; regle(a0 + Math.max(0, Math.min(1, (e.clientX - q.left - x) / w)) * (a1 - a0)); F.peint(); }, dans = e => { const q = F.cv.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top; return zone && x > zone[0] - 8 && x < zone[0] + zone[2] + 8 && y > zone[1] - 8 && y < zone[1] + zone[3] + 8; };
+  let tire = false; F.cv.style.touchAction = 'pan-y'; F.cv.onpointerdown = e => { if (!dans(e)) return; F.stop(); tire = true; F.cv.setPointerCapture(e.pointerId); vers(e); }; F.cv.onpointermove = e => { F.cv.style.cursor = tire || dans(e) ? 'ew-resize' : ''; if (tire) vers(e); }; F.cv.onpointerup = F.cv.onpointercancel = () => { tire = false; };
+}
+
 }
