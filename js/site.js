@@ -60,7 +60,7 @@ cale(); document.fonts?.ready.then(cale); let lar = innerWidth; addEventListener
 if ($('gal')) {
   const F = [...document.querySelectorAll('#gal article')], B = [...document.querySelectorAll('#vig button')];
   const vis = i => { F.forEach((f, k) => f.hidden = k !== i); B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const m = F[i].querySelector('.m'); m.style.fontSize = ''; const r = m.clientWidth / m.scrollWidth; if (r < 1) m.style.fontSize = Math.max(15, parseFloat(getComputedStyle(m).fontSize) * r * .98) + 'px'; };
-  B.forEach((b, i) => b.onclick = () => vis(i)); vis(4); document.fonts?.ready.then(() => vis(B.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
+  B.forEach((b, i) => b.onclick = () => vis(i)); vis(Math.max(0, F.findIndex(f => !f.hidden))); document.fonts?.ready.then(() => vis(B.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
 }
 
 /* Figures sur les limites */
