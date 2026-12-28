@@ -190,7 +190,7 @@ CORRIGÉ : - Notons $r$ la raison de la suite. Pour passer du rang 3 au rang 8, 
 - Avec un budget de 150 €, quelle formule permet le plus de séances ?
 
 CORRIGÉ : - Avec la formule A, on paie seulement les séances donc $a(n)=9n$. Avec la formule B, on paie d’abord la carte puis les séances, d’où $b(n)=60+5n$.
-- On cherche les entiers $n$ tels que $b(n)15$. La formule B est donc strictement moins chère à partir de 16 séances (pour 15 séances, les deux formules coûtent 135 €).
+- On cherche les entiers $n$ tels que $b(n)<a(n)$, c’est-à-dire $60+5n<9n$. Cette inéquation équivaut à $60<4n$, soit $n>15$. La formule B est donc strictement moins chère à partir de 16 séances (pour 15 séances, les deux formules coûtent 135 €).
 - Avec la formule A, on a $\dfrac{150}{9}\approx16{,}7$ donc on peut faire 16 séances. Avec la formule B, il reste $150-60=90$ € après l’achat de la carte, ce qui permet de faire $\dfrac{90}{5}=18$ séances. C’est donc la formule B qui permet de faire le plus de séances.
 
 === Fonctions du second degré ===
@@ -237,14 +237,27 @@ CORRIGÉ : - Le ballon est au sol lorsque $h(x)=0$. Or un produit est nul si et 
 - Combien de savons doit-elle vendre pour que le bénéfice soit maximal ? Quel est ce bénéfice ?
 
 CORRIGÉ : - On développe : $-(x-2)(x-10)=-(x^2-10x-2x+20)=-(x^2-12x+20)=-x^2+12x-20=B(x)$.
-- D’après la question précédente, les racines de $B$ sont $2$ et $10$. Le coefficient de $x^2$ est négatif donc $B(x)$ est strictement positif entre les racines, c’est-à-dire pour $2On dit qu’une suite $u$ à termes strictement positifs est géométrique si l’on passe d’un terme au terme suivant en multipliant toujours par le même nombre $q>0$. Ce nombre $q$ s’appelle la raison de la suite :
+- D’après la question précédente, les racines de $B$ sont $2$ et $10$. Le coefficient de $x^2$ est négatif donc $B(x)$ est strictement positif entre les racines, c’est-à-dire pour $2<x<10$. Or $x$ est en centaines de savons, donc l’artisane doit vendre strictement plus de 200 savons et strictement moins de 1 000 savons.
+- Le maximum est atteint au milieu des racines, c’est-à-dire en $\dfrac{2+10}{2}=6$, et $B(6)=-(6-2)(6-10)=-4\times(-4)=16$. L’artisane doit donc vendre 600 savons, et son bénéfice est alors de 1 600 €.
+
+=== Suites géométriques et fonctions exponentielles ===
+
+[Essentiel] Suite géométrique
+On dit qu’une suite $u$ à termes strictement positifs est géométrique si l’on passe d’un terme au terme suivant en multipliant toujours par le même nombre $q>0$. Ce nombre $q$ s’appelle la raison de la suite :
 $$u(n+1)=q\times u(n).$$
 
 [Essentiel] Terme de rang $n$
 Pour aller du rang $0$ au rang $n$, on multiplie $n$ fois par la raison, donc $u(n)=u(0)\times q^n$. Si la suite commence au rang 1, la formule devient $u(n)=u(1)\times q^{\,n-1}$.
 
 [Essentiel] Sens de variation
-Supposons $u(0)>0$. La suite est croissante si $q>1$, décroissante si $0Soit $a>0$. La fonction $x\mapsto a^x$ prolonge la suite des puissances de $a$ : on peut maintenant calculer $a^x$ pour tout réel $x\geqslant0$, et plus seulement pour les entiers. Cette fonction est croissante si $a>1$, décroissante si $0Supposons qu’une grandeur soit multipliée par $C>0$ en $n$ périodes, avec $n\geqslant1$. Le taux moyen $t$ par période (écrit sous forme décimale) est le taux qui, répété $n$ fois, donnerait la même évolution. On a donc $(1+t)^n=C$, d’où
+Supposons $u(0)>0$. La suite est croissante si $q>1$, décroissante si $0<q<1$ et constante si $q=1$. Rappelons aussi qu’augmenter de $t\,\%$ revient à multiplier par $1+\dfrac{t}{100}$, et que diminuer de $t\,\%$ revient à multiplier par $1-\dfrac{t}{100}$. C’est pour cela que les suites géométriques apparaissent dès qu’il y a un pourcentage constant.
+
+[Essentiel] Fonction exponentielle de base $a$
+Soit $a>0$. La fonction $x\mapsto a^x$ prolonge la suite des puissances de $a$ : on peut maintenant calculer $a^x$ pour tout réel $x\geqslant0$, et plus seulement pour les entiers. Cette fonction est croissante si $a>1$, décroissante si $0<a<1$ et constante si $a=1$. De plus, les règles de calcul sur les puissances restent valables, par exemple :
+$$a^{x+y}=a^x\times a^y.$$
+
+[Essentiel] Taux d’évolution moyen
+Supposons qu’une grandeur soit multipliée par $C>0$ en $n$ périodes, avec $n\geqslant1$. Le taux moyen $t$ par période (écrit sous forme décimale) est le taux qui, répété $n$ fois, donnerait la même évolution. On a donc $(1+t)^n=C$, d’où
 $$t=C^{\frac1n}-1.$$
 
 [Exercice 1] Une population qui augmente

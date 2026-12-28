@@ -49,7 +49,10 @@ On dit qu’une suite $(u_n)$ est géométrique de raison $q>0$ si $u_{n+1}=q\,u
 $$u_n=u_0\times q^n\qquad\text{et}\qquad u_n=u_p\times q^{\,n-p}.$$
 
 [Essentiel] Sens de variation
-Supposons $u_0>0$. La suite est croissante si $q>1$, et décroissante si $0La moyenne géométrique de deux réels positifs $a$ et $b$ est $\sqrt{ab}$. Dans une suite géométrique à termes positifs, chaque terme (à partir du deuxième) est la moyenne géométrique du terme qui le précède et du terme qui le suit.
+Supposons $u_0>0$. La suite est croissante si $q>1$, et décroissante si $0<q<1$.
+
+[Essentiel] Moyenne géométrique
+La moyenne géométrique de deux réels positifs $a$ et $b$ est $\sqrt{ab}$. Dans une suite géométrique à termes positifs, chaque terme (à partir du deuxième) est la moyenne géométrique du terme qui le précède et du terme qui le suit.
 
 [Essentiel] Somme de termes consécutifs
 Supposons $q\neq1$. On a alors :
@@ -92,7 +95,7 @@ Les règles de calcul sont les mêmes que pour les puissances entières. Pour to
 $$a^{x+y}=a^x\,a^y\qquad a^{x-y}=\dfrac{a^x}{a^y}\qquad a^{-x}=\dfrac1{a^x}\qquad(a^x)^y=a^{xy}$$
 
 [Essentiel] Sens de variation
-La fonction $x\mapsto a^x$ est croissante si $a>1$, décroissante si $00$. En revanche, son sens de variation est inversé lorsque $k<0$.
+La fonction $x\mapsto a^x$ est croissante si $a>1$, décroissante si $0<a<1$ et constante si $a=1$. Si l’on multiplie par une constante $k$, la fonction $x\mapsto k\,a^x$ a le même sens de variation lorsque $k>0$. En revanche, son sens de variation est inversé lorsque $k<0$.
 
 [Essentiel] Racine $n$-ième et taux moyen
 Soient $C>0$ et $n$ un entier avec $n\geqslant1$. L’équation $x^n=C$ admet une unique solution strictement positive, qui est $x=C^{\frac1n}$. On utilise ce résultat pour calculer des taux moyens : si une grandeur est multipliée par $C$ en $n$ périodes, alors le taux d’évolution moyen par période est $t=C^{\frac1n}-1$.
@@ -143,7 +146,10 @@ Le logarithme transforme les produits en sommes. Pour $a>0$, $b>0$ et $x$ réel,
 $$\log(ab)=\log a+\log b\qquad\log\dfrac ab=\log a-\log b\qquad\log(a^x)=x\log a$$
 
 [Essentiel] Résoudre $a^x=b$
-Le logarithme permet de résoudre les équations dans lesquelles l’inconnue est en exposant. Soient $a>0$ avec $a\neq1$, et $b>0$. On applique $\log$ aux deux membres de $a^x=b$, et il vient $x\log a=\log b$, d’où $x=\dfrac{\log b}{\log a}$. Si $b\leqslant0$, il n’y a pas de solution, car $a^x$ est strictement positif. Pour une inéquation, il faut faire attention au signe de $\log a$ : si $0Calculer :
+Le logarithme permet de résoudre les équations dans lesquelles l’inconnue est en exposant. Soient $a>0$ avec $a\neq1$, et $b>0$. On applique $\log$ aux deux membres de $a^x=b$, et il vient $x\log a=\log b$, d’où $x=\dfrac{\log b}{\log a}$. Si $b\leqslant0$, il n’y a pas de solution, car $a^x$ est strictement positif. Pour une inéquation, il faut faire attention au signe de $\log a$ : si $0<a<1$, alors $\log a<0$ et l’inégalité change de sens lorsque l’on divise.
+
+[Exercice 1] Calculer sans calculatrice
+ÉNONCÉ : Calculer :
 - $\log1\,000$
 - $\log0{,}01$
 - $\log4+\log25$

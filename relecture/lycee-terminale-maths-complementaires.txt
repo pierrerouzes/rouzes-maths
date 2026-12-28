@@ -7,7 +7,10 @@ Soit $q\geqslant0$. Le comportement de la suite $(q^n)$ dépend de la position d
 - si $0\leqslant q<1$, alors $q^n$ tend vers $0$ ;
 - si $q>1$, alors $q^n$ tend vers $+\infty$.
 
-On en déduit que, pour $0On calcule la limite d’une somme, d’un produit ou d’un quotient à partir de la limite de chaque terme, sauf lorsque l’on tombe sur une forme indéterminée. De plus, si un dénominateur tend vers $0$, il faut aussi connaître son signe. Enfin, lorsque l’on sait encadrer une suite, on peut utiliser le théorème des gendarmes : si $v_n\leqslant u_n\leqslant w_n$ et si les suites $(v_n)$ et $(w_n)$ tendent vers le même réel $\ell$, alors $(u_n)$ tend aussi vers $\ell$.
+On en déduit que, pour $0<q<1$, la somme $1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}$ tend vers $\dfrac1{1-q}$. En effet, $q^{n+1}$ tend vers $0$.
+
+[Essentiel] Opérations et comparaison
+On calcule la limite d’une somme, d’un produit ou d’un quotient à partir de la limite de chaque terme, sauf lorsque l’on tombe sur une forme indéterminée. De plus, si un dénominateur tend vers $0$, il faut aussi connaître son signe. Enfin, lorsque l’on sait encadrer une suite, on peut utiliser le théorème des gendarmes : si $v_n\leqslant u_n\leqslant w_n$ et si les suites $(v_n)$ et $(w_n)$ tendent vers le même réel $\ell$, alors $(u_n)$ tend aussi vers $\ell$.
 
 [Essentiel] Suite arithmético-géométrique
 Il s’agit d’une suite qui vérifie $u_{n+1}=a\,u_n+b$, avec $a\neq1$. L’idée est de se ramener à une suite géométrique, et la méthode est toujours la même :
@@ -245,7 +248,8 @@ L’intégrale est linéaire, c’est-à-dire que l’on peut intégrer une somm
 $$\int_a^cf(x)\,\mathrm dx=\int_a^bf(x)\,\mathrm dx+\int_b^cf(x)\,\mathrm dx.$$Enfin, si $f\geqslant g$ sur $[a\,;b]$, l’aire comprise entre les deux courbes est $\displaystyle\int_a^b\bigl(f(x)-g(x)\bigr)\,\mathrm dx$.
 
 [Essentiel] Valeur moyenne
-Soit $f$ une fonction continue sur $[a\,;b]$, avec $aConcrètement, lorsque $f$ est positive, $\mu$ est la hauteur du rectangle de base $[a\,;b]$ qui a la même aire que le domaine situé sous la courbe.
+Soit $f$ une fonction continue sur $[a\,;b]$, avec $a<b$. On appelle valeur moyenne de $f$ sur $[a\,;b]$ le nombre
+$$\mu=\dfrac1{b-a}\int_a^bf(x)\,\mathrm dx.$$Concrètement, lorsque $f$ est positive, $\mu$ est la hauteur du rectangle de base $[a\,;b]$ qui a la même aire que le domaine situé sous la courbe.
 
 [Exercice 1] Calculer une intégrale
 ÉNONCÉ : Calculer :
@@ -288,7 +292,8 @@ On répète $n$ fois la même épreuve de Bernoulli de paramètre $p$, de façon
 $$P(X=k)=\dbinom nkp^k(1-p)^{n-k},\qquad E(X)=np,\qquad V(X)=np(1-p).$$
 
 [Essentiel] Loi géométrique
-Cette fois, on répète la même épreuve de Bernoulli de paramètre $p$, avec $0k)=(1-p)^k,\qquad E(X)=\dfrac1p.$$Cette loi est sans mémoire : pour tous entiers naturels $s$ et $t$, on a $P_{X>s}(X>s+t)=P(X>t)$. Autrement dit, avoir déjà échoué $s$ fois ne change rien pour la suite.
+Cette fois, on répète la même épreuve de Bernoulli de paramètre $p$, avec $0<p<1$, de façon indépendante et jusqu’à obtenir un premier succès. On note $X$ le rang de ce premier succès. On dit que $X$ suit la loi géométrique de paramètre $p$ et, pour tout entier $k\geqslant1$, on a :
+$$P(X=k)=(1-p)^{k-1}p,\qquad P(X>k)=(1-p)^k,\qquad E(X)=\dfrac1p.$$Cette loi est sans mémoire : pour tous entiers naturels $s$ et $t$, on a $P_{X>s}(X>s+t)=P(X>t)$. Autrement dit, avoir déjà échoué $s$ fois ne change rien pour la suite.
 
 [Exercice 1] Le premier six
 ÉNONCÉ : On lance un dé équilibré jusqu’à obtenir un six. On note $X$ le nombre de lancers.
@@ -327,7 +332,11 @@ On appelle densité sur un intervalle $I$ une fonction $f$ continue et positive 
 $$P(a\leqslant X\leqslant b)=\int_a^bf(x)\,\mathrm dx.$$En particulier, $P(X=a)=0$. On peut donc remplacer les inégalités larges par des inégalités strictes sans changer la probabilité.
 
 [Essentiel] Loi uniforme sur $[a,;b]$
-Soient $a$ et $b$ deux réels avec $aSoit $\lambda>0$. La loi exponentielle de paramètre $\lambda$ a pour densité $f(x)=\lambda\,\mathrm e^{-\lambda x}$ sur $\left[0\,;+\infty\right[$. Pour tout $t\geqslant0$, on a :
+Soient $a$ et $b$ deux réels avec $a<b$. La loi uniforme sur $[a\,;b]$ modélise le choix d’un nombre au hasard dans cet intervalle. Sa densité est constante, égale à $\dfrac1{b-a}$. Pour tous $c\leqslant d$ dans $[a\,;b]$, on a :
+$$P(c\leqslant X\leqslant d)=\dfrac{d-c}{b-a},\qquad E(X)=\dfrac{a+b}2.$$
+
+[Essentiel] Loi exponentielle
+Soit $\lambda>0$. La loi exponentielle de paramètre $\lambda$ a pour densité $f(x)=\lambda\,\mathrm e^{-\lambda x}$ sur $\left[0\,;+\infty\right[$. Pour tout $t\geqslant0$, on a :
 $$P(X\leqslant t)=1-\mathrm e^{-\lambda t},\qquad P(X>t)=\mathrm e^{-\lambda t},\qquad E(X)=\dfrac1\lambda.$$
 
 [Essentiel] Absence de mémoire
