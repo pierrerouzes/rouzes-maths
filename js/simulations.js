@@ -178,17 +178,18 @@ const Simulations = (() => {
     input.value = initial;
     input.setAttribute("aria-label", accessibleName);
 
-    const out = html("output");
-    out.setAttribute("aria-live", "off");
-
+    // Le nom et la valeur s'écrivent ensemble, « q = 1,9 » ou « Parties : 200 »,
+    // pour qu'aucune valeur ne se lise avec le nom du réglage voisin.
     const nom = html("span");
-    Formules.ecrit(nom, name);
-    lab.append(nom, input, out);
+    const seule = /^\$([^$]+)\$$/.exec(name);
+    lab.append(nom, input);
     parent.append(lab);
 
     function sync() {
       const t = format(Number(input.value));
-      Formules.note(out, t);
+      Formules.ecrit(nom, seule
+        ? "$" + seule[1] + "=" + t + "$"
+        : name + "\u00a0: " + (/^[−\d]/.test(t) && !/[€°]/.test(t) ? "$" + t + "$" : t));
       input.setAttribute("aria-valuetext", t);
     }
 
@@ -359,7 +360,7 @@ const Simulations = (() => {
 
     for (const [y, t] of yt) {
       line(svg, left, Y(y), right, Y(y), "sim-grid");
-      label(svg, left - 7, Y(y), t, "sim-tick", "end");
+      label(svg, left - 7, Y(y), "", "sim-tick", "end").innerHTML = t;
     }
 
     rect(svg, left, top, right - left, bottom - top, "sim-border");
@@ -2343,56 +2344,403 @@ const Simulations = (() => {
     },
 
     /* --------------------------------------------------------------
-       19. PARTAGE D'UNE DÉPENSE
+       19. COURBE DE LA FONCTION x ↦ k/x
        -------------------------------------------------------------- */
 
-    partage(el) {
-      const ui = panel(el, "Part de chacun en fonction du nombre de participants");
-      const MAX = 40;
+    hyperbole(el) {
+      const ui = panel(el, "Courbe de la fonction qui à x associe k sur x");
 
-      const D = range(
-        ui.controls, "Dépense", 100, 600, 20, 240,
-        v => num(v, 0) + "\u00a0€", ui.redraw, "Dépense totale en euros"
-      );
-      const n = range(
-        ui.controls, "$x$", 1, MAX, 1, 6,
-        v => num(v, 0), ui.redraw, "Nombre de participants"
+      const k = range(
+        ui.controls, "$k$", -6, 6, 0.5, 3,
+        v => num(v, 1), ui.redraw, "Coefficient k"
       );
 
       let g;
 
-      draggable(ui, (_, u) => {
-        n.set(clamp(g.invX(u), 1, MAX));
+      draggable(ui, (_, u, v) => {
+        k.set(clamp(g.invY(v), -6, 6));
         ui.redraw();
       });
 
       ui.start(w => {
-        const k = D.value;
-        const N = n.value;
-        const f = x => k / x;
+        const K = k.value;
 
-        g = graph(ui, w, 0, MAX + 1, 0, 1.06 * k, { integerX: true });
+        // En dehors du dessin, la courbe n'est pas tracée.
+        const f = a => x => Math.abs(x) < 1e-9 || Math.abs(a / x) > 30 ? NaN : a / x;
 
-        rect(g.g, g.X(0), g.Y(f(N)), g.X(N) - g.X(0), g.Y(0) - g.Y(f(N)), "sim-aire");
-        curve(g, x => x < 1 || x > MAX ? NaN : f(x), "sim-autre");
+        g = graph(ui, w, -8, 8, -7, 7);
+        curve(g, f(1), "sim-autre", 1600);
+        curve(g, f(K), "sim-curve", 1600);
 
-        for (let i = 1; i <= MAX; i++) {
-          dot(g.g, g.X(i), g.Y(f(i)), i === N ? 6 : w < 500 ? 2.6 : 3.6, i === N ? "sim-point-important" : "sim-point");
-        }
+        dot(ui.svg, g.X(1), g.Y(K), 6, "sim-point-important");
+        handle(ui, g, 1, K, "k");
 
-        handle(ui, g, N, f(N), "x");
-
-        const euros = v => {
-          const e = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
-          return [e ? "=" : "\\approx", num(v, 2)];
-        };
-        const [s, p] = euros(f(N));
-        const baisse = f(N) - f(N + 1);
-        const [s2, p2] = euros(baisse);
+        const sur = "sur $\\left]-\\infty\\,;0\\right[$ et sur $\\left]0\\,;+\\infty\\right[$";
 
         ui.say(
-          "Pour $" + N + "$ participant" + (N > 1 ? "s" : "") + ", chacun paie $f(" + N + ")=\\dfrac{" + num(k, 0) + "}{" + N + "}" + s + p + "$ €.\n" +
-          "Avec un participant de plus, la part de chacun baisse" + (s2 === "=" ? " de $" : " d’environ $") + p2 + "$ €."
+          K === 0
+            ? "Pour $k=0$, la fonction est nulle : sa courbe est l’axe des abscisses, privé de l’origine."
+            : "$f(x)=\\dfrac{" + num(K, 1) + "}{x}$ et $f(1)=" + num(K, 1) + "$.\n" +
+              "Comme $k" + (K > 0 ? ">" : "<") + "0$, $f$ est strictement " + (K > 0 ? "décroissante " : "croissante ") + sur + "."
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       20. PIVOT DE GAUSS PAS À PAS
+       -------------------------------------------------------------- */
+
+    gauss(el) {
+      // Une étape : [ligne modifiée, coefficient, ligne ajoutée, son coefficient],
+      // ou "e" suivi de deux lignes pour un échange.
+      const models = {
+        une: {
+          m: [[1, 2, -1, 2], [2, 3, 1, 11], [3, 8, -2, 13]],
+          o: [[1, 1, 0, -2], [2, 1, 0, -3], [2, 1, 1, 2], [2, 1 / 7], [1, 1, 2, -3],
+            [0, 1, 2, 1], [0, 1, 1, 2], [1, -1]],
+          fin: "Le système a une unique solution : $(x\\,;y\\,;z)=(1\\,;2\\,;3)$."
+        },
+        inf: {
+          m: [[0, 1, -1, 1], [1, 1, 1, 3], [2, 3, 1, 7]],
+          o: [["e", 0, 1], [2, 1, 0, -2], [2, 1, 1, -1], [0, 1, 1, -1]],
+          fin: "La dernière équation est toujours vérifiée. L’inconnue $z$ peut prendre n’importe quelle valeur : l’ensemble des solutions est $\\{(2-2z\\,;1+z\\,;z),\\ z\\in\\mathbb R\\}$."
+        },
+        vide: {
+          m: [[1, 1, 1, 2], [1, 2, 3, 5], [2, 3, 4, 8]],
+          o: [[1, 1, 0, -1], [2, 1, 0, -2], [2, 1, 1, -1]],
+          fin: "La dernière équation, $0=1$, n’est jamais vérifiée : le système n’a pas de solution."
+        }
+      };
+
+      el.replaceChildren();
+
+      const controls = html("div", "sim-controls");
+      const zone = html("div", "sim-systeme");
+      const status = html("p", "dit");
+
+      status.setAttribute("role", "status");
+      el.append(controls, zone, status);
+
+      let k = 0;
+
+      const type = formulas(controls, "Système", [
+        ["une", "$(S_1)$"], ["inf", "$(S_2)$"], ["vide", "$(S_3)$"]
+      ], () => { k = 0; draw(); });
+
+      const boutons = html("div", "sim-buttons");
+      controls.append(boutons);
+
+      const avant = button(boutons, "Étape précédente", () => { k--; draw(); });
+      const apres = button(boutons, "Étape suivante", () => { k++; draw(); });
+
+      const L = i => "L_" + (i + 1);
+
+      const nom = ([i, a, j, c]) => {
+        if (i === "e") return L(a) + "\\leftrightarrow " + L(j);
+
+        const tete = L(i) + "\\leftarrow ";
+
+        if (j === undefined) {
+          return tete + (a === -1 ? "-" : "\\dfrac{1}{" + Math.round(1 / a) + "}") + L(i);
+        }
+
+        return tete + L(i) + (c < 0 ? "-" : "+") + (Math.abs(c) === 1 ? "" : Math.abs(c)) + L(j);
+      };
+
+      const applique = (m, [i, a, j, c]) => {
+        const r = m.map(l => l.slice());
+
+        if (i === "e") {
+          [r[a], r[j]] = [r[j], r[a]];
+        } else {
+          // Tous les coefficients sont entiers : l'arrondi enlève l'erreur de 1/7.
+          r[i] = m[i].map((v, t) => Math.round(a * v + (j === undefined ? 0 : c * m[j][t])));
+        }
+
+        return r;
+      };
+
+      // Chaque inconnue garde sa colonne ; les signes ont la leur.
+      const ligne = l => {
+        let vu = false;
+        const t = ["x", "y", "z"].map((x, i) => {
+          const v = l[i];
+          if (v === 0) return i ? ["", ""] : [""];
+          const signe = v < 0 ? "-" : vu ? "+" : "";
+          const terme = (Math.abs(v) === 1 ? "" : Math.abs(v)) + x;
+          vu = true;
+          return i ? [signe, terme] : [signe + terme];
+        }).flat();
+
+        if (!vu) t[4] = "0";
+        return [...t, "=", l[3]];
+      };
+
+      function draw() {
+        const M = models[type.value];
+        let m = M.m;
+
+        for (let i = 0; i < k; i++) m = applique(m, M.o[i]);
+
+        const op = k ? M.o[k - 1] : null;
+        const change = !op ? [] : op[0] === "e" ? [op[1], op[2]] : [op[0]];
+
+        zone.innerHTML = Formules.formule(
+          "\\left\\{\\begin{array}{rcrcrcrl}" +
+          m.map((l, i) => {
+            const c = change.includes(i) ? "\\color{#8c1c2f}" : "";
+            return [...ligne(l), "\\quad " + L(i)].map(t => c + t).join("&");
+          }).join("\\\\[4pt]") +
+          "\\end{array}\\right."
+        );
+
+        avant.disabled = k === 0;
+        apres.disabled = k === M.o.length;
+
+        Formules.ecrit(status,
+          (op ? "Étape $" + k + "$ : $" + nom(op) + "$." : "Système de départ.") +
+          (k === M.o.length ? "\n" + M.fin : "\nOpération suivante : $" + nom(M.o[k]) + "$.")
+        );
+      }
+
+      draw();
+    },
+
+    /* --------------------------------------------------------------
+       21. DÉTERMINANT ET AIRE
+       -------------------------------------------------------------- */
+
+    carre(el) {
+      const ui = panel(el, "Image du carré unité par une matrice", 400);
+
+      const reglage = (nom, v, titre) => range(
+        ui.controls, nom, -2.5, 2.5, 0.1, v,
+        x => num(x, 1), ui.redraw, titre
+      );
+
+      const a = reglage("$a$", 2, "Coefficient a");
+      const b = reglage("$b$", 0.5, "Coefficient b");
+      const c = reglage("$c$", 0.5, "Coefficient c");
+      const d = reglage("$d$", 1.5, "Coefficient d");
+
+      let u, X, Y;
+
+      draggable(ui, (key, p, q) => {
+        const x = (p - X(0)) / u;
+        const y = (Y(0) - q) / u;
+
+        if (key === "1") {
+          a.set(x);
+          c.set(y);
+        } else {
+          b.set(x);
+          d.set(y);
+        }
+
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        // Même unité sur les deux axes : les aires sont respectées.
+        u = Math.min((w - 30) / 6.4, 58);
+        X = x => w / 2 + x * u;
+        Y = y => 200 - y * u;
+
+        const svg = ui.svg;
+        const n = 3;
+
+        for (let i = -n; i <= n; i++) {
+          line(svg, X(i), Y(-n - 0.2), X(i), Y(n + 0.2), i ? "sim-grid" : "sim-axis");
+          line(svg, X(-n - 0.2), Y(i), X(n + 0.2), Y(i), i ? "sim-grid" : "sim-axis");
+        }
+
+        // Déterminant en centièmes entiers : son signe est exact.
+        const [A, B, C, D] = [a, b, c, d].map(r => Math.round(10 * r.value));
+        const det = A * D - B * C;
+        const [p, q] = [[A / 10, C / 10], [B / 10, D / 10]];
+        const poly = (pts, cls) => svgNode(svg, "polygon", {
+          points: pts.map(z => X(z[0]) + "," + Y(z[1])).join(" ")
+        }, cls);
+
+        poly([[0, 0], p, [p[0] + q[0], p[1] + q[1]], q], det < 0 ? "sim-aire" : "sim-aire-bleue");
+        poly([[0, 0], [1, 0], [1, 1], [0, 1]], "sim-carre");
+
+        const fleche = (z, cle) => {
+          const l = Math.hypot(...z) * u;
+
+          if (l > 1) {
+            const [s, t] = [z[0] * u / l, -z[1] * u / l];
+            const [x, y] = [X(z[0]), Y(z[1])];
+            const k = Math.min(11, l);
+
+            line(svg, X(0), Y(0), x - k * s, y - k * t, "sim-curve");
+            svgNode(svg, "polygon", {
+              points: [[x, y], [x - k * s - k * t / 2.4, y - k * t + k * s / 2.4],
+                [x - k * s + k * t / 2.4, y - k * t - k * s / 2.4]].map(v => v.join(",")).join(" ")
+            }, "sim-bar");
+          }
+
+          const f = l > 1 ? 18 / l : 0;
+
+          lettre(
+            svg, X(z[0]) + (l > 1 ? z[0] * u * f : cle === "1" ? 16 : -16),
+            Y(z[1]) - (l > 1 ? z[1] * u * f : cle === "1" ? -14 : 14), "C_" + cle, "sim-annotation"
+          );
+        };
+
+        fleche(p, "1");
+        fleche(q, "2");
+        handle(ui, { X, Y }, ...p, "1");
+        handle(ui, { X, Y }, ...q, "2");
+
+        const nul = [A, B, C, D].every(v => v === 0);
+
+        ui.say(
+          "$A=\\begin{pmatrix}" + num(A / 10, 1) + "&" + num(B / 10, 1) + "\\\\" + num(C / 10, 1) + "&" + num(D / 10, 1) +
+          "\\end{pmatrix}$ et $\\det(A)=ad-bc=" + num(det / 100, 2) + "$.\n" +
+          (det > 0
+            ? "L’aire du parallélogramme est $" + num(det / 100, 2) + "$. Le déterminant est positif : l’orientation est conservée."
+            : det < 0
+              ? "L’aire du parallélogramme est $" + num(-det / 100, 2) + "$. Le déterminant est négatif : l’orientation est inversée."
+              : nul
+                ? "La matrice est nulle : tout le carré est envoyé sur l’origine."
+                : "Les deux colonnes sont colinéaires : le parallélogramme est aplati sur une droite et $A$ n’est pas inversible.")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       22. INTÉGRALES DE RIEMANN
+       -------------------------------------------------------------- */
+
+    riemann(el) {
+      const ui = panel(el, "Aire sous la courbe d’une fonction puissance");
+
+      const type = formulas(ui.controls, "Intervalle", [
+        ["inf", "$[1\\,;+\\infty[$"], ["zero", "$]0\\,;1]$"]
+      ], () => { s.set(s.value); ui.redraw(); });
+
+      const al = range(
+        ui.controls, "$\\alpha$", 0.2, 3, 0.1, 2,
+        v => num(v, 1), ui.redraw, "Exposant"
+      );
+
+      const borne = v => type.value === "inf" ? 1 + v / 5 : Math.max(0.01, (100 - v) / 100);
+
+      const s = range(
+        ui.controls, "Borne", 0, 100, 1, 45,
+        v => num(borne(v), 2), ui.redraw, "Borne variable de l’intégrale"
+      );
+
+      // Intégrale entre 1 et x, dans l'ordre croissant des bornes.
+      const I = (x, a) => a === 1 ? Math.abs(Math.log(x)) : Math.abs((x ** (1 - a) - 1) / (1 - a));
+
+      ui.start(w => {
+        const inf = type.value === "inf";
+        const a = Math.round(10 * al.value) / 10;
+        const x = borne(s.value);
+        const f = t => t <= 0 ? NaN : t ** -a;
+        const g = inf ? graph(ui, w, 0, 22, 0, 1.2) : graph(ui, w, 0, 1.2, 0, 12);
+        const [p, q] = inf ? [1, x] : [x, 1];
+
+        const pts = Array.from({ length: 241 }, (_, i) => {
+          const t = p + (q - p) * i / 240;
+          return g.X(t) + "," + g.Y(Math.min(f(t), 2 * g.ymax));
+        });
+
+        svgNode(g.g, "path", {
+          d: "M" + g.X(p) + "," + g.Y(0) + "L" + pts.join("L") + "L" + g.X(q) + "," + g.Y(0) + "Z"
+        }, "sim-aire");
+        curve(g, t => { const y = f(t); return y > 3 * g.ymax ? NaN : y; }, "sim-curve", 1400);
+        segment(g, x, 0, x, Math.min(f(x), 2 * g.ymax), "sim-important-line");
+
+        const nom = inf ? "\\int_1^X" : "\\int_\\varepsilon^1";
+        const e = num(a, 1);
+        // Six décimales pour les petites valeurs, afin de distinguer 0,999999 de 1.
+        const dec = v => v < 10 ? 6 : 2;
+        const signe = v => Math.abs(v * 1e6 - Math.round(v * 1e6)) < 1e-6 && v < 1e6 &&
+          Math.abs(v * 10 ** dec(v) - Math.round(v * 10 ** dec(v))) < 1e-6 ? "=" : "\\approx";
+        const val = v => signe(v) + precise(v, dec(v));
+        const conv = inf ? a > 1 : a < 1;
+
+        ui.say(
+          "Pour $" + (inf ? "X" : "\\varepsilon") + "=" + num(x, 2) + "$ : $\\displaystyle" + nom +
+          "\\dfrac{\\mathrm dt}{" + (a === 1 ? "t" : "t^{" + e + "}") + "}" + val(I(x, a)) + "$.\n" +
+          [2, 4, 6].map(k => {
+            const t = 10 ** (inf ? k : -k);
+            return "Pour $" + (inf ? "X" : "\\varepsilon") + "=10^{" + (inf ? k : -k) + "}$, elle vaut " +
+              (signe(I(t, a)) === "=" ? "" : "environ ") + "$" + precise(I(t, a), dec(I(t, a))) + "$";
+          }).join(" ; ").replace(/ ; Pour/g, " ; pour") + ".\n" +
+          (conv
+            ? "Ici, $\\alpha" + (inf ? ">" : "<") + "1$ : l’intégrale converge et vaut $\\dfrac{1}{" +
+              (inf ? "\\alpha-1" : "1-\\alpha") + "}" + val(1 / Math.abs(1 - a)) + "$."
+            : "Ici, $\\alpha" + (inf ? "\\leqslant" : "\\geqslant") + "1$ : l’intégrale diverge.")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       23. VITESSE DE CONVERGENCE DE DEUX SÉRIES
+       -------------------------------------------------------------- */
+
+    vitesse(el) {
+      const ui = panel(el, "Restes de deux séries convergentes, en échelle logarithmique");
+      const MAX = 20;
+
+      // u : terme général pour n ≥ 1 ; r : valeur absolue du reste d'ordre N ;
+      // s : premier rang où elle est inférieure à 10^-6.
+      const partielle = (u, N) => {
+        let t = 0;
+        for (let n = N; n >= 1; n--) t += u(n);
+        return t;
+      };
+      const fact = n => n < 2 ? 1 : n * fact(n - 1);
+
+      const models = {
+        carre: { u: n => 1 / (n * n), S: Math.PI ** 2 / 6, s: "1\u202f000\u202f000", t: "\\dfrac{1}{n^2}" },
+        alt: { u: n => (n % 2 ? 1 : -1) / n, S: Math.LN2, s: "500\u202f000", t: "\\dfrac{(-1)^{n-1}}{n}" },
+        geo: { u: n => 2 ** -n, S: 1, r: N => 2 ** -N, s: "20", t: "\\dfrac{1}{2^n}" },
+        fact: { u: n => 1 / fact(n), S: Math.E - 1, s: "9", t: "\\dfrac{1}{n!}",
+          r: N => { let t = 0; for (let n = N + 25; n > N; n--) t += 1 / fact(n); return t; } }
+      };
+      const reste = (m, N) => m.r ? m.r(N) : Math.abs(m.S - partielle(m.u, N));
+
+      const items = Object.entries(models).map(([k, m]) => [k, "$" + m.t + "$"]);
+
+      const un = formulas(ui.controls, "En bleu", items, ui.redraw);
+      const deux = formulas(
+        ui.controls, "En grenat", [items[2], items[0], items[1], items[3]], ui.redraw
+      );
+
+      const n = range(
+        ui.controls, "$N$", 1, MAX, 1, 10,
+        v => num(v, 0), ui.redraw, "Rang de la somme partielle"
+      );
+
+      ui.start(w => {
+        const N = n.value;
+        const g = graph(ui, w, 0, MAX + 0.5, -21, 1, {
+          integerX: true,
+          yTicks: [-20, -16, -12, -8, -4, 0].map(k => [
+            k, k ? '10<tspan dy="-.5em" font-size=".75em">' + num(k, 0) + "</tspan>" : "1"
+          ])
+        });
+
+        segment(g, N, -21, N, 1, "sim-dashed");
+
+        const phrase = (choix, cls, couleur) => {
+          const m = models[choix.value];
+
+          for (let k = 1; k <= MAX; k++) {
+            dot(g.g, g.X(k), g.Y(Math.log10(reste(m, k))), k === N ? 6 : 3.6, cls);
+          }
+
+          return couleur + ", $u_n=" + m.t + "$ : $S_{" + N + "}\\approx" + num(partielle(m.u, N), 6) +
+            "$ et $|R_{" + N + "}|\\approx" + precise(reste(m, N), 6) + "$. On a $|R_N|<10^{-6}$ à partir de $N=" + m.s + "$.";
+        };
+
+        ui.say(
+          phrase(un, "sim-point", "En bleu") + "\n" + phrase(deux, "sim-point-important", "En grenat")
         );
       });
     }

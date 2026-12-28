@@ -11,14 +11,14 @@
 .sim .sim-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
-  gap: .55rem 1rem;
+  gap: .55rem 2.6rem;
   margin: 0 0 .75rem;
   min-width: 0;
 }
 
 .sim .sim-controls label {
   display: grid;
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) minmax(0, 4.7rem);
+  grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
   gap: .5rem;
   align-items: center;
   min-width: 0;
@@ -279,3 +279,8 @@
 /* Rectangles, aire sous une courbe, autres solutions */
 .sim .sim-rect-haut{fill:var(--gren);fill-opacity:.16;stroke:var(--gren);stroke-width:.8}.sim .sim-rect-bas{fill:#c9d6e4;stroke:var(--bleu);stroke-width:.8}
 .sim .sim-aire{fill:var(--gren);fill-opacity:.16;stroke:none}.sim .sim-autre{fill:none;stroke:var(--gris);stroke-width:1.1;opacity:.55}
+
+/* Pivot de Gauss, image du carré */
+.sim .sim-systeme{overflow-x:auto;padding:1.2rem 0 .8rem;min-height:150px;font-size:1.1em}.sim .sim-buttons button:disabled{opacity:.4;cursor:default}
+.sim .sim-aire-bleue{fill:var(--bleu);fill-opacity:.15;stroke:none}.sim .sim-carre{fill:none;stroke:var(--gris);stroke-width:1.6;stroke-dasharray:5 4}
+@media(max-width:560px){.sim .sim-systeme{font-size:.92em}}
