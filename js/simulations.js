@@ -1088,7 +1088,7 @@ const Simulations = (() => {
                     dol(num(period, 0)) + " étapes.";
             } else if (values.length >= 31) {
               // Limite volontaire pour garder la construction lisible.
-              stop = "Trente étapes ont été effectuées. Recommence pour choisir un autre départ.";
+              stop = "Trente étapes ont été effectuées. Recommencez pour choisir un autre départ.";
             }
           }
         }
@@ -1157,7 +1157,7 @@ const Simulations = (() => {
           ).join(" ; ") +
           ".\n" +
           (stop ||
-            "Le point grenat est le point courant. Clique sur Étape suivante pour tracer sa tangente.")
+            "Le point grenat est le point courant. Cliquez sur Étape suivante pour tracer sa tangente.")
         );
       });
     },

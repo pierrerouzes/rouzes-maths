@@ -332,17 +332,17 @@ const Calcul = (() => {
   function forme(e, n) {
     if (e.f === 'dev') { if (nonDev(n)) return 'C’est égal, mais il reste un produit à développer.'; if (termes(n) > termes(parse(e.a))) return 'C’est égal, mais il faut encore réduire.'; }
     if (e.f === 'fac') { const F = facteurs(n); if (n.t === '+' || n.t === '-') return 'C’est égal, mais ce n’est pas un produit.'; if (F.some(f => has(f, 'x') && (has(f, 'e') ? f.t !== '^' : !affine(f)))) return 'C’est égal, mais on peut factoriser davantage.'; }
-    if (e.f === 'frac') { const m = n.t === 'neg' ? n.a : n; if (!(entier(m) || (m.t === '/' && entier(m.a) && entier(m.b) && gcd(ev(m.a), ev(m.b)) === 1 && ev(m.b) !== 1))) return 'La valeur est bonne : écris-la sous forme de fraction irréductible.'; }
+    if (e.f === 'frac') { const m = n.t === 'neg' ? n.a : n; if (!(entier(m) || (m.t === '/' && entier(m.a) && entier(m.b) && gcd(ev(m.a), ev(m.b)) === 1 && ev(m.b) !== 1))) return 'La valeur est bonne : écrivez-la sous forme de fraction irréductible.'; }
     if (e.f === 'ln') { const p = ev(parse(e.a.replace(/^.*?ln/, ''))); let c = 0, ok = true; (function w(m) { if (!m || typeof m !== 'object') return; if (m.t === 'ln') { c++; ok = ok && near(ev(m.a), p); return; } w(m.a); w(m.b); })(n); if (c !== 1 || !ok) return 'La valeur est bonne, mais ce n’est pas la forme demandée.'; }
     if (e.f === 'rac') { let c = 0; const v = parse(e.a), b = (function w(m) { return !m || typeof m !== 'object' ? 0 : m.t === 'sqrt' ? m.a.v : w(m.a) || w(m.b); })(v); let ok = true; (function w(m) { if (!m || typeof m !== 'object') return; if (m.t === 'sqrt') { c++; ok = ok && m.a.v === b; } w(m.a); w(m.b); })(n); if (c !== 1 || !ok || n.t === '+' || n.t === '-') return 'La valeur est bonne, mais ce n’est pas la forme demandée.'; }
     if (e.f === 'rac2') { let c = 0; (function w(m) { if (!m || typeof m !== 'object') return; if (m.t === 'sqrt') c++; w(m.a); w(m.b); })(n); if (c !== 1 || termes(n) > 2 || nonDev(n)) return 'C’est égal, mais il faut encore réduire.'; }
     if (e.f === 'den' && (function w(m) { return !!m && typeof m === 'object' && ((m.t === '/' || m.t === ':') && has(m.b, 'sqrt') || w(m.a) || w(m.b)); })(n)) return 'C’est égal, mais il reste une racine carrée au dénominateur.';
-    if (e.f === 'ex1' && !(n.t === '^' && n.a.t === 'e' && !has(n.b, 'e'))) return 'C’est égal : écris-le avec une seule exponentielle.';
+    if (e.f === 'ex1' && !(n.t === '^' && n.a.t === 'e' && !has(n.b, 'e'))) return 'C’est égal : écrivez-le avec une seule exponentielle.';
     if (e.f === 'lnx') { let c = 0, ok = true; (function w(m) { if (!m || typeof m !== 'object') return; if (m.t === 'ln') { c++; ok = ok && m.a.t === 'x'; } w(m.a); w(m.b); })(n); if (c !== 1 || !ok) return 'C’est égal, mais il ne doit rester qu’un seul ln(x).'; }
-    if (e.f === 'exp' && !(n.t === '^' && n.a.t === 'e' && entier(n.b)) && !(n.t === '/' && n.a.t === 'n' && n.b.t === '^' && n.b.a.t === 'e')) return 'La valeur est bonne : écris-la avec une seule exponentielle.';
+    if (e.f === 'exp' && !(n.t === '^' && n.a.t === 'e' && entier(n.b)) && !(n.t === '/' && n.a.t === 'n' && n.b.t === '^' && n.b.a.t === 'e')) return 'La valeur est bonne : écrivez-la avec une seule exponentielle.';
   }
   function check(e, txt) { // renvoie {ok, msg}
-    if (!txt.trim()) return { ok: null, msg: 'Écris d’abord ta réponse.' };
+    if (!txt.trim()) return { ok: null, msg: 'Écrivez d’abord votre réponse.' };
     try {
       if (e.k === 'set') {
         let s = txt.trim().replace(/^S\s*=\s*/i, '').replace(/[{}]/g, '');
@@ -354,28 +354,28 @@ const Calcul = (() => {
         if (bons === A.length && U.length === A.length) return { ok: true };
         if (bons && bons === U.length) return { ok: false, msg: 'C’est juste, mais il manque une solution.' };
         if (bons) return { ok: false, msg: 'Une partie est juste, mais une valeur est à revoir.' };
-        return { ok: false, msg: A.length ? 'Ce n’est pas ça. Remplace x par ta valeur pour vérifier.' : 'Ce n’est pas ça. Regarde le signe du discriminant.' };
+        return { ok: false, msg: A.length ? 'Ce n’est pas ça. Remplacez x par votre valeur pour vérifier.' : 'Ce n’est pas ça. Regardez le signe du discriminant.' };
       }
       if (e.k === 'lim') {
         const v = lval(txt), a = lval(e.a); if (Number.isNaN(v)) return { ok: null, msg: 'Je n’arrive pas à lire cette réponse.' };
         if (v === a || near(v, a)) return { ok: true };
-        return { ok: false, msg: v === -a && !isFinite(v) ? 'Infinie, oui, mais vérifie le signe.' : 'Ce n’est pas ça. Cherche le terme qui l’emporte.' };
+        return { ok: false, msg: v === -a && !isFinite(v) ? 'Infinie, oui, mais vérifiez le signe.' : 'Ce n’est pas ça. Cherchez le terme qui l’emporte.' };
       }
       if (e.k === 'int') {
         const U = inter(txt), A = inter(e.a), bords = U.length === A.length && U.every((u, i) => (u[1] === A[i][1] || near(u[1], A[i][1])) && (u[2] === A[i][2] || near(u[2], A[i][2])));
-        if (!bords) return { ok: false, msg: 'Ce n’est pas ça. Reprends le tableau de signes.' };
+        if (!bords) return { ok: false, msg: 'Ce n’est pas ça. Reprenez le tableau de signes.' };
         if (U.every((u, i) => u[0] === A[i][0] && u[3] === A[i][3])) return { ok: true };
         return { ok: false, msg: 'Les bornes sont bonnes, mais un crochet est à revoir.' };
       }
       if (e.f === 'prim') { // une primitive est définie à une constante près
         const n = parse(txt.replace(/^\s*F\s*\(x\)\s*=\s*/i, '').replace(/\+\s*[ck]\s*$/i, '')), A = parse(e.a), d = [-2.3, -1.1, -.6, -.2, .15, ...PTS].map(x => [ev(n, x), ev(A, x)]).filter(p => p.every(isFinite));
-        return d.length > 2 && d.every((p, i) => !i || Math.abs(p[0] - d[i - 1][0] - p[1] + d[i - 1][1]) <= 1e-9 * Math.max(1e-3, ...p.map(Math.abs), ...d[i - 1].map(Math.abs))) ? { ok: true } : { ok: false, msg: 'Ce n’est pas ça. Dérive ta réponse : tu dois retrouver f(x).' };
+        return d.length > 2 && d.every((p, i) => !i || Math.abs(p[0] - d[i - 1][0] - p[1] + d[i - 1][1]) <= 1e-9 * Math.max(1e-3, ...p.map(Math.abs), ...d[i - 1].map(Math.abs))) ? { ok: true } : { ok: false, msg: 'Ce n’est pas ça. Dérivez votre réponse : vous devez retrouver f(x).' };
       }
-      if (e.f === 'val') { const v = ev(parse(txt), NaN), a = ev(parse(e.a)); if (near(v, a)) return { ok: true }; return { ok: false, msg: v && near(v, -a) ? 'Presque : c’est l’opposé. Vérifie l’ordre des bornes.' : 'Ce n’est pas ça. Vérifie ta primitive, puis la valeur en chaque borne.' }; }
+      if (e.f === 'val') { const v = ev(parse(txt), NaN), a = ev(parse(e.a)); if (near(v, a)) return { ok: true }; return { ok: false, msg: v && near(v, -a) ? 'Presque : c’est l’opposé. Vérifiez l’ordre des bornes.' : 'Ce n’est pas ça. Vérifiez votre primitive, puis la valeur en chaque borne.' }; }
       const n = parse(txt.replace(/^\s*f\s*['’]\s*\(x\)\s*=\s*/, ''));
-      if (!same(n, parse(e.a))) return { ok: false, msg: 'Ce n’est pas égal. Vérifie les signes, puis teste avec x = 1.' };
+      if (!same(n, parse(e.a))) return { ok: false, msg: 'Ce n’est pas égal. Vérifiez les signes, puis testez avec x = 1.' };
       const m = forme(e, n); return m ? { ok: false, msg: m, presque: true } : { ok: true };
-    } catch { return { ok: null, msg: 'Je n’arrive pas à lire cette réponse. Vérifie les parenthèses.' }; }
+    } catch { return { ok: null, msg: 'Je n’arrive pas à lire cette réponse. Vérifiez les parenthèses.' }; }
   }
   // Consigne d'un calcul, avec tout ce qui est mathématique entre $…$
   const consigne = c => c.replace('ℝ', '$\\mathbb{R}$').replace(/ln\((\w)\)/, '$$\\ln($1)$$').replace(/x > 0/, '$$x>0$$').replace(/a√(\d)/, '$$a\\sqrt{$1}$$').replace(/ de f(?=[ .])/, ' de $$f$$').replace(/\]0 ; \+∞\[/, '$$]0\\,;+\\infty[$$').replace(/\[([−\d]+) ; ([−\d]+)\]/, (m, a, b) => `$[${a}\\,;${b}]$`.replace(/−/g, '-'));

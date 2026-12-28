@@ -5,7 +5,7 @@ const Figures = (() => {
     ell: { nom: 'Limite finie en +∞', x: [0, 20], y: [-.6, 4.6], f: x => 2 + 2.5 * Math.exp(-x / 6) * Math.cos(1.5 * x), s: ['ε', .12, 1.6, .02, .6], tex: LIM + '\\ell',
       band: e => [2 - e, 2 + e], lab: e => [[2, 'ℓ'], [2 + e, 'ℓ + ε'], [2 - e, 'ℓ − ε']], dit: (e, z) => `Dès que $x$ dépasse $${n(z[0][0])}$, la courbe ne sort plus de la bande. Rétrécis-la : on trouve toujours un réel $x_0$.` },
     inf: { nom: 'Limite +∞ en +∞', x: [0, 20], y: [-.8, 10], f: x => .024 * x * x + .9 * Math.sin(1.1 * x) + .9, s: ['A', 1, 8.5, .05, 4], tex: LIM + '+\\infty',
-      band: a => [a, 99], lab: a => [[a, 'A']], dit: (a, z) => `Dès que $x$ dépasse $${n(z[0][0])}$, $f(x)$ reste au-dessus de $A$. Monte $A$ aussi haut que tu veux : ça finit toujours par arriver.` },
+      band: a => [a, 99], lab: a => [[a, 'A']], dit: (a, z) => `Dès que $x$ dépasse $${n(z[0][0])}$, $f(x)$ reste au-dessus de $A$. Montez $A$ aussi haut que vous voulez : ça finit toujours par arriver.` },
     a: { nom: 'Limite +∞ en un réel', x: [-1, 5], y: [-.8, 12], f: x => 1 / ((x - 2) ** 2), s: ['A', 1, 11, .1, 4], tex: '\\lim_{x\\to a}f(x)=+\\infty', as: 2,
       band: a => [a, 99], lab: a => [[a, 'A']], dit: (a, z) => `Il suffit que $x$ soit à moins de $${n(1 / Math.sqrt(a), 2)}$ de $a$. La droite d’équation $x=a$ est asymptote verticale.` },
     exp: { nom: 'Croissances comparées', x: [0, 24], y: null, f: (x, k) => x ** k * Math.exp(-x), s: ['n', 1, 8, 1, 3], tex: '\\lim_{x\\to +\\infty}x^{n}\\,\\mathrm{e}^{-x}=0',

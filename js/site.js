@@ -113,7 +113,7 @@ if ($('q')) {
     const v = $('q').value.trim(), M = nu(v).split(/\s+/).filter(Boolean); if (nu(v).length < 2) { $('qr').innerHTML = ''; $('qn').textContent = $('qn').dataset.n; return; }
     let E; try { E = await charge(); } catch { L = 0; $('qn').textContent = 'La liste des exercices n’a pas pu être chargée.'; return; } if (v !== $('q').value.trim()) return;
     const mot = (s, m) => (' ' + s).includes(' ' + m), rang = e => M.every(m => mot(e.a, m)) ? 3 : M.every(m => mot(e.b, m)) ? 2 : M.every(m => mot(e.c, m)) ? 1 : 0, R = E.filter(rang).sort((x, y) => rang(y) - rang(x));
-    $('qn').textContent = R.length ? `${R.length} exercice${R.length > 1 ? 's' : ''}${R.length > 40 ? ', les 40 premiers sont affichés' : ''}` : 'Aucun exercice trouvé. Essaie un seul mot, ou le nom du thème.';
+    $('qn').textContent = R.length ? `${R.length} exercice${R.length > 1 ? 's' : ''}${R.length > 40 ? ', les 40 premiers sont affichés' : ''}` : 'Aucun exercice trouvé. Essayez un seul mot, ou le nom du thème.';
     $('qr').innerHTML = R.slice(0, 40).map(e => `<li><a href="${e.u}"><span>${e.h}</span> <span class="et" role="img" aria-label="Difficulté ${e.d} sur 3">${'★'.repeat(e.d)}</span><small>${e.th}</small></a></li>`).join('');
   };
   $('qn').dataset.n = $('qn').textContent; $('q').oninput = cherche; $('q').onfocus = () => charge().catch(() => L = 0); if ($('q').value) cherche();
@@ -131,7 +131,7 @@ if ($('colle')) {
   let colle = [], tour = 0;
   async function montre() {
     const moi = ++tour, A = [];
-    try { for (const e of colle) { const d = await lire(e.id), a = d.getElementById('exercice-' + e.k); if (!a) throw 0; A.push(document.importNode(a, true)); } } catch { $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifie ta connexion, puis recommence.'; return; }
+    try { for (const e of colle) { const d = await lire(e.id), a = d.getElementById('exercice-' + e.k); if (!a) throw 0; A.push(document.importNode(a, true)); } } catch { $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifiez votre connexion, puis recommencez.'; return; }
     if (moi !== tour) return; const vus = new Set();
     A.forEach((a, i) => { const e = colle[i], h = a.querySelector('h3'), t = h.firstChild; a.id = 'colle-' + (i + 1); t.data = t.data.replace(/^\d+/, i + 1); a.querySelectorAll('a[href^="#"]').forEach(l => l.href = `../${e.id}/${l.getAttribute('href')}`);
       const s = document.createElement('span'); s.className = 'g pt'; s.innerHTML = `<a href="../${e.id}/#exercice-${e.k}">${T[e.id].t}, exercice ${e.k}</a>`; a.firstElementChild.append(s);
@@ -140,7 +140,7 @@ if ($('colle')) {
     $('cod').textContent = !colle.length ? 'Aucun exercice pour ce choix.' : colle.length < 3 ? `Il n’y a que ${colle.length} exercice${colle.length > 1 ? 's' : ''} pour ce choix.` : $('con').value === '123' && new Set(colle.map(e => e.d)).size < 3 ? 'Ce thème n’a pas d’exercice de chaque niveau : la colle est complétée avec un autre niveau.' : '';
   }
   const garde = () => history.replaceState(null, '', '#' + colle.map(e => `${e.id}-${e.k}`).join(','));
-  $('colle').onsubmit = async ev => { ev.preventDefault(); let E; try { E = await charge(); } catch { L = 0; $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifie ta connexion, puis recommence.'; return; } colle = []; for (let i = 0; i < 3; i++) { const e = tire(E, niveau(i), colle); if (e) colle.push(e); } garde(); montre(); };
+  $('colle').onsubmit = async ev => { ev.preventDefault(); let E; try { E = await charge(); } catch { L = 0; $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifiez votre connexion, puis recommencez.'; return; } colle = []; for (let i = 0; i < 3; i++) { const e = tire(E, niveau(i), colle); if (e) colle.push(e); } garde(); montre(); };
   $('cor').addEventListener('toggle', e => { const z = e.target.querySelector?.('.co'); if (e.target.open && z && !z.dataset.fait) { z.dataset.fait = 1; z.innerHTML = tex(z.innerHTML).replace(/href="#/g, `href="../${colle[+e.target.closest('.ex').id.slice(6) - 1].id}/#`); large(z); } }, true);
   copie($('col'), () => location.href);
   const depuis = async () => { const H = location.hash.slice(1).split(',').map(x => x.match(/^([a-z-]+)-(\d+)$/)).filter(Boolean).slice(0, 5); if (!H.length) return; const E = await charge().catch(() => []); colle = H.map(([, id, k]) => E.find(e => e.id === id && e.k === +k)).filter(Boolean); if (colle.length) montre(); };
