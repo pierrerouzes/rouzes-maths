@@ -1,0 +1,585 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Espaces vectoriels normés}}\\[0.4em]
+{\large MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\interieur}[1]{\overset{\circ}{#1}}
+\needspace{14\baselineskip}
+\section{Normes}
+
+\begin{exo}{massera}{Normaliser deux vecteurs}{\etoiles}
+Soit $E$ un espace vectoriel normé. Montrer que, pour tous $x,y \in E \prive{0}$ :
+$$\norme{\frac{x}{\norme{x}}-\frac{y}{\norme{y}}} \leq \frac{2\norme{x-y}}{\max\of{\norme{x};\norme{y}}}$$
+\end{exo}
+
+\begin{exo}{normep}{Les normes $\norme{\cdot}_p$}{\etoiless}
+Soit $p \geq 1$. Pour $x=(x_1;\dots;x_n) \in \K^n$, on pose $\norme{x}_p=\of{\dsum{i=1}{n}\abs{x_i}^p}^{\frac{1}{p}}$.
+\begin{enumerate}
+\item Montrer que $\norme{\cdot}_p$ est une norme sur $\K^n$.
+
+\textbf{\textit{Indication :}} pour l'inégalité triangulaire, on pourra utiliser la convexité de $t \longmapsto t^p$ sur $\R_+$.
+\item Montrer que, pour tout $x \in \K^n$, $\limite{p \to +\infty}{\norme{x}_p}=\norme{x}_\infty$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{normec1}{Deux normes sur $\mathscr{C}^1$}{\etoiles}
+Soit $E=\mathscr{C}^1\of{[0;1];\R}$. Pour tout $f \in E$, on pose $N(f)=\abs{f(0)}+\norme{f'}_\infty$ et $N'(f)=\norme{f}_\infty+\norme{f'}_\infty$. Montrer que $N$ et $N'$ sont deux normes équivalentes sur $E$. Sont-elles équivalentes à $\norme{\cdot}_\infty$ ?
+\end{exo}
+
+\begin{exo}{normea}{Une famille de normes sur $\R[X]$}{\etoiles}
+Soit $a \in \R$. Pour tout $P \in \R[X]$, on pose $N_a(P)=\abs{P(a)}+\dint{0}{1}\abs{P'(t)}\,\dt$.
+\begin{enumerate}
+\item Montrer que $N_a$ est une norme sur $\R[X]$.
+\item Montrer que si $a,b \in [0;1]$, alors $N_a$ et $N_b$ sont équivalentes.
+\item Pour tout $n \in \N$, on pose $P_n=\frac{X^n}{2^n}$. Pour quelles valeurs de $a$ la suite $(P_n)$ converge-t-elle pour la norme $N_a$ ? Quelle est alors sa limite ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{normepol}{D'autres normes sur $\R[X]$}{\etoiles}
+Pour tout $P \in \R[X]$, on pose
+$$N_1(P)=\sum_{k=0}^{+\infty}\abs{P^{(k)}(0)} \qquad N_2(P)=\sup_{t \in [-1;1]}\abs{P(t)} \qquad N_3(P)=\sup_{t \in [0;1]}\abs{P(t)-P'(t)}$$
+\begin{enumerate}
+\item Montrer que $N_1$, $N_2$ et $N_3$ sont des normes sur $\R[X]$.
+\item Les normes $N_1$ et $N_2$ sont-elles équivalentes ?
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Ouverts, fermés, adhérence}
+
+\begin{exo}{adherence}{Adhérence d'une partie}{\etoile}
+Soit $A$ une partie non vide d'un $\R$-espace vectoriel normé $E$.
+\begin{enumerate}
+\item Rappeler la définition d'un point adhérent à $A$.
+\item Démontrer que $x \in \bar{A}$ si, et seulement s'il existe une suite d'éléments de $A$ qui converge vers $x$.
+\item Démontrer que si $A$ est un sous-espace vectoriel de $E$, alors $\bar{A}$ est un sous-espace vectoriel de $E$.
+\item Démontrer que si $A$ est convexe, alors $\bar{A}$ est convexe.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{convexes}{Boules et intérieurs convexes}{\etoile}
+Soit $E$ un espace vectoriel normé.
+\begin{enumerate}
+\item Montrer que, pour tout $a \in E$ et tout $r>0$, la boule ouverte $B(a;r)$ est convexe.
+\item Montrer que l'intérieur d'une partie convexe de $E$ est convexe.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{sevstrict}{Sous-espaces stricts et hyperplans}{\etoiles}
+Soit $E$ un espace vectoriel normé.
+\begin{enumerate}
+\item Montrer qu'un sous-espace vectoriel de $E$, distinct de $E$, est d'intérieur vide.
+\item Montrer que tout hyperplan de $E$ est soit fermé, soit dense dans $E$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{denses}{Intersection de parties denses}{\etoiles}
+Soit $E$ un espace vectoriel normé.
+\begin{enumerate}
+\item Soient $A$ et $B$ deux parties denses de $E$, avec $A$ ouverte. Montrer que $A \cap B$ est dense dans $E$.
+\item En déduire que l'intersection de deux ouverts denses est un ouvert dense.
+\item En déduire que la réunion de deux fermés d'intérieurs vides est d'intérieur vide.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{positives}{Fonctions positives}{\etoiles}
+\begin{enumerate}
+\item On munit l'espace $E$ des fonctions continues et bornées de $\R$ dans $\R$ de la norme $\norme{\cdot}_\infty$.
+\begin{enumerate}
+\item L'ensemble $F$ des fonctions $f \in E$ telles que, pour tout $x \in \R$, $f(x) \geq 0$ est-il fermé ?
+\item L'ensemble $U$ des fonctions $f \in E$ telles que, pour tout $x \in \R$, $f(x)>0$ est-il ouvert ?
+\end{enumerate}
+\item On munit $\mathscr{C}^0\of{[0;1];\R}$ de la norme $\norme{\cdot}_\infty$. L'ensemble $V$ des fonctions $f$ telles que, pour tout $x \in [0;1]$, $f(x)>0$ est-il ouvert ?
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Continuité et applications linéaires}
+
+\begin{exo}{sequentielle}{Caractérisation séquentielle de la continuité}{\etoile}
+Soient $E$ et $F$ deux espaces vectoriels normés.
+\begin{enumerate}
+\item Soient $f : E \longrightarrow F$ et $a \in E$. Montrer que $f$ est continue en $a$ si, et seulement si, pour toute suite $(x_n)$ d'éléments de $E$ de limite $a$, la suite $\of{f(x_n)}$ converge vers $f(a)$.
+\item Soient $A$ une partie dense de $E$, $f$ et $g$ deux applications continues de $E$ dans $F$. Montrer que si $f(x)=g(x)$ pour tout $x \in A$, alors $f=g$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{linco}{Applications linéaires continues}{\etoile}
+Soient $E$ et $F$ deux $\R$-espaces vectoriels normés.
+\begin{enumerate}
+\item Soit $f$ une application linéaire de $E$ dans $F$. Montrer que les trois propriétés suivantes sont équivalentes :
+\begin{enumerate}
+\item $f$ est continue sur $E$ ;
+\item $f$ est continue en $0_E$ ;
+\item il existe $k>0$ tel que, pour tout $x \in E$, $\norme{f(x)}_F \leq k\norme{x}_E$.
+\end{enumerate}
+\item On munit $\mathscr{C}^0\of{[0;1];\R}$ de la norme $\norme{\cdot}_\infty$. Montrer que l'application $\f : f \longmapsto \dint{0}{1}f(t)\,\dt$ est linéaire et continue.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{suitesb}{Opérateurs sur les suites bornées}{\etoile}
+Soit $E$ l'espace des suites complexes bornées, muni de $\norme{\cdot}_\infty$. Pour tout $u \in E$, on pose $\Delta(u)=v$ et $C(u)=w$, où, pour tout $n \in \N$, $v_n=u_{n+1}-u_n$ et $w_n=\frac{1}{n+1}\dsum{k=0}{n}u_k$. Montrer que $\Delta$ et $C$ sont des endomorphismes continus de $E$.
+\end{exo}
+
+\begin{exo}{primitive}{Norme de l'opérateur de primitivation}{\etoiles}
+Soit $E=\mathscr{C}^0\of{[0;1];\R}$ muni de la norme $\norme{f}_1=\dint{0}{1}\abs{f(t)}\,\dt$. Pour tout $f \in E$, on note $T(f)$ la fonction $x \longmapsto \dint{0}{x}f(t)\,\dt$. Montrer que $T$ est un endomorphisme continu de $E$ et déterminer $\sup\set{\frac{\norme{T(f)}_1}{\norme{f}_1} ~;~ f \in E \prive{0}}$.
+\end{exo}
+
+\begin{exo}{spherefermee}{Continuité et partie fermée}{\etoiless}
+Soient $E$ un espace vectoriel normé et $u \in \lin(E)$. Montrer que $u$ est continue si, et seulement si l'ensemble $\set{x \in E ~|~ \norme{u(x)}=1}$ est fermé.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Compacité}
+
+\begin{exo}{homeo}{Réciproque d'une bijection continue}{\etoiles}
+Soient $E$ et $F$ deux espaces vectoriels normés, $K$ un compact de $E$ et $f : K \longrightarrow F$ une application continue et injective. On pose $L=f(K)$.
+\begin{enumerate}
+\item Montrer que $L$ est un compact de $F$.
+\item Montrer que $f^{-1} : L \longrightarrow K$ est continue.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{adherentes}{Une seule valeur d'adhérence}{\etoiles}
+Soit $E$ un espace vectoriel normé de dimension finie. Montrer que toute suite bornée d'éléments de $E$ qui possède une unique valeur d'adhérence converge vers celle-ci. Le résultat reste-t-il vrai si la suite n'est pas bornée ?
+\end{exo}
+
+\begin{exo}{pointfixe}{Un point fixe dans un compact}{\etoiles}
+Soient $K$ un compact non vide d'un espace vectoriel normé $E$ et $f : K \longrightarrow K$ telle que, pour tous $x,y \in K$ distincts, $\norme{f(x)-f(y)}<\norme{x-y}$. Montrer que $f$ admet un unique point fixe.
+\end{exo}
+
+\begin{exo}{fermecompact}{Fermé plus compact}{\etoiles}
+Soient $E$ un espace vectoriel normé, $F$ un fermé de $E$ et $K$ un compact de $E$. Montrer que $F+K=\set{x+y ~|~ (x;y) \in F \times K}$ est un fermé de $E$.
+\end{exo}
+
+\begin{exo}{cone}{Un cône fermé}{\etoiles}
+Soit $K$ un compact d'un espace vectoriel normé $E$ tel que $0 \notin K$. Montrer que $F=\set{\lambda x ~|~ (\lambda;x) \in \R_+ \times K}$ est une partie fermée de $E$.
+\end{exo}
+
+\begin{exo}{sevferme}{Somme de deux sous-espaces fermés}{\etoiless}
+Soient $E$ un espace vectoriel normé, $F$ un sous-espace vectoriel fermé et $G$ un sous-espace vectoriel de dimension finie. Montrer que $F+G$ est fermé.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Connexité par arcs}
+
+\begin{exo}{sommeconnexe}{Somme de deux parties connexes par arcs}{\etoile}
+Soient $E$ un espace vectoriel normé, $A$ et $B$ deux parties connexes par arcs de $E$. Montrer que $A+B$ est connexe par arcs.
+\end{exo}
+
+\begin{exo}{sphere}{La sphère unité}{\etoiles}
+Soit $E$ un $\R$-espace vectoriel normé de dimension finie $n \geq 2$. Montrer que la sphère unité $S=\set{x \in E ~|~ \norme{x}=1}$ est connexe par arcs.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Topologie des matrices}
+
+\begin{exo}{gln}{Le groupe linéaire}{\etoiles}
+Soit $n \geq 2$.
+\begin{enumerate}
+\item Montrer que $\GL_n(\R)$ est un ouvert de $\M_n(\R)$.
+\item L'ensemble $\M_n(\R) \setminus \GL_n(\R)$ est-il compact ?
+\item Montrer que $\GL_n(\R)$ n'est pas connexe par arcs.
+\item Montrer que $\GL_n(\C)$ est connexe par arcs.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{ortho}{Matrices orthogonales}{\etoile}
+Montrer que $\mathscr{O}_n(\R)=\set{A \in \M_n(\R) ~|~ \transp{A}A=I_n}$ est une partie compacte de $\M_n(\R)$.
+\end{exo}
+
+\begin{exo}{rangp}{Matrices de rang au moins $p$}{\etoiles}
+Pour $p \in \set{0;\dots;n}$, on note $R_p$ l'ensemble des matrices de $\M_n(\K)$ de rang supérieur ou égal à $p$. Montrer que $R_p$ est un ouvert de $\M_n(\K)$.
+\end{exo}
+
+\begin{exo}{projecteurs}{L'ensemble des projecteurs}{\etoile}
+Soit $E$ un $\R$-espace vectoriel normé de dimension finie. Montrer que l'ensemble des projecteurs de $E$ est un fermé de $\lin(E)$.
+\end{exo}
+
+\begin{exo}{densite}{Densité des matrices inversibles}{\etoiles}
+\begin{enumerate}
+\item Montrer que $\GL_n(\C)$ est dense dans $\M_n(\C)$.
+\item Montrer que, pour tous $A,B \in \M_n(\C)$, $\chi_{AB}=\chi_{BA}$.
+\item Soient $n \geq 2$ et $A \in \M_n(\C)$. Calculer $\det\of{\com(A)}$ en fonction de $\det(A)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{diagonalisables}{Matrices diagonalisables}{\etoiless}
+On note $\mathscr{D}_n(\K)$ l'ensemble des matrices diagonalisables de $\M_n(\K)$.
+\begin{enumerate}
+\item Montrer que $\mathscr{D}_n(\R)$ est connexe par arcs.
+\item Montrer que $\mathscr{D}_n(\C)$ est dense dans $\M_n(\C)$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Séries et exponentielles de matrices}
+
+\begin{exo}{neumann}{Une série de matrices}{\etoiles}
+On munit $\M_p(\R)$ d'une norme telle que, pour tous $A,B \in \M_p(\R)$, $\norme{AB} \leq \norme{A}\norme{B}$. Soit $A \in \M_p(\R)$ telle que $\norme{A}<1$.
+\begin{enumerate}
+\item Montrer que la série $\sum A^n$ converge, que $I_p-A$ est inversible et que $\sum_{n=0}^{+\infty}A^n=(I_p-A)^{-1}$.
+\item En déduire que $\norme{(I_p-A)^{-1}-(I_p+A)} \leq \frac{\norme{A}^2}{1-\norme{A}}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{exponentielle}{L'exponentielle est un polynôme en $A$}{\etoiles}
+Soit $A \in \M_n(\K)$, avec $\K=\R$ ou $\C$.
+\begin{enumerate}
+\item Rappeler la définition de $\exp(A)$ et justifier son existence.
+\item Montrer que $\exp(A)$ est inversible.
+\item Montrer qu'il existe $P \in \K[X]$ tel que $\exp(A)=P(A)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{partielles}{Sommes partielles inversibles}{\etoiles}
+Soit $A \in \M_n(\R)$. Montrer qu'il existe $p_0 \in \N$ tel que, pour tout $p \geq p_0$, $\dsum{k=0}{p}\frac{A^k}{k!} \in \GL_n(\R)$.
+\end{exo}
+
+\begin{exo}{limexp}{Une limite de puissances}{\etoiless}
+Soit $A \in \M_n(\C)$. Déterminer $\limite{p \to +\infty}{\of{I_n+\frac{1}{p}A}^p}$.
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Normes}
+
+\begin{corrige}{massera}
+Les rôles de $x$ et $y$ sont symétriques donc on peut supposer que $\norme{x} \geq \norme{y}$. On écrit
+$$\frac{x}{\norme{x}}-\frac{y}{\norme{y}}=\frac{x-y}{\norme{x}}+y\of{\frac{1}{\norme{x}}-\frac{1}{\norme{y}}}.$$
+La norme du second terme est $\norme{y} \times \frac{\norme{x}-\norme{y}}{\norme{x}\norme{y}}=\frac{\norme{x}-\norme{y}}{\norme{x}}$. Or, d'après l'inégalité triangulaire, $\norme{x}-\norme{y} \leq \norme{x-y}$ donc
+$$\norme{\frac{x}{\norme{x}}-\frac{y}{\norme{y}}} \leq \frac{\norme{x-y}}{\norme{x}}+\frac{\norme{x-y}}{\norme{x}}=\frac{2\norme{x-y}}{\max\of{\norme{x};\norme{y}}}.$$
+\end{corrige}
+
+\begin{corrige}{normep}
+\begin{enumerate}
+\item \underline{Séparation et homogénéité} : si $\norme{x}_p=0$, alors tous les $\abs{x_i}^p$ sont nuls donc $x=0$. Pour $\lambda \in \K$, on a $\norme{\lambda x}_p=\of{\abs{\lambda}^p\dsum{i=1}{n}\abs{x_i}^p}^{\frac{1}{p}}=\abs{\lambda}\norme{x}_p$.
+
+\underline{Inégalité triangulaire} : soient $x$ et $y$ non nuls (sinon, le résultat est évident). Posons $s=\norme{x}_p$, $t=\norme{y}_p$ et $\lambda=\frac{s}{s+t} \in \left]0;1\right[$. La fonction $u \longmapsto u^p$ est croissante et convexe sur $\R_+$ donc, pour tout $i$, on a
+$$\of{\frac{\abs{x_i+y_i}}{s+t}}^p \leq \of{\lambda\frac{\abs{x_i}}{s}+(1-\lambda)\frac{\abs{y_i}}{t}}^p \leq \lambda\frac{\abs{x_i}^p}{s^p}+(1-\lambda)\frac{\abs{y_i}^p}{t^p}.$$
+On additionne pour $i$ allant de $1$ à $n$. Or $\dsum{i=1}{n}\abs{x_i}^p=s^p$ et $\dsum{i=1}{n}\abs{y_i}^p=t^p$ donc le membre de droite devient $\lambda+(1-\lambda)=1$. On a donc $\frac{\norme{x+y}_p^p}{(s+t)^p} \leq 1$, \cad $\norme{x+y}_p \leq \norme{x}_p+\norme{y}_p$.
+\item Pour tout $i$, on a $\abs{x_i} \leq \norme{x}_\infty$, et l'un des $\abs{x_i}$ est égal à $\norme{x}_\infty$. On en déduit que $\norme{x}_\infty^p \leq \dsum{i=1}{n}\abs{x_i}^p \leq n\norme{x}_\infty^p$, d'où
+$$\norme{x}_\infty \leq \norme{x}_p \leq n^{\frac{1}{p}}\norme{x}_\infty.$$
+Or $n^{\frac{1}{p}}$ tend vers $1$ lorsque $p$ tend vers $+\infty$ donc, d'après le théorème des gendarmes, on a le résultat (ce qui explique au passage la notation $\norme{\cdot}_\infty$).
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{normec1}
+\underline{Ce sont des normes} : l'homogénéité et l'inégalité triangulaire découlent de celles de $\abs{\cdot}$ et de $\norme{\cdot}_\infty$, ainsi que de la linéarité de la dérivation. Si $N(f)=0$, alors $f'=0$ et $f(0)=0$ donc $f$ est constante et nulle. Si $N'(f)=0$, alors $\norme{f}_\infty=0$ donc $f=0$.
+
+\underline{Elles sont équivalentes} : on a $\abs{f(0)} \leq \norme{f}_\infty$ donc $N(f) \leq N'(f)$. Réciproquement, pour tout $x \in [0;1]$, on a
+$$\abs{f(x)}=\abs{f(0)+\dint{0}{x}f'(t)\,\dt} \leq \abs{f(0)}+\norme{f'}_\infty=N(f)$$
+donc $\norme{f}_\infty \leq N(f)$, d'où $N'(f) \leq 2N(f)$.
+
+\underline{Elles ne sont pas équivalentes à $\norme{\cdot}_\infty$} : pour $n \geq 1$, posons $f_n(x)=x^n$. On a $\norme{f_n}_\infty=1$ alors que $N'(f_n)=1+n$. Le quotient $\frac{N'(f_n)}{\norme{f_n}_\infty}$ n'est donc pas majoré.
+\end{corrige}
+
+\begin{corrige}{normea}
+\begin{enumerate}
+\item L'homogénéité et l'inégalité triangulaire découlent de celles de la valeur absolue et de la linéarité de l'intégrale. Supposons que $N_a(P)=0$. On a alors $\dint{0}{1}\abs{P'(t)}\,\dt=0$. Or la fonction $\abs{P'}$ est continue et positive donc $P'$ est nul sur $[0;1]$. Il a ainsi une infinité de racines donc $P'=0$, \cad $P$ est constant. De plus, $P(a)=0$ donc $P=0$.
+\item Soient $a,b \in [0;1]$. On a
+$$\abs{P(a)}=\abs{P(b)+\dint{b}{a}P'(t)\,\dt} \leq \abs{P(b)}+\dint{0}{1}\abs{P'(t)}\,\dt=N_b(P)$$
+donc $N_a(P) \leq 2N_b(P)$. En échangeant les rôles de $a$ et $b$, on a aussi $N_b(P) \leq 2N_a(P)$ donc les normes sont équivalentes.
+\item Pour $n \geq 1$, on a $\dint{0}{1}\abs{P_n'(t)}\,\dt=P_n(1)-P_n(0)=\frac{1}{2^n}$ et $P_n(a)=\of{\frac{a}{2}}^n$. On distingue trois cas.
+\begin{itemize}
+\item \underline{Si $\abs{a}<2$}, alors $N_a(P_n)=\frac{\abs{a}^n}{2^n}+\frac{1}{2^n}$ tend vers $0$ donc la suite converge vers le polynôme nul.
+\item \underline{Si $a=2$}, alors $N_2(P_n-1)=\abs{P_n(2)-1}+\frac{1}{2^n}=\frac{1}{2^n}$ tend vers $0$ donc la suite converge vers le polynôme constant $1$.
+\item \underline{Si $a=-2$ ou $\abs{a}>2$}, la suite de réels $\of{P_n(a)}$ diverge. Or, si $(P_n)$ convergeait vers un polynôme $P$ pour $N_a$, on aurait $\abs{P_n(a)-P(a)} \leq N_a(P_n-P)$ donc $P_n(a)$ tendrait vers $P(a)$, ce qui est absurde. La suite $(P_n)$ diverge donc.
+\end{itemize}
+On remarque que la limite dépend de la norme choisie, ce qui ne peut pas arriver en dimension finie.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{normepol}
+\begin{enumerate}
+\item La somme qui définit $N_1$ est finie, et les bornes supérieures existent car une fonction continue sur un segment est bornée. Les applications $P \longmapsto P^{(k)}(0)$, $P \longmapsto P(t)$ et $P \longmapsto P(t)-P'(t)$ sont linéaires donc on a l'homogénéité et l'inégalité triangulaire. Il ne reste plus qu'à vérifier la séparation.
+\begin{itemize}
+\item Si $N_1(P)=0$, toutes les dérivées de $P$ sont nulles en $0$ donc, d'après la formule de Taylor, $P=0$.
+\item Si $N_2(P)=0$, alors $P$ est nul sur $[-1;1]$. Il a donc une infinité de racines, et $P=0$.
+\item Si $N_3(P)=0$, le polynôme $P-P'$ a une infinité de racines donc $P=P'$. Supposons par l'absurde que $P \neq 0$. On aurait $\deg(P')<\deg(P)$, ce qui est absurde. On a donc $P=0$.
+\end{itemize}
+\item La réponse est non. En effet, pour $P=X^n$, on a $N_1(P)=n!$ et $N_2(P)=1$ donc le quotient $\frac{N_1(X^n)}{N_2(X^n)}=n!$ n'est pas majoré.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Ouverts, fermés, adhérence}
+
+\begin{corrige}{adherence}
+\begin{enumerate}
+\item Un point $x \in E$ est adhérent à $A$ si, pour tout $r>0$, $B(x;r) \cap A \neq \emptyset$.
+\item $\aller$ Soit $x \in \bar{A}$. Pour tout $n \in \N$, il existe $x_n \in A \cap B\of{x;\frac{1}{n+1}}$. On a $\norme{x_n-x}<\frac{1}{n+1}$ donc $(x_n)$ est une suite d'éléments de $A$ qui converge vers $x$.
+
+$\retour$ Soit $(x_n)$ une suite d'éléments de $A$ qui converge vers $x$, et soit $r>0$. À partir d'un certain rang, on a $\norme{x_n-x}<r$ donc $x_n \in B(x;r) \cap A$, ce qui prouve que $x \in \bar{A}$.
+\item On utilise la caractérisation précédente. On a $0 \in A \subset \bar{A}$. Soient $x,y \in \bar{A}$ et $\lambda \in \R$. Il existe des suites $(x_n)$ et $(y_n)$ d'éléments de $A$ qui convergent respectivement vers $x$ et $y$. Pour tout $n$, on a $\lambda x_n+y_n \in A$, et cette suite converge vers $\lambda x+y$, d'où $\lambda x+y \in \bar{A}$.
+\item Soient $x,y \in \bar{A}$ et $t \in [0;1]$. Avec les mêmes notations, on a $tx_n+(1-t)y_n \in A$ car $A$ est convexe. Or cette suite converge vers $tx+(1-t)y$ donc $tx+(1-t)y \in \bar{A}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{convexes}
+\begin{enumerate}
+\item Soient $x,y \in B(a;r)$ et $t \in [0;1]$. On pose $z=tx+(1-t)y$. On a
+$$\norme{z-a}=\norme{t(x-a)+(1-t)(y-a)} \leq t\norme{x-a}+(1-t)\norme{y-a}<r$$
+car l'un au moins des réels $t$ et $1-t$ est strictement positif. On a donc $z \in B(a;r)$.
+\item Soient $A$ une partie convexe, $x,y \in \interieur{A}$ et $t \in [0;1]$. Il existe $r>0$ tel que $B(x;r) \subset A$ et $B(y;r) \subset A$. On pose $z=tx+(1-t)y$ et on montre que $B(z;r) \subset A$. Soit $h \in E$ tel que $\norme{h}<r$. On remarque que
+$$z+h=t(x+h)+(1-t)(y+h).$$
+Or les vecteurs $x+h$ et $y+h$ appartiennent à $A$, qui est convexe, donc $z+h \in A$. Ainsi, $z \in \interieur{A}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{sevstrict}
+\begin{enumerate}
+\item On raisonne par contraposée. Soit $F$ un sous-espace vectoriel de $E$ dont l'intérieur n'est pas vide. Il contient donc une boule $B(a;r)$ avec $r>0$. Soit $x \in E$ non nul. Le vecteur $y=a+\frac{r}{2\norme{x}}x$ appartient à $B(a;r)$, donc à $F$. Or $F$ est un sous-espace vectoriel donc $x=\frac{2\norme{x}}{r}(y-a) \in F$. On a donc $F=E$, d'où le résultat.
+\item Soit $H$ un hyperplan de $E$ et supposons que $H$ n'est pas fermé. Il existe donc $a \in \bar{H} \setminus H$. Or $H$ est un hyperplan et $a \notin H$ donc $E=H \oplus \Vect(a)$. Par ailleurs, $\bar{H}$ est un sous-espace vectoriel de $E$ qui contient $H$ et $a$ donc $E \subset \bar{H}$. Ainsi, $\bar{H}=E$, ce qui signifie que $H$ est dense dans $E$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{denses}
+\begin{enumerate}
+\item Soient $x \in E$ et $r>0$. Il s'agit de trouver un élément de $A \cap B$ dans $B(x;r)$. La partie $A$ est dense donc il existe $a \in A \cap B(x;r)$. Or $A \cap B(x;r)$ est un ouvert donc il existe $\rho>0$ tel que $B(a;\rho) \subset A \cap B(x;r)$. Enfin, $B$ est dense donc il existe $b \in B \cap B(a;\rho)$. On a alors $b \in A \cap B$ et $b \in B(x;r)$, ce qui prouve que $A \cap B$ est dense dans $E$.
+\item L'intersection de deux ouverts est un ouvert, et elle est dense d'après la question 1.
+\item Soient $F$ et $G$ deux fermés d'intérieurs vides. On remarque qu'une partie est d'intérieur vide si, et seulement si son complémentaire est dense. En effet, les deux signifient qu'elle ne contient aucune boule ouverte. Les complémentaires de $F$ et de $G$ sont donc deux ouverts denses et, d'après la question 2, leur intersection est dense. Or cette intersection est le complémentaire de $F \cup G$ donc $F \cup G$ est d'intérieur vide.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{positives}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item La réponse est oui. Soit $(f_n)$ une suite d'éléments de $F$ qui converge vers $f \in E$. Pour tout $x \in \R$, on a $\abs{f_n(x)-f(x)} \leq \norme{f_n-f}_\infty$ donc $f_n(x)$ tend vers $f(x)$. Par passage à la limite, il vient $f(x) \geq 0$, d'où $f \in F$.
+\item La réponse est non. Considérons la fonction $f : x \longmapsto \frac{1}{1+x^2}$, qui appartient à $U$. Pour tout $r>0$, la fonction $g=f-\frac{r}{2}$ vérifie $\norme{f-g}_\infty=\frac{r}{2}<r$. Pourtant, $g(x)$ tend vers $-\frac{r}{2}<0$ lorsque $x$ tend vers $+\infty$ donc $g \notin U$. Aucune boule ouverte de centre $f$ n'est donc incluse dans $U$.
+\end{enumerate}
+\item Cette fois, la réponse est oui. Soit $f \in V$. La fonction $f$ est continue sur le segment $[0;1]$ donc elle atteint son minimum $m$, et on a $m>0$. Si $\norme{f-g}_\infty<m$, alors $g(x)>f(x)-m \geq 0$ pour tout $x \in [0;1]$ donc $g \in V$. On a ainsi $B(f;m) \subset V$, ce qui prouve que $V$ est ouvert.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Continuité et applications linéaires}
+
+\begin{corrige}{sequentielle}
+\begin{enumerate}
+\item $\aller$ Supposons $f$ continue en $a$. Soient $(x_n)$ une suite qui converge vers $a$ et $\varepsilon>0$. Il existe $\eta>0$ tel que $\norme{x-a}<\eta$ entraîne $\norme{f(x)-f(a)}<\varepsilon$. Or, à partir d'un certain rang, on a $\norme{x_n-a}<\eta$ donc $\norme{f(x_n)-f(a)}<\varepsilon$. Ainsi, $f(x_n)$ tend vers $f(a)$.
+
+$\retour$ On raisonne par contraposée. Si $f$ n'est pas continue en $a$, il existe $\varepsilon>0$ tel que, pour tout $\eta>0$, il existe $x$ vérifiant $\norme{x-a}<\eta$ et $\norme{f(x)-f(a)} \geq \varepsilon$. Pour $n \in \N$, on prend $\eta=\frac{1}{n+1}$ et on note $x_n$ un tel $x$. La suite $(x_n)$ converge vers $a$, mais $\of{f(x_n)}$ ne converge pas vers $f(a)$.
+\item Soit $x \in E$. La partie $A$ est dense donc il existe une suite $(a_n)$ d'éléments de $A$ qui converge vers $x$. Pour tout $n$, on a $f(a_n)=g(a_n)$. Or $f$ et $g$ sont continues donc, en passant à la limite, il vient $f(x)=g(x)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{linco}
+\begin{enumerate}
+\item On montre que a) entraîne b), que b) entraîne c) et que c) entraîne a).
+
+\underline{a) entraîne b)} : c'est évident.
+
+\underline{b) entraîne c)} : supposons $f$ continue en $0_E$. En prenant $\varepsilon=1$ dans la définition, il existe $\eta>0$ tel que $\norme{x}_E \leq \eta$ entraîne $\norme{f(x)}_F \leq 1$. Soit $x \in E$ non nul. Le vecteur $\frac{\eta}{\norme{x}_E}x$ est de norme $\eta$ donc $\norme{f\of{\frac{\eta}{\norme{x}_E}x}}_F \leq 1$. Par linéarité, on a donc $\norme{f(x)}_F \leq \frac{1}{\eta}\norme{x}_E$, et c'est encore vrai pour $x=0$. Ainsi, $k=\frac{1}{\eta}$ convient.
+
+\underline{c) entraîne a)} : pour tous $x,y \in E$, on a $\norme{f(x)-f(y)}_F=\norme{f(x-y)}_F \leq k\norme{x-y}_E$ donc $f$ est lipschitzienne, et par conséquent continue sur $E$.
+\item La linéarité de $\f$ est celle de l'intégrale. De plus,
+$$\abs{\f(f)} \leq \dint{0}{1}\abs{f(t)}\,\dt \leq \norme{f}_\infty$$
+donc la propriété c) est vérifiée avec $k=1$, et $\f$ est continue.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{suitesb}
+Les applications $\Delta$ et $C$ sont clairement linéaires. Soit $u \in E$. Pour tout $n \in \N$, on a
+$$\abs{u_{n+1}-u_n} \leq \abs{u_{n+1}}+\abs{u_n} \leq 2\norme{u}_\infty \quad \text{ et } \quad \abs{\frac{1}{n+1}\dsum{k=0}{n}u_k} \leq \frac{1}{n+1}\dsum{k=0}{n}\abs{u_k} \leq \norme{u}_\infty.$$
+On en déduit que $\Delta(u)$ et $C(u)$ sont des suites bornées, avec $\norme{\Delta(u)}_\infty \leq 2\norme{u}_\infty$ et $\norme{C(u)}_\infty \leq \norme{u}_\infty$. Ainsi, $\Delta$ et $C$ sont des endomorphismes continus de $E$.
+\end{corrige}
+
+\begin{corrige}{primitive}
+L'application $T$ est linéaire, et $T(f)$ est dérivable, donc continue. Pour tout $x \in [0;1]$, on a $\abs{T(f)(x)} \leq \dint{0}{x}\abs{f(t)}\,\dt \leq \norme{f}_1$ et, en intégrant, $\norme{T(f)}_1 \leq \norme{f}_1$. L'endomorphisme $T$ est donc continu et la borne supérieure cherchée est inférieure ou égale à $1$.
+
+Montrons qu'elle est égale à $1$. L'idée est de prendre des fonctions concentrées près de $0$. Pour $n \in \N$, on pose donc $f_n(x)=(1-x)^n$. On a $\norme{f_n}_1=\frac{1}{n+1}$ et $T(f_n)(x)=\frac{1-(1-x)^{n+1}}{n+1}$, d'où
+$$\norme{T(f_n)}_1=\frac{1}{n+1}\of{1-\frac{1}{n+2}}=\frac{1}{n+2} \quad \text{ et } \quad \frac{\norme{T(f_n)}_1}{\norme{f_n}_1}=\frac{n+1}{n+2}.$$
+Ce quotient tend vers $1$ donc la borne supérieure est bien égale à $1$.
+\end{corrige}
+
+\begin{corrige}{spherefermee}
+On note $A=\set{x \in E ~|~ \norme{u(x)}=1}$.
+
+$\aller$ Si $u$ est continue, alors l'application $x \longmapsto \norme{u(x)}$ est continue. Or $A$ est l'image réciproque du fermé $\set{1}$ par cette application donc $A$ est fermé.
+
+$\retour$ On raisonne par contraposée. Supposons que $u$ n'est pas continue. Pour tout $n \in \N^*$, il existe donc $x_n \in E$ tel que $\norme{u(x_n)}>n\norme{x_n}$. Posons $y_n=\frac{x_n}{\norme{u(x_n)}}$. On a $\norme{u(y_n)}=1$ donc $y_n \in A$. De plus, $\norme{y_n}<\frac{1}{n}$ donc $y_n$ tend vers $0$. Or $\norme{u(0)}=0 \neq 1$ donc $0 \notin A$. On a trouvé une suite d'éléments de $A$ dont la limite n'appartient pas à $A$, ce qui prouve que $A$ n'est pas fermé.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Compacité}
+
+\begin{corrige}{homeo}
+\begin{enumerate}
+\item Soit $(y_n)$ une suite d'éléments de $L$. Pour tout $n$, il existe $x_n \in K$ tel que $y_n=f(x_n)$. Or $K$ est compact donc il existe une suite extraite $(x_{\f(n)})$ qui converge vers $x \in K$. Par continuité, $y_{\f(n)}=f(x_{\f(n)})$ converge vers $f(x) \in L$, ce qui prouve que $L$ est compact.
+\item Soient $y \in L$ et $(y_n)$ une suite d'éléments de $L$ qui converge vers $y$. Posons $x_n=f^{-1}(y_n)$ et $x=f^{-1}(y)$ et montrons que $x_n$ tend vers $x$.
+
+Supposons par l'absurde que ce n'est pas le cas. Il existe alors $\varepsilon>0$ et une suite extraite $(x_{\f(n)})$ telle que $\norme{x_{\f(n)}-x} \geq \varepsilon$ pour tout $n$. Or $K$ est compact donc on peut extraire de cette suite une suite $(x_{\psi(n)})$ qui converge vers $x' \in K$, avec $\norme{x'-x} \geq \varepsilon$. Par continuité de $f$, $y_{\psi(n)}=f(x_{\psi(n)})$ tend vers $f(x')$. Or $y_{\psi(n)}$ tend vers $y=f(x)$ donc $f(x')=f(x)$ et, par injectivité, $x'=x$, ce qui est absurde.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{adherentes}
+Soit $(u_n)$ une suite bornée ayant $a$ pour unique valeur d'adhérence. Supposons par l'absurde qu'elle ne converge pas vers $a$. Il existe donc $\varepsilon>0$ et une suite extraite $(u_{\f(n)})$ telle que $\norme{u_{\f(n)}-a} \geq \varepsilon$ pour tout $n$.
+
+Cette suite extraite est bornée dans un espace de dimension finie donc, d'après le théorème de Bolzano-Weierstrass, on peut en extraire une suite qui converge vers $b \in E$. On a $\norme{b-a} \geq \varepsilon$ donc $b \neq a$. Or $b$ est une valeur d'adhérence de $(u_n)$, ce qui est absurde.
+
+\underline{Si la suite n'est pas bornée}, le résultat est faux. Par exemple, dans $\R$, la suite définie par $u_{2n}=0$ et $u_{2n+1}=n$ a pour unique valeur d'adhérence $0$, et pourtant elle diverge.
+\end{corrige}
+
+\begin{corrige}{pointfixe}
+\underline{Unicité} : supposons par l'absurde que $a$ et $b$ sont deux points fixes distincts. On a $\norme{a-b}=\norme{f(a)-f(b)}<\norme{a-b}$, ce qui est absurde.
+
+\underline{Existence} : d'après l'hypothèse, $f$ est $1$-lipschitzienne donc continue. L'idée est de rendre la distance entre $f(x)$ et $x$ la plus petite possible. La fonction $g : x \longmapsto \norme{f(x)-x}$ est continue sur le compact non vide $K$ donc elle atteint son minimum en un point $a \in K$.
+
+Supposons par l'absurde que $f(a) \neq a$. En appliquant l'hypothèse aux points $f(a)$ et $a$, il vient
+$$g\of{f(a)}=\norme{f\of{f(a)}-f(a)}<\norme{f(a)-a}=g(a)$$
+ce qui est absurde, car $f(a) \in K$ et $g(a)$ est le minimum de $g$. On a donc $f(a)=a$.
+\end{corrige}
+
+\begin{corrige}{fermecompact}
+Soit $(z_n)$ une suite d'éléments de $F+K$ qui converge vers $z \in E$. On écrit $z_n=x_n+y_n$ avec $x_n \in F$ et $y_n \in K$.
+
+La partie $K$ est compacte donc il existe une suite extraite $(y_{\f(n)})$ qui converge vers $y \in K$. On en déduit que $x_{\f(n)}=z_{\f(n)}-y_{\f(n)}$ converge vers $z-y$. Or $F$ est fermé donc $z-y \in F$. Ainsi, $z=(z-y)+y \in F+K$, ce qui prouve que $F+K$ est fermé.
+\end{corrige}
+
+\begin{corrige}{cone}
+Si $K$ est vide, alors $F$ est vide, donc fermé. Supposons $K$ non vide. La fonction $x \longmapsto \norme{x}$ est continue sur le compact $K$ donc elle y atteint son minimum $m$. Or $0 \notin K$ donc $m>0$.
+
+Soit $(z_n)$ une suite d'éléments de $F$ qui converge vers $z \in E$. On écrit $z_n=\lambda_nx_n$ avec $\lambda_n \geq 0$ et $x_n \in K$. La suite $(z_n)$ converge donc il existe $M$ tel que $\norme{z_n} \leq M$ pour tout $n$. On a alors $0 \leq \lambda_n=\frac{\norme{z_n}}{\norme{x_n}} \leq \frac{M}{m}$.
+
+La suite $(\lambda_n;x_n)$ est donc à valeurs dans $\left[0;\frac{M}{m}\right] \times K$, qui est compact. On peut en extraire une suite telle que $\lambda_{\f(n)}$ tende vers un réel $\lambda \geq 0$ et $x_{\f(n)}$ vers $x \in K$. On a donc $z=\lambda x \in F$, ce qui prouve que $F$ est fermé.
+\end{corrige}
+
+\begin{corrige}{sevferme}
+Montrons d'abord que, si $F$ est un sous-espace vectoriel fermé et si $a \in E$, alors $F+\Vect(a)$ est fermé. C'est évident si $a \in F$ donc on suppose que $a \notin F$.
+
+Soit $(z_n)$ une suite d'éléments de $F+\Vect(a)$ qui converge vers $z \in E$. On écrit $z_n=x_n+\lambda_na$ avec $x_n \in F$.
+
+\underline{Montrons que la suite $(\lambda_n)$ est bornée} : supposons par l'absurde que ce n'est pas le cas. Il existe alors une suite extraite telle que $\lambda_{\f(n)} \neq 0$ et $\abs{\lambda_{\f(n)}}$ tende vers $+\infty$. On en déduit que $\frac{z_{\f(n)}}{\lambda_{\f(n)}}$ tend vers $0$ donc $\frac{x_{\f(n)}}{\lambda_{\f(n)}}=\frac{z_{\f(n)}}{\lambda_{\f(n)}}-a$ tend vers $-a$. Or $F$ est fermé donc $-a \in F$, ce qui est absurde.
+
+\underline{Conclusion} : d'après le théorème de Bolzano-Weierstrass, il existe une suite extraite $(\lambda_{\psi(n)})$ qui converge vers un scalaire $\lambda$. On a donc $x_{\psi(n)}=z_{\psi(n)}-\lambda_{\psi(n)}a$, qui tend vers $z-\lambda a$. Or $F$ est fermé donc $z-\lambda a \in F$, d'où $z \in F+\Vect(a)$.
+
+\underline{Cas général} : si $(a_1;\dots;a_p)$ est une base de $G$, on ajoute successivement les droites $\Vect(a_1),\dots,\Vect(a_p)$ à $F$. À chaque étape, on obtient un sous-espace vectoriel fermé donc $F+G$ est fermé.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Connexité par arcs}
+
+\begin{corrige}{sommeconnexe}
+Soient $a+b$ et $a'+b'$ deux éléments de $A+B$, avec $a,a' \in A$ et $b,b' \in B$. Il existe des applications continues $\f : [0;1] \longrightarrow A$ et $\psi : [0;1] \longrightarrow B$ telles que $\f(0)=a$, $\f(1)=a'$, $\psi(0)=b$ et $\psi(1)=b'$. Il suffit alors de considérer l'application $\f+\psi$ : elle est continue, à valeurs dans $A+B$, et elle relie $a+b$ à $a'+b'$. Ainsi, $A+B$ est connexe par arcs.
+\end{corrige}
+
+\begin{corrige}{sphere}
+Soient $x,y \in S$. L'idée est de relier $x$ à $y$ par un segment, puis de ramener ce segment sur la sphère.
+
+\underline{Si $y \neq -x$}, le segment $[x;y]$ ne contient pas $0$. En effet, si $(1-t)x+ty=0$, alors $(1-t)\norme{x}=t\norme{y}$ donc $t=\frac{1}{2}$, d'où $y=-x$, ce qui est absurde. L'application
+$$t \longmapsto \frac{(1-t)x+ty}{\norme{(1-t)x+ty}}$$
+est donc définie et continue sur $[0;1]$, à valeurs dans $S$, et elle relie $x$ à $y$.
+
+\underline{Si $y=-x$}, on utilise l'hypothèse $n \geq 2$. Il existe un vecteur $z$ non colinéaire à $x$ et, quitte à le diviser par sa norme, on peut supposer que $z \in S$. On a alors $z \neq -x$ et $y \neq -z$ donc, d'après le premier cas, on peut relier $x$ à $z$, puis $z$ à $y$ dans $S$.
+
+Ainsi, $S$ est connexe par arcs.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Topologie des matrices}
+
+\begin{corrige}{gln}
+\begin{enumerate}
+\item Le déterminant est une fonction polynomiale des coefficients donc il est continu sur $\M_n(\R)$. Or $\GL_n(\R)$ est l'image réciproque de l'ouvert $\R^*$ par cette application donc c'est un ouvert.
+\item La réponse est non. En effet, $n \geq 2$ donc cet ensemble contient $\lambda E_{11}$ pour tout $\lambda \in \R$, et par conséquent il n'est pas borné.
+\item Supposons par l'absurde que $\GL_n(\R)$ est connexe par arcs. Le déterminant est continu donc l'image de $\GL_n(\R)$ par le déterminant serait un intervalle. Or cette image est $\R^*$, car tout réel $\lambda$ non nul est le déterminant de la matrice diagonale de coefficients $\lambda,1,\dots,1$. C'est absurde, car $\R^*$ n'est pas un intervalle.
+\item Soit $A \in \GL_n(\C)$. Montrons que l'on peut relier $I_n$ à $A$ dans $\GL_n(\C)$. Le segment $[I_n;A]$ peut contenir des matrices non inversibles, et il s'agit donc de les contourner. Pour $z \in \C$, on pose $P(z)=\det\of{(1-z)I_n+zA}$. C'est un polynôme en $z$, avec $P(0)=1$ et $P(1)=\det(A) \neq 0$. Il n'est pas nul donc l'ensemble $Z$ de ses racines est fini.
+
+Or le plan complexe privé d'un nombre fini de points est connexe par arcs donc il existe une application continue $\gamma : [0;1] \longrightarrow \C \setminus Z$ telle que $\gamma(0)=0$ et $\gamma(1)=1$. L'application $t \longmapsto \of{1-\gamma(t)}I_n+\gamma(t)A$ est continue, à valeurs dans $\GL_n(\C)$, et elle relie $I_n$ à $A$.
+
+Finalement, on peut relier deux matrices inversibles quelconques en passant par $I_n$, ce qui prouve que $\GL_n(\C)$ est connexe par arcs.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{ortho}
+L'espace $\M_n(\R)$ est de dimension finie donc il suffit de montrer que $\mathscr{O}_n(\R)$ est fermé et borné.
+
+\underline{Fermé} : l'application $f : A \longmapsto \transp{A}A$ est continue, car les coefficients de $\transp{A}A$ sont polynomiaux en ceux de $A$. Or $\mathscr{O}_n(\R)$ est l'image réciproque du fermé $\set{I_n}$ par $f$ donc il est fermé.
+
+\underline{Borné} : soit $A=(a_{ij}) \in \mathscr{O}_n(\R)$. Ses colonnes sont de norme euclidienne $1$ donc, pour tout $j$, $\dsum{i=1}{n}a_{ij}^2=1$. On en déduit que $\abs{a_{ij}} \leq 1$ pour tous $i,j$.
+\end{corrige}
+
+\begin{corrige}{rangp}
+Si $p=0$, alors $R_0=\M_n(\K)$ est ouvert. Supposons $p \geq 1$. On sait qu'une matrice est de rang supérieur ou égal à $p$ si, et seulement s'il existe une matrice carrée extraite de taille $p$ dont le déterminant n'est pas nul.
+
+Pour chaque choix $c$ de $p$ lignes et de $p$ colonnes, on note $\delta_c(A)$ le déterminant de la matrice extraite correspondante. L'application $\delta_c$ est continue donc $U_c=\set{A \in \M_n(\K) ~|~ \delta_c(A) \neq 0}$ est ouvert. Or $R_p$ est la réunion des $U_c$ donc c'est un ouvert.
+\end{corrige}
+
+\begin{corrige}{projecteurs}
+On sait que $p \in \lin(E)$ est un projecteur si, et seulement si $p \circ p=p$. L'espace $\lin(E)$ est de dimension finie, et l'application $f : p \longmapsto p \circ p-p$ est continue de $\lin(E)$ dans $\lin(E)$ car, dans une base, ses coordonnées sont polynomiales en les coefficients de la matrice de $p$. Or l'ensemble des projecteurs est l'image réciproque du fermé $\set{0}$ par $f$ donc c'est un fermé.
+\end{corrige}
+
+\begin{corrige}{densite}
+\begin{enumerate}
+\item Soit $A \in \M_n(\C)$. La matrice $A$ n'a qu'un nombre fini de valeurs propres. À partir d'un certain rang, $-\frac{1}{k}$ n'est donc pas une valeur propre de $A$, et $A_k=A+\frac{1}{k}I_n$ est inversible. Or la suite $(A_k)$ converge vers $A$ donc $\GL_n(\C)$ est dense dans $\M_n(\C)$.
+\item \underline{Si $A$ est inversible}, on a $BA=A^{-1}(AB)A$. Les matrices $AB$ et $BA$ sont donc semblables, d'où $\chi_{AB}=\chi_{BA}$.
+
+\underline{Cas général} : on fixe $B$ et $x \in \C$. Les applications $A \longmapsto \det(xI_n-AB)$ et $A \longmapsto \det(xI_n-BA)$ sont continues sur $\M_n(\C)$, et elles sont égales sur $\GL_n(\C)$, qui est dense, donc elles sont égales. Ainsi, $\chi_{AB}(x)=\chi_{BA}(x)$ pour tout $x \in \C$, d'où $\chi_{AB}=\chi_{BA}$.
+\item On sait que $A\,\transp{\com(A)}=\det(A)I_n$ donc $\det(A)\det\of{\com(A)}=\det(A)^n$. Si $A$ est inversible, on a donc $\det\of{\com(A)}=\det(A)^{n-1}$. Les deux membres sont polynomiaux en les coefficients de $A$ donc ce sont des fonctions continues de $A$. Or ils sont égaux sur la partie dense $\GL_n(\C)$ donc ils le sont sur $\M_n(\C)$. Pour toute matrice $A$, on a donc
+$$\det\of{\com(A)}=\det(A)^{n-1}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{diagonalisables}
+\begin{enumerate}
+\item Montrons que l'on peut relier toute matrice diagonalisable à la matrice nulle. Soit $A \in \mathscr{D}_n(\R)$. On écrit $A=PDP^{-1}$ avec $D$ diagonale. Pour tout $t \in [0;1]$, $tA=P(tD)P^{-1}$ est diagonalisable. L'application $t \longmapsto tA$ est donc continue, à valeurs dans $\mathscr{D}_n(\R)$, et elle relie la matrice nulle à $A$. On peut ainsi relier deux matrices diagonalisables quelconques en passant par la matrice nulle, donc $\mathscr{D}_n(\R)$ est connexe par arcs.
+\item Soit $A \in \M_n(\C)$. La matrice $A$ est trigonalisable donc il existe $P \in \GL_n(\C)$ et une matrice triangulaire supérieure $T$ telles que $A=PTP^{-1}$. L'idée est de modifier un peu les coefficients diagonaux de $T$ pour qu'ils deviennent distincts. On les note $\lambda_1,\dots,\lambda_n$. Pour $k \in \N^*$, on ajoute à $T$ la matrice diagonale de coefficients $\frac{1}{k},\frac{2}{k},\dots,\frac{n}{k}$, et on note $T_k$ la matrice obtenue. Ses coefficients diagonaux sont les $\lambda_i+\frac{i}{k}$.
+
+Si $i \neq j$, l'égalité $\lambda_i+\frac{i}{k}=\lambda_j+\frac{j}{k}$ équivaut à $k(\lambda_i-\lambda_j)=j-i$, qui est vérifiée pour au plus une valeur de $k$. À partir d'un certain rang, les coefficients diagonaux de $T_k$ sont donc deux à deux distincts. La matrice $T_k$ a alors $n$ valeurs propres distinctes donc elle est diagonalisable, et $A_k=PT_kP^{-1}$ aussi.
+
+Or $T_k$ tend vers $T$ et l'application $M \longmapsto PMP^{-1}$ est continue donc $A_k$ tend vers $A$. On en conclut que $\mathscr{D}_n(\C)$ est dense dans $\M_n(\C)$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Séries et exponentielles de matrices}
+
+\begin{corrige}{neumann}
+\begin{enumerate}
+\item Pour tout $n \geq 1$, on a $\norme{A^n} \leq \norme{A}^n$. Or $\norme{A}<1$ donc la série $\sum\norme{A^n}$ converge. L'espace $\M_p(\R)$ est de dimension finie donc la série $\sum A^n$, qui converge absolument, converge. On note $S$ sa somme. Pour tout $N \in \N$, on a
+$$(I_p-A)\dsum{n=0}{N}A^n=I_p-A^{N+1}.$$
+Lorsque $N$ tend vers $+\infty$, $A^{N+1}$ tend vers $0$. Or le produit matriciel est continu donc $(I_p-A)S=I_p$. Ainsi, $I_p-A$ est inversible et $S=(I_p-A)^{-1}$.
+\item D'après la question 1, on a $(I_p-A)^{-1}-(I_p+A)=\sum_{n=2}^{+\infty}A^n$ donc
+$$\norme{(I_p-A)^{-1}-(I_p+A)} \leq \sum_{n=2}^{+\infty}\norme{A}^n=\frac{\norme{A}^2}{1-\norme{A}}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{exponentielle}
+\begin{enumerate}
+\item Par définition, $\exp(A)=\sum_{k=0}^{+\infty}\frac{A^k}{k!}$. Pour justifier que cette somme existe, munissons $\M_n(\K)$ d'une norme sous-multiplicative. Pour $k \geq 1$, on a $\norme{\frac{A^k}{k!}} \leq \frac{\norme{A}^k}{k!}$, qui est le terme général d'une série convergente, donc la série converge absolument. Or $\M_n(\K)$ est de dimension finie donc elle converge.
+\item Les matrices $A$ et $-A$ commutent donc $\exp(A)\exp(-A)=\exp(A-A)=\exp(0)=I_n$. Ainsi, $\exp(A)$ est inversible et son inverse est $\exp(-A)$.
+\item On pose $\K[A]=\set{P(A) ~|~ P \in \K[X]}$. C'est un sous-espace vectoriel de $\M_n(\K)$, qui est de dimension finie, donc $\K[A]$ est de dimension finie, et par conséquent fermé. Or les sommes partielles $\dsum{k=0}{N}\frac{A^k}{k!}$ appartiennent à $\K[A]$ donc leur limite $\exp(A)$ aussi, ce qui était le résultat annoncé.
+\end{enumerate}
+
+\begin{rem} Attention, le polynôme $P$ dépend de $A$.\end{rem}
+\end{corrige}
+
+\begin{corrige}{partielles}
+Posons $S_p=\dsum{k=0}{p}\frac{A^k}{k!}$. La suite $(S_p)$ converge vers $\exp(A)$. Or le déterminant est continu donc $\det(S_p)$ tend vers $\det\of{\exp(A)}$, qui n'est pas nul car $\exp(A)$ est inversible. Il existe donc un rang $p_0$ à partir duquel $\det(S_p) \neq 0$, \cad $S_p \in \GL_n(\R)$.
+\end{corrige}
+
+\begin{corrige}{limexp}
+Par analogie avec les réels, on s'attend à ce que la limite soit $\exp(A)$. Montrons-le. On munit $\M_n(\C)$ d'une norme sous-multiplicative et on pose $a=\norme{A}$. D'après la formule du binôme, on a
+$$\of{I_n+\frac{1}{p}A}^p=\dsum{k=0}{p}\frac{1}{p^k}\binom{p}{k}A^k.$$
+Pour $0 \leq k \leq p$, on a
+$$\frac{1}{p^k}\binom{p}{k}=\frac{1}{k!} \times \frac{p(p-1)\dots(p-k+1)}{p^k} \leq \frac{1}{k!}.$$
+On pose $c_{p,k}=\frac{1}{k!}-\frac{1}{p^k}\binom{p}{k} \geq 0$ si $k \leq p$, et $c_{p,k}=\frac{1}{k!}$ si $k>p$. On remarque que $c_{p,0}=0$ donc
+$$\norme{\exp(A)-\of{I_n+\frac{1}{p}A}^p}=\norme{\sum_{k=1}^{+\infty}c_{p,k}A^k} \leq \sum_{k=1}^{+\infty}c_{p,k}\,a^k=\e^a-\of{1+\frac{a}{p}}^p.$$
+Or $\of{1+\frac{a}{p}}^p$ tend vers $\e^a$ lorsque $p$ tend vers $+\infty$. On en conclut que
+$$\limite{p \to +\infty}{\of{I_n+\frac{1}{p}A}^p}=\exp(A).$$
+\end{corrige}
+
+\end{document}

@@ -1,0 +1,796 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Espaces vectoriels}}\\[0.4em]
+{\large MPSI et MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Id}{\mathrm{Id}}
+\needspace{14\baselineskip}
+\section{Sous-espaces vectoriels}
+
+\begin{exo}{sevrn}{Des sous-espaces de $\R^n$ ?}{\etoile}
+Soit $n \geq 2$. Parmi les ensembles suivants, lesquels sont des sous-espaces vectoriels de $\R^n$ ? Le cas échéant, en donner une famille génératrice.
+\begin{enumerate}
+\item $F_1=\set{(x_1 ; \dots ; x_n) \in \R^n ~|~ x_1=0}$
+\item $F_2=\set{(x_1 ; \dots ; x_n) \in \R^n ~|~ x_1=1}$
+\item $F_3=\set{(x_1 ; \dots ; x_n) \in \R^n ~|~ x_1=x_2}$
+\item $F_4=\set{(x_1 ; \dots ; x_n) \in \R^n ~|~ x_1+\dots+x_n=0}$
+\item $F_5=\set{(x_1 ; \dots ; x_n) \in \R^n ~|~ x_1x_2=0}$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{sevfct}{Des sous-espaces de fonctions ?}{\etoile}
+\begin{enumerate}
+\item Les ensembles suivants sont-ils des sous-espaces vectoriels de $\mathscr{F}\of{[0;1];\R}$ ?
+\begin{enumerate}
+\item L'ensemble des fonctions $f$ telles que $f(0)+f(1)=0$.
+\item L'ensemble des fonctions $f$ telles que, pour tout $x \in [0;1]$, $f(x)+f(1-x)=0$.
+\item L'ensemble des fonctions $f$ positives sur $[0;1]$.
+\item L'ensemble des fonctions $f$ telles que $f\of{\frac{1}{2}}=\frac{1}{4}$.
+\end{enumerate}
+\item Les ensembles suivants sont-ils des sous-espaces vectoriels de $\mathscr{F}(\R;\R)$ ?
+\begin{enumerate}
+\item L'ensemble des fonctions monotones.
+\item L'ensemble des fonctions qui s'annulent au moins une fois sur $\R$.
+\item L'ensemble des fonctions nulles sur $[-1;1]$.
+\item L'ensemble des fonctions ayant une limite, finie ou infinie, en $+\infty$.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{memesev}{Deux familles, un même sous-espace}{\etoile}
+Montrer que les vecteurs $a=(1;2;3)$ et $b=(2;-1;1)$ engendrent le même sous-espace vectoriel de $\R^3$ que les vecteurs $c=(1;0;1)$ et $d=(0;1;1)$.
+\end{exo}
+
+\begin{exo}{appartenir}{Appartenir à un plan de $\R^4$}{\etoile}
+Soit $F$ le sous-espace vectoriel de $\R^4$ engendré par $u=(1;2;-5;3)$ et $v=(2;-1;4;7)$. Déterminer les réels $\lambda$ et $\mu$ tels que $(\lambda;\mu;-37;-6) \in F$.
+\end{exo}
+
+\begin{exo}{rangfam}{Rang d'une famille de vecteurs}{\etoile}
+Déterminer le rang des familles suivantes de vecteurs de $\R^4$.
+\begin{enumerate}
+\item $x_1=(1;1;1;1)$, $x_2=(1;-1;1;-1)$ et $x_3=(1;0;1;1)$.
+\item $x_1=(1;1;0;1)$, $x_2=(1;-1;1;0)$, $x_3=(2;0;1;1)$ et $x_4=(0;2;-1;1)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{basesupp}{Base et supplémentaire}{\etoile}
+Déterminer une base et un supplémentaire dans $\R^3$ des sous-espaces vectoriels suivants.
+\begin{enumerate}
+\item $F=\Vect(u;v)$ où $u=(1;1;0)$ et $v=(2;1;1)$.
+\item $F=\Vect(u;v;w)$ où $u=(-1;1;0)$, $v=(2;0;1)$ et $w=(1;1;1)$.
+\item $F=\set{(x;y;z) \in \R^3 ~|~ x-2y+3z=0}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{hyperplan}{Un hyperplan de $\R^n$}{\etoile}
+Soit $n \geq 2$. On pose $H=\set{(x_1;\dots;x_n) \in \R^n ~|~ x_1+\dots+x_n=0}$ et $u=(1;1;\dots;1)$.
+\begin{enumerate}
+\item Montrer que $H$ est un sous-espace vectoriel de $\R^n$.
+\item Déterminer une base de $H$.
+\item Montrer que $\R^n=H \oplus \Vect(u)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{interhyper}{Intersection de deux hyperplans}{\etoile}
+Soient $E$ un espace vectoriel de dimension finie $n \geq 2$, $H_1$ et $H_2$ deux hyperplans de $E$. Déterminer $\dim(H_1 \cap H_2)$.
+\end{exo}
+
+\begin{exo}{convergentes}{Suites convergentes}{\etoile}
+Soit $E$ l'ensemble des suites réelles convergentes.
+\begin{enumerate}
+\item Montrer que $E$ est un espace vectoriel.
+\item Soient $F$ l'ensemble des suites réelles de limite nulle et $G$ l'ensemble des suites réelles constantes. Montrer que $E=F \oplus G$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{paires}{Fonctions paires et impaires}{\etoile}
+Soient $E=\mathscr{F}(\R;\R)$, $F$ l'ensemble des fonctions paires de $E$ et $G$ l'ensemble des fonctions impaires de $E$. Montrer que $E=F \oplus G$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Familles libres et bases}
+
+\begin{exo}{basec}{Une base de $\C$}{\etoile}
+Soit $z \in \C \setminus \R$. Montrer que $(1;z)$ est une base du $\R$-espace vectoriel $\C$.
+\end{exo}
+
+\begin{exo}{trinomes}{Une base de $\K_2[X]$}{\etoile}
+Soient $P_1=X^2+1$, $P_2=X^2+X-1$ et $P_3=X^2+X$. Montrer que $(P_1;P_2;P_3)$ est une base de $\K_2[X]$.
+\end{exo}
+
+\begin{exo}{conditions}{Polynômes et dérivées en $0$}{\etoile}
+Soient $n \geq 2$ et $E=\set{P \in \R_n[X] ~|~ P(0)=P'(0)=P''(0)}$. Montrer que $E$ est un sous-espace vectoriel de $\R_n[X]$ et en déterminer une base.
+\end{exo}
+
+\begin{exo}{bernstein}{Les polynômes $X^k(X-1)^{n-k}$}{\etoiles}
+Soit $n \in \N$. Pour tout $k \in \set{0;\dots;n}$, on pose $P_k=X^k(X-1)^{n-k}$. Montrer que $(P_0;\dots;P_n)$ est une base de $\R_n[X]$.
+\end{exo}
+
+\begin{exo}{translatee}{Translater une famille libre}{\etoiles}
+Soient $(e_1;\dots;e_p)$ une famille libre d'un espace vectoriel $E$ et $a \in E \setminus \Vect(e_1;\dots;e_p)$. Montrer que la famille $(e_1+a;\dots;e_p+a)$ est libre.
+\end{exo}
+
+\begin{exo}{echange}{Échanger un vecteur entre deux bases}{\etoiles}
+Soient $(e_1;\dots;e_n)$ et $(e'_1;\dots;e'_n)$ deux bases d'un $\R$-espace vectoriel $E$. Montrer qu'il existe $j \in \set{1;\dots;n}$ tel que la famille $(e_1;\dots;e_{n-1};e'_j)$ soit une base de $E$.
+\end{exo}
+
+\begin{exo}{expo}{Liberté des exponentielles}{\etoiles}
+Pour tout $a \in \R$, on note $f_a$ la fonction définie sur $\R$ par $f_a(x)=\e^{ax}$. Montrer que la famille $(f_a)_{a \in \R}$ est libre dans $\mathscr{F}(\R;\R)$.
+\end{exo}
+
+\begin{exo}{cosinus}{Liberté des cosinus}{\etoiless}
+Pour tout $a \in \R_+$, on note $f_a$ la fonction définie sur $\R$ par $f_a(x)=\cos(ax)$. Montrer que la famille $(f_a)_{a \in \R_+}$ est libre dans $\mathscr{F}(\R;\R)$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Applications linéaires}
+
+\begin{exo}{kerim}{Noyau et image d'un endomorphisme de $\R^3$}{\etoile}
+Soit $f \in \lin(\R^3)$ l'endomorphisme défini par $f(x;y;z)=(x+y+z~;~x+2y+3z~;~2x+3y+4z)$.
+\begin{enumerate}
+\item Déterminer $\Ker(f)$.
+\item Montrer que $\im(f)=\set{(x;y;z) \in \R^3 ~|~ z=x+y}$ et en donner une base.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{r3r2}{De $\R^3$ dans $\R^2$}{\etoile}
+Soit $f : \R^3 \longrightarrow \R^2$ définie par $f(x;y;z)=(x-z~;~x+y+z)$. Montrer que $f$ est linéaire, puis déterminer son noyau et son image.
+\end{exo}
+
+\begin{exo}{rangapp}{Rang d'une application linéaire}{\etoile}
+Déterminer le rang des endomorphismes de $\R^3$ suivants.
+\begin{enumerate}
+\item $f(x;y;z)=(-x+y+z~;~x-y+z~;~x+y-z)$
+\item $g(x;y;z)=(x-y~;~y-z~;~z-x)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{homothetie}{Une caractérisation des homothéties}{\etoiles}
+Soient $E$ un $\R$-espace vectoriel et $f \in \lin(E)$ tel que, pour tout $x \in E$, les vecteurs $x$ et $f(x)$ sont colinéaires. Montrer qu'il existe $\lambda \in \R$ tel que $f=\lambda \Id_E$.
+\end{exo}
+
+\begin{exo}{nilpotent}{Autour d'un endomorphisme nilpotent}{\etoile}
+Soient $E$ un $\K$-espace vectoriel et $f \in \lin(E)$. On suppose qu'il existe $n \in \N^*$ tel que $f^n=0$. Montrer que $\Id_E-f$ est inversible et exprimer son inverse en fonction de $f$.
+\end{exo}
+
+\begin{exo}{delta}{L'opérateur de différence}{\etoiles}
+Soit $n \in \N^*$. On considère l'application $\Delta$ définie sur $\C_n[X]$ par $\Delta(P)=P(X+1)-P(X)$.
+\begin{enumerate}
+\item Montrer que $\Delta$ est un endomorphisme de $\C_n[X]$ et que, pour tout polynôme $P \in \C_n[X]$ non constant, $\deg\of{\Delta(P)}=\deg(P)-1$.
+\item Déterminer $\Ker(\Delta)$ et $\im(\Delta)$. En déduire que, pour tout $Q \in \C_{n-1}[X]$, il existe $P \in \C_n[X]$ tel que $Q=P(X+1)-P(X)$.
+\item Soient $P \in \C_n[X]$ et $m \in \N$. Montrer que $\Delta^m(P)=(-1)^m\dsum{k=0}{m}(-1)^k\binom{m}{k}P(X+k)$.
+\item En déduire que si $\deg(P)<n$, alors $\dsum{k=0}{n}(-1)^k\binom{n}{k}P(k)=0$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{racinecarree}{Une racine carrée de la dérivation ?}{\etoiless}
+Soit $D \in \lin(\R[X])$ défini par $D(P)=P'$. Existe-t-il un endomorphisme $\Delta$ de $\R[X]$ tel que $\Delta^2=D$ ?
+\end{exo}
+
+\begin{exo}{injective}{Injectivité et sommes directes}{\etoiless}
+Soient $E$ et $E'$ deux $\K$-espaces vectoriels et $u \in \lin(E;E')$ non nulle. Montrer que $u$ est injective si, et seulement si, pour toute décomposition $E=F \oplus G$, on a $u(E)=u(F) \oplus u(G)$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Projecteurs et sommes directes}
+
+\begin{exo}{projplan}{Projection sur un plan de $\R^3$}{\etoile}
+On considère les sous-espaces vectoriels de $\R^3$ définis par $F=\set{(x;y;z) \in \R^3 ~|~ x+y+z=0}$ et $G=\Vect\of{(1;1;1)}$.
+\begin{enumerate}
+\item Montrer que $\R^3=F \oplus G$.
+\item Déterminer l'expression analytique, dans la base canonique, de la projection sur $F$ parallèlement à $G$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{projr2}{Reconnaître un projecteur de $\R^2$}{\etoile}
+Soit $p \in \lin(\R^2)$ défini par
+$$p(x;y)=\of{-\frac{1}{5}x-\frac{2}{5}y~;~\frac{3}{5}x+\frac{6}{5}y}$$
+Montrer que $p$ est un projecteur et déterminer son image et son noyau.
+\end{exo}
+
+\begin{exo}{idplusp}{L'endomorphisme $\Id_E+p$}{\etoile}
+Soit $p$ un projecteur d'un espace vectoriel $E$. Montrer que $\Id_E+p \in \GL(E)$ et exprimer son inverse en fonction de $p$.
+\end{exo}
+
+\begin{exo}{sommeproj}{Somme de deux projecteurs}{\etoiles}
+Soient $p$ et $q$ deux projecteurs d'un $\R$-espace vectoriel $E$. On suppose que $p+q$ est un projecteur.
+\begin{enumerate}
+\item Montrer que $p \circ q=q \circ p=0$.
+\item Montrer que $\im(p) \cap \im(q)=\set{0}$.
+\item Montrer que $\Ker(p+q)=\Ker(p) \cap \Ker(q)$.
+\item Montrer que $\im(p+q)=\im(p)+\im(q)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{projcomp}{Le projecteur $p+q-q \circ p$}{\etoiles}
+Soient $E$ un $\K$-espace vectoriel, $p$ et $q$ deux projecteurs de $E$ tels que $p \circ q=0$. Montrer que $r=p+q-q \circ p$ est un projecteur. Déterminer son image et son noyau.
+\end{exo}
+
+\begin{exo}{degre2a}{Un endomorphisme annulé par $X^2-3X+2$}{\etoile}
+Soient $E$ un $\K$-espace vectoriel et $f \in \lin(E)$ tel que $f^2-3f+2\Id_E=0$.
+\begin{enumerate}
+\item Montrer que $f$ est inversible et exprimer son inverse en fonction de $f$.
+\item Montrer que $\Ker(f-\Id_E)$ et $\Ker(f-2\Id_E)$ sont supplémentaires dans $E$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{degre2b}{Un endomorphisme annulé par $X^2-X-2$}{\etoiles}
+Soient $E$ un espace vectoriel sur $\R$ ou $\C$ et $f \in \lin(E)$ tel que $f^2-f-2\Id_E=0$.
+\begin{enumerate}
+\item Montrer que $f$ est un automorphisme et exprimer $f^{-1}$ en fonction de $f$.
+\item Montrer que $E=\Ker(f+\Id_E) \oplus \Ker(f-2\Id_E)$ :
+\begin{enumerate}
+\item en utilisant le lemme des noyaux ;
+\item sans utiliser le lemme des noyaux.
+\end{enumerate}
+\item On suppose que $E$ est de dimension finie. Montrer que $\im(f+\Id_E)=\Ker(f-2\Id_E)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{cube}{Un endomorphisme tel que $f^3=\Id_E$}{\etoiles}
+Soient $E$ un espace vectoriel sur $\R$ ou $\C$ et $f \in \lin(E)$ tel que $f^3=\Id_E$.
+\begin{enumerate}
+\item Montrer que $E=\Ker(f-\Id_E) \oplus \Ker(f^2+f+\Id_E)$.
+\item Montrer que $\im(f-\Id_E)=\Ker(f^2+f+\Id_E)$. En déduire que $E=\Ker(f-\Id_E) \oplus \im(f-\Id_E)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{pseudo}{Quand $f \circ g \circ f=f$ et $g \circ f \circ g=g$}{\etoiles}
+Soient $E$ et $F$ deux espaces vectoriels, $f \in \lin(E;F)$ et $g \in \lin(F;E)$ tels que $f \circ g \circ f=f$ et $g \circ f \circ g=g$.
+\begin{enumerate}
+\item Prouver que $\im(g)$ et $\Ker(f)$ sont supplémentaires dans $E$.
+\item Comparer $f\of{\im(g)}$ et $\im(f)$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Rang et dimension}
+
+\begin{exo}{composees}{Noyau et image d'une composée}{\etoiles}
+Soient $E$, $F$, $G$ trois espaces vectoriels, $f \in \lin(E;F)$ et $g \in \lin(F;G)$.
+\begin{enumerate}
+\item Montrer que $\Ker(g \circ f)=\Ker(f)$ si, et seulement si $\Ker(g) \cap \im(f)=\set{0_F}$.
+\item Montrer que $\im(g \circ f)=\im(g)$ si, et seulement si $\Ker(g)+\im(f)=F$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{carre}{Noyau et image de $f^2$}{\etoiles}
+Soient $E$ un $\K$-espace vectoriel et $f \in \lin(E)$.
+\begin{enumerate}
+\item Montrer que $\Ker(f^2)=\Ker(f)$ si, et seulement si $\im(f) \cap \Ker(f)=\set{0_E}$.
+\item Montrer que $\im(f^2)=\im(f)$ si, et seulement si $\im(f)+\Ker(f)=E$.
+\item On suppose que $E$ est de dimension finie. Montrer l'équivalence des trois propriétés suivantes :
+\begin{enumerate}
+\item $E=\Ker(f) \oplus \im(f)$ ;
+\item $\Ker(f^2)=\Ker(f)$ ;
+\item $\im(f^2)=\im(f)$.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{dimker}{Dimension du noyau d'une composée}{\etoiles}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $f,g \in \lin(E)$. Montrer que
+$$\dim\of{\Ker(g \circ f)} \leq \dim\of{\Ker(g)}+\dim\of{\Ker(f)}$$
+\end{exo}
+
+\begin{exo}{directes}{Deux sommes forcément directes}{\etoiles}
+Soient $E$ un espace vectoriel de dimension finie et $f,g \in \lin(E)$ tels que $E=\Ker(f)+\Ker(g)=\im(f)+\im(g)$. Montrer que ces deux sommes sont directes.
+\end{exo}
+
+\begin{exo}{fgnul}{Rangs lorsque $f \circ g=0$}{\etoiles}
+Soit $E$ un espace vectoriel de dimension finie $n$.
+\begin{enumerate}
+\item Soient $f,g \in \lin(E)$ telles que $f \circ g=0$. Montrer que $\rg(f)+\rg(g) \leq n$.
+\item En déduire la plus grande valeur prise par $\rg(f)+\rg(g)$ lorsque $(f;g)$ décrit l'ensemble des couples d'endomorphismes de $E$ tels que $f \circ g=0$.
+\item On suppose que $f \circ g=0$ et que $f+g \in \GL(E)$. Montrer que $\rg(f)+\rg(g)=n$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{rangsomme}{Rang d'une somme}{\etoiles}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $f,g \in \lin(E)$. Montrer que $\rg(f+g) \leq \rg(f)+\rg(g)$, puis que $\abs{\rg(f)-\rg(g)} \leq \rg(f+g)$.
+\end{exo}
+
+\begin{exo}{egalite}{Cas d'égalité pour le rang d'une somme}{\etoiless}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies et $f,g \in \lin(E;F)$. Montrer que
+$$\rg(f+g)=\rg(f)+\rg(g) \Longleftrightarrow \left\{\begin{aligned} &\im(f) \cap \im(g)=\set{0} \\ &\Ker(f)+\Ker(g)=E \end{aligned}\right.$$
+\end{exo}
+
+\begin{exo}{exacte}{Une somme alternée de dimensions}{\etoiless}
+Soient $n \geq 1$ et $E_0,E_1,\dots,E_n$ des espaces vectoriels de dimensions finies $\alpha_0,\alpha_1,\dots,\alpha_n$. Pour tout $p \in \set{0;\dots;n-1}$, soit $f_p \in \lin(E_p;E_{p+1})$. On suppose que $f_0$ est injective, que $f_{n-1}$ est surjective et que $\im(f_p)=\Ker(f_{p+1})$ pour tout $p$ tel que $0 \leq p \leq n-2$. Montrer que
+$$\dsum{p=0}{n}(-1)^p\alpha_p=0$$
+\end{exo}
+
+\begin{exo}{invariants}{Vecteurs invariants par un groupe fini}{\etoiless}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, avec $\K=\R$ ou $\C$, et $G$ un sous-groupe fini de $\GL(E)$. On note $F$ l'ensemble des vecteurs $x \in E$ tels que $g(x)=x$ pour tout $g \in G$. Montrer que
+$$\dim(F)=\frac{1}{\card(G)}\sum_{g \in G}\tr(g)$$
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Sous-espaces vectoriels}
+
+\begin{corrige}{sevrn}
+On note $(e_1;\dots;e_n)$ la base canonique de $\R^n$.
+\begin{enumerate}
+\item Oui. En effet, $F_1$ contient le vecteur nul et, si $x,y \in F_1$ et $\lambda \in \R$, la première coordonnée de $\lambda x+y$ est $\lambda \times 0+0=0$. Une famille génératrice est $(e_2;\dots;e_n)$.
+\item Non, car le vecteur nul n'appartient pas à $F_2$.
+\item Oui. L'ensemble $F_3$ contient le vecteur nul et, si $x,y \in F_3$ et $\lambda \in \R$, alors $\lambda x_1+y_1=\lambda x_2+y_2$. De plus, un vecteur de $F_3$ s'écrit $x_1(e_1+e_2)+x_3e_3+\dots+x_ne_n$ donc une famille génératrice est $(e_1+e_2;e_3;\dots;e_n)$.
+\item Oui. L'ensemble $F_4$ contient le vecteur nul et, si $x,y \in F_4$ et $\lambda \in \R$, la somme des coordonnées de $\lambda x+y$ est $\lambda \times 0+0=0$. Si $x \in F_4$, on a $x_n=-x_1-\dots-x_{n-1}$ d'où $x=x_1(e_1-e_n)+\dots+x_{n-1}(e_{n-1}-e_n)$. Une famille génératrice est donc $(e_1-e_n;\dots;e_{n-1}-e_n)$.
+\item Non. Les vecteurs $e_1$ et $e_2$ appartiennent à $F_5$ mais pas leur somme, car $1 \times 1 \neq 0$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{sevfct}
+Pour montrer que la réponse est non, il suffit à chaque fois de trouver un contre-exemple.
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item Oui. La fonction nulle convient et, si $f$ et $g$ conviennent, alors pour tout $\lambda \in \R$, on a $$(\lambda f+g)(0)+(\lambda f+g)(1)=\lambda\of{f(0)+f(1)}+g(0)+g(1)=0.$$
+\item Oui. La fonction nulle convient et, si $f$ et $g$ conviennent, alors pour tout $x \in [0;1]$, on a $$(\lambda f+g)(x)+(\lambda f+g)(1-x)=\lambda\of{f(x)+f(1-x)}+g(x)+g(1-x)=0.$$
+\item Non. Par exemple, la fonction constante égale à $1$ est positive mais son opposée ne l'est pas.
+\item Non, car la fonction nulle ne convient pas.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Non. Les fonctions $x \longmapsto x^3$ et $x \longmapsto -x$ sont monotones, mais pas leur somme $x \longmapsto x^3-x$. En effet, cette fonction s'annule en $-1$, en $0$ et en $1$ sans être constante sur $[-1;1]$.
+\item Non. Les fonctions $x \longmapsto x$ et $x \longmapsto 1-x$ s'annulent, mais leur somme est constante égale à $1$ donc elle ne s'annule pas.
+\item Oui. La fonction nulle convient et, si $f$ et $g$ sont nulles sur $[-1;1]$, alors $\lambda f+g$ l'est aussi.
+\item Non, à cause des limites infinies. Par exemple, les fonctions $x \longmapsto x+\sin(x)$ et $x \longmapsto -x$ tendent respectivement vers $+\infty$ et $-\infty$ en $+\infty$, mais leur somme est la fonction sinus, qui n'a pas de limite en $+\infty$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{memesev}
+On remarque que $a=c+2d$ et $b=2c-d$ donc $\Vect(a;b) \subset \Vect(c;d)$.
+
+Or les vecteurs $a$ et $b$ ne sont pas colinéaires, donc $\Vect(a;b)$ est de dimension $2$. De même, $c$ et $d$ ne sont pas colinéaires donc $\Vect(c;d)$ est aussi de dimension $2$. On a une inclusion et l'égalité des dimensions, d'où $\Vect(a;b)=\Vect(c;d)$.
+\end{corrige}
+
+\begin{corrige}{appartenir}
+Le vecteur $(\lambda;\mu;-37;-6)$ appartient à $F$ si, et seulement s'il existe $\alpha,\beta \in \R$ tels que
+$$\left\{\begin{aligned} \alpha+2\beta&=\lambda \\ 2\alpha-\beta&=\mu \\ -5\alpha+4\beta&=-37 \\ 3\alpha+7\beta&=-6 \end{aligned}\right.$$
+Les deux dernières équations ne contiennent ni $\lambda$ ni $\mu$, donc on commence par celles-ci. Elles ont pour unique solution $\alpha=5$ et $\beta=-3$. En reportant dans les deux premières, on obtient
+$$\lambda=5-6=-1 \quad \text{ et } \quad \mu=10+3=13.$$
+\end{corrige}
+
+\begin{corrige}{rangfam}
+\begin{enumerate}
+\item Les vecteurs $x_1$ et $x_2$ ne sont pas colinéaires. Supposons par l'absurde que $x_3=\alpha x_1+\beta x_2$. La deuxième coordonnée donne $\alpha-\beta=0$ et la quatrième donne $\alpha-\beta=1$, ce qui est absurde. La famille est donc libre et son rang est $3$.
+\item On remarque que $x_3=x_1+x_2$ et $x_4=x_1-x_2$ donc $\Vect(x_1;x_2;x_3;x_4)=\Vect(x_1;x_2)$. Or $x_1$ et $x_2$ ne sont pas colinéaires, donc le rang est $2$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{basesupp}
+Dans chaque cas, nous allons voir que $F$ est un plan de $\R^3$. On obtient donc un supplémentaire en prenant la droite engendrée par n'importe quel vecteur qui n'appartient pas à $F$.
+\begin{enumerate}
+\item Les vecteurs $u$ et $v$ ne sont pas colinéaires donc $(u;v)$ est une base de $F$. Montrons que $e_3=(0;0;1)$ n'appartient pas à $F$. Si $e_3=\alpha u+\beta v$, alors $\alpha+2\beta=0$ et $\alpha+\beta=0$ donc $\alpha=\beta=0$, ce qui est absurde. Ainsi, $\Vect(e_3)$ est un supplémentaire de $F$.
+\item On a $w=u+v$ donc $F=\Vect(u;v)$. Or $u$ et $v$ ne sont pas colinéaires, donc $(u;v)$ est une base de $F$. Prenons cette fois $e_1=(1;0;0)$. Si $e_1=\alpha u+\beta v$, les deux dernières coordonnées donnent $\alpha=0$ et $\beta=0$, ce qui est absurde. Ainsi, $\Vect(e_1)$ est un supplémentaire de $F$.
+\item L'équation s'écrit $x=2y-3z$ donc les éléments de $F$ sont les vecteurs $(2y-3z;y;z)=y(2;1;0)+z(-3;0;1)$. Ces deux vecteurs ne sont pas colinéaires donc $\of{(2;1;0);(-3;0;1)}$ est une base de $F$. Enfin, $(1;0;0)$ ne vérifie pas l'équation de $F$ donc $\Vect\of{(1;0;0)}$ est un supplémentaire.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{hyperplan}
+\begin{enumerate}
+\item L'application $\f : (x_1;\dots;x_n) \longmapsto x_1+\dots+x_n$ est une forme linéaire sur $\R^n$ et $H=\Ker(\f)$, donc $H$ est un sous-espace vectoriel de $\R^n$.
+\item La forme linéaire $\f$ n'est pas nulle donc $\dim(H)=n-1$, et il suffit de trouver une famille libre de $n-1$ vecteurs de $H$. Notons $(e_1;\dots;e_n)$ la base canonique. Pour tout $i \in \set{1;\dots;n-1}$, le vecteur $e_i-e_n$ appartient à $H$. De plus, si $\dsum{i=1}{n-1}\lambda_i(e_i-e_n)=0$, la $i$-ième coordonnée donne $\lambda_i=0$ pour tout $i \leq n-1$. La famille $(e_1-e_n;\dots;e_{n-1}-e_n)$ est donc libre, et c'est une base de $H$.
+\item On a $\f(u)=n \neq 0$ donc $u \notin H$, d'où $H \cap \Vect(u)=\set{0}$. Or $\dim(H)+\dim\of{\Vect(u)}=n-1+1=n$, donc $\R^n=H \oplus \Vect(u)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{interhyper}
+Si $H_1=H_2$, alors $\dim(H_1 \cap H_2)=n-1$.
+
+Supposons maintenant $H_1 \neq H_2$. Les deux hyperplans ont la même dimension donc $H_2$ n'est pas inclus dans $H_1$. Par conséquent, $H_1+H_2$ contient strictement $H_1$, d'où $\dim(H_1+H_2)>n-1$ et $H_1+H_2=E$. D'après la formule de Grassmann, on a donc
+$$\dim(H_1 \cap H_2)=\dim(H_1)+\dim(H_2)-\dim(H_1+H_2)=2(n-1)-n=n-2.$$
+\end{corrige}
+
+\begin{corrige}{convergentes}
+\begin{enumerate}
+\item Montrons que $E$ est un sous-espace vectoriel de l'espace $\R^\N$ des suites réelles. Il contient la suite nulle et, par opérations sur les limites, toute combinaison linéaire de suites convergentes est convergente, d'où le résultat.
+\item Pour les mêmes raisons, $F$ et $G$ sont des sous-espaces vectoriels de $E$.
+
+\underline{Somme} : soit $(u_n) \in E$ et notons $\ell$ sa limite. Il suffit d'écrire $u_n=(u_n-\ell)+\ell$ pour tout $n \in \N$. La suite $(u_n-\ell)$ tend vers $0$ donc elle appartient à $F$, et la suite constante égale à $\ell$ appartient à $G$. On a donc $E=F+G$.
+
+\underline{Intersection} : une suite constante qui tend vers $0$ est nulle, donc $F \cap G=\set{0}$.
+
+Ainsi, $E=F \oplus G$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{paires}
+Les ensembles $F$ et $G$ contiennent la fonction nulle et sont stables par combinaison linéaire, donc ce sont des sous-espaces vectoriels de $E$. Soit $f \in E$. On procède par analyse-synthèse.
+
+\underline{Analyse} : supposons que $f=g+h$ avec $g$ paire et $h$ impaire. Pour tout $x \in \R$, on a $f(x)=g(x)+h(x)$ et $f(-x)=g(x)-h(x)$. Par somme et différence, il vient
+$$g(x)=\frac{f(x)+f(-x)}{2} \quad \text{ et } \quad h(x)=\frac{f(x)-f(-x)}{2}$$
+donc le couple $(g;h)$ est unique s'il existe.
+
+\underline{Synthèse} : réciproquement, définissons $g$ et $h$ par ces formules. On vérifie sans difficulté que $g+h=f$, et que $g(-x)=g(x)$ et $h(-x)=-h(x)$ pour tout $x \in \R$.
+
+Toute fonction de $E$ s'écrit donc de façon unique comme la somme d'un élément de $F$ et d'un élément de $G$, \cad $E=F \oplus G$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Familles libres et bases}
+
+\begin{corrige}{basec}
+On sait que $\C$ est de dimension $2$ en tant que $\R$-espace vectoriel, donc il suffit de montrer que la famille $(1;z)$ est libre. Soient $a,b \in \R$ tels que $a+bz=0$. Si $b \neq 0$, alors $z=-\frac{a}{b} \in \R$, ce qui est absurde. On a donc $b=0$, puis $a=0$.
+\end{corrige}
+
+\begin{corrige}{trinomes}
+On a $\dim\of{\K_2[X]}=3$ donc il suffit de montrer que la famille est libre. Soient $a,b,c \in \K$ tels que $aP_1+bP_2+cP_3=0$. En identifiant les coefficients, on obtient
+$$\left\{\begin{aligned} a+b+c&=0 \\ b+c&=0 \\ a-b&=0 \end{aligned}\right.$$
+Par différence des deux premières équations, $a=0$. La troisième donne alors $b=0$, puis $c=0$. La famille est donc libre et c'est une base de $\K_2[X]$.
+\end{corrige}
+
+\begin{corrige}{conditions}
+Le polynôme nul appartient à $E$. De plus, si $P,Q \in E$ et $\lambda \in \R$, alors $\lambda P+Q$ vérifie les mêmes égalités, car la dérivation et l'évaluation en $0$ sont linéaires. Ainsi, $E$ est un sous-espace vectoriel de $\R_n[X]$.
+
+Soit $P=\dsum{k=0}{n}a_kX^k$. On a $P(0)=a_0$, $P'(0)=a_1$ et $P''(0)=2a_2$ donc $P \in E$ si, et seulement si $a_0=a_1=2a_2$, \cad
+$$P=a_2(X^2+2X+2)+\dsum{k=3}{n}a_kX^k.$$
+La famille $(X^2+2X+2;X^3;\dots;X^n)$ engendre donc $E$. Or ces polynômes sont non nuls et de degrés deux à deux distincts, donc la famille est libre. C'est une base de $E$, qui est par conséquent de dimension $n-1$.
+\end{corrige}
+
+\begin{corrige}{bernstein}
+La famille est formée de $n+1=\dim\of{\R_n[X]}$ polynômes de $\R_n[X]$ donc il suffit de montrer qu'elle est libre.
+
+Supposons par l'absurde qu'il existe des réels $\lambda_0,\dots,\lambda_n$ non tous nuls tels que $\dsum{k=0}{n}\lambda_kX^k(X-1)^{n-k}=0$. On note $p$ le plus petit indice tel que $\lambda_p \neq 0$. En simplifiant par $X^p$, il vient
+$$\lambda_p(X-1)^{n-p}+\sum_{k=p+1}^n\lambda_kX^{k-p}(X-1)^{n-k}=0.$$
+On évalue alors en $0$ et on obtient $\lambda_p(-1)^{n-p}=0$ donc $\lambda_p=0$, ce qui est absurde. La famille est donc libre, et c'est une base de $\R_n[X]$.
+\end{corrige}
+
+\begin{corrige}{translatee}
+Soient $\lambda_1,\dots,\lambda_p$ des scalaires tels que $\dsum{i=1}{p}\lambda_i(e_i+a)=0$. Posons $s=\dsum{i=1}{p}\lambda_i$. On a alors
+$$s\,a=-\dsum{i=1}{p}\lambda_ie_i.$$
+Si $s \neq 0$, on peut diviser par $s$ et on en déduit que $a \in \Vect(e_1;\dots;e_p)$, ce qui est absurde. On a donc $s=0$, et il reste $\dsum{i=1}{p}\lambda_ie_i=0$. Or la famille $(e_1;\dots;e_p)$ est libre donc tous les $\lambda_i$ sont nuls, ce qui prouve que la famille $(e_1+a;\dots;e_p+a)$ est libre.
+\end{corrige}
+
+\begin{corrige}{echange}
+On pose $H=\Vect(e_1;\dots;e_{n-1})$, qui est un sous-espace de dimension $n-1$.
+
+Supposons par l'absurde que les vecteurs $e'_1,\dots,e'_n$ sont tous dans $H$. On en déduit que $E=\Vect(e'_1;\dots;e'_n)$ est inclus dans $H$, ce qui est absurde car $\dim(E)=n$. Il existe donc $j$ tel que $e'_j \notin H$.
+
+Or la famille $(e_1;\dots;e_{n-1})$ est libre et $e'_j$ n'appartient pas au sous-espace qu'elle engendre, donc la famille $(e_1;\dots;e_{n-1};e'_j)$ est encore libre. Elle possède $n=\dim(E)$ vecteurs, et c'est donc une base de $E$.
+\end{corrige}
+
+\begin{corrige}{expo}
+Il faut montrer que toute sous-famille finie est libre. Soient $a_1<a_2<\dots<a_p$ des réels et $\lambda_1,\dots,\lambda_p$ des réels tels que, pour tout $x \in \R$,
+$$\lambda_1\e^{a_1x}+\dots+\lambda_p\e^{a_px}=0.$$
+Supposons par l'absurde que ces réels ne sont pas tous nuls et notons $m$ le plus grand indice tel que $\lambda_m \neq 0$. L'idée est de diviser par l'exponentielle dominante. En divisant par $\e^{a_mx}$, on a
+$$\lambda_m+\sum_{i<m}\lambda_i\e^{(a_i-a_m)x}=0.$$
+Or $a_i-a_m<0$ pour tout $i<m$ donc, en faisant tendre $x$ vers $+\infty$, il vient $\lambda_m=0$, ce qui est absurde. La famille est donc libre.
+\end{corrige}
+
+\begin{corrige}{cosinus}
+Montrons par récurrence sur $p \geq 1$ la propriété : \og si $a_1,\dots,a_p$ sont des réels positifs deux à deux distincts, alors la famille $(f_{a_1};\dots;f_{a_p})$ est libre \fg{}.
+
+\underline{Initialisation} : pour $p=1$, la fonction $f_{a_1}$ n'est pas nulle car $f_{a_1}(0)=1$, donc la famille $(f_{a_1})$ est libre.
+
+\underline{Hérédité} : soit $p \geq 1$ fixé et supposons la propriété vraie au rang $p$. Soient $a_1,\dots,a_{p+1}$ des réels positifs deux à deux distincts et $\lambda_1,\dots,\lambda_{p+1}$ des réels tels que, pour tout $x \in \R$,
+$$\sum_{i=1}^{p+1}\lambda_i\cos(a_ix)=0 \qquad (1)$$
+En dérivant deux fois cette égalité, on obtient
+$$\sum_{i=1}^{p+1}\lambda_ia_i^2\cos(a_ix)=0 \qquad (2)$$
+On peut alors éliminer le dernier terme en calculant $(2)-a_{p+1}^2 \times (1)$, ce qui donne
+$$\sum_{i=1}^{p}\lambda_i(a_i^2-a_{p+1}^2)\cos(a_ix)=0.$$
+Par hypothèse de récurrence, on a donc $\lambda_i(a_i^2-a_{p+1}^2)=0$ pour tout $i \leq p$. Or les réels $a_i$ sont positifs et distincts, donc $a_i^2 \neq a_{p+1}^2$ et $\lambda_i=0$. Il reste $\lambda_{p+1}\cos(a_{p+1}x)=0$ pour tout $x$, d'où $\lambda_{p+1}=0$ en prenant $x=0$. La propriété est vraie au rang $p+1$.
+
+\underline{Conclusion} : toute sous-famille finie est libre, donc la famille $(f_a)_{a \in \R_+}$ est libre.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Applications linéaires}
+
+\begin{corrige}{kerim}
+\begin{enumerate}
+\item Un vecteur $(x;y;z)$ appartient à $\Ker(f)$ si, et seulement si $x+y+z=0$, $x+2y+3z=0$ et $2x+3y+4z=0$. On remarque que la troisième équation est la somme des deux premières, donc elle est inutile. Par différence des deux premières, on a $y+2z=0$, soit $y=-2z$, puis $x=z$. Ainsi, $\Ker(f)=\Vect\of{(1;-2;1)}$.
+\item Notons $P=\set{(x;y;z) \in \R^3 ~|~ z=x+y}$. Pour tout $(x;y;z) \in \R^3$, on a $(x+y+z)+(x+2y+3z)=2x+3y+4z$ donc $\im(f) \subset P$. Par ailleurs, $\dim\of{\im(f)}=3-1=2$ d'après le théorème du rang. Or $P$ est un plan, donc $\im(f)=P$.
+
+Enfin, les vecteurs $f(1;0;0)=(1;1;2)$ et $f(0;1;0)=(1;2;3)$ appartiennent à $\im(f)$ et ne sont pas colinéaires, donc ils forment une base de $\im(f)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{r3r2}
+\underline{Linéarité} : soient $u=(x;y;z)$ et $u'=(x';y';z')$ dans $\R^3$ et $\lambda \in \R$. On a
+$$f(\lambda u+u')=\of{\lambda(x-z)+(x'-z')~;~\lambda(x+y+z)+(x'+y'+z')}=\lambda f(u)+f(u').$$
+
+\underline{Noyau} : on a $(x;y;z) \in \Ker(f)$ si, et seulement si $x=z$ et $x+y+z=0$, \cad $x=z$ et $y=-2z$. Ainsi, $\Ker(f)=\Vect\of{(1;-2;1)}$.
+
+\underline{Image} : d'après le théorème du rang, $\rg(f)=3-1=2=\dim(\R^2)$ donc $\im(f)=\R^2$. Autrement dit, $f$ est surjective.
+\end{corrige}
+
+\begin{corrige}{rangapp}
+Dans les deux cas, on détermine le noyau et on conclut avec le théorème du rang.
+\begin{enumerate}
+\item Soit $(x;y;z) \in \Ker(f)$. On a $-x+y+z=0$, $x-y+z=0$ et $x+y-z=0$. En ajoutant ces équations deux à deux, il vient $2z=0$, $2y=0$ et $2x=0$ donc $\Ker(f)=\set{0}$, d'où $\rg(f)=3$.
+\item On a $(x;y;z) \in \Ker(g)$ si, et seulement si $x=y=z$, donc $\Ker(g)=\Vect\of{(1;1;1)}$ et $\rg(g)=3-1=2$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{homothetie}
+Si $E=\set{0}$, le résultat est évident. Sinon, pour tout $x \in E$ non nul, il existe un unique réel $\lambda_x$ tel que $f(x)=\lambda_xx$. Tout l'enjeu est de montrer que $\lambda_x$ ne dépend pas de $x$. Soient donc $x$ et $y$ deux vecteurs non nuls.
+
+\underline{Premier cas} : si $(x;y)$ est liée, il existe $\mu \in \R^*$ tel que $y=\mu x$. On a $f(y)=\mu f(x)=\mu\lambda_xx=\lambda_xy$ d'où $\lambda_y=\lambda_x$.
+
+\underline{Second cas} : si $(x;y)$ est libre, alors $x+y \neq 0$ et on peut calculer $f(x+y)$ de deux façons :
+$$\lambda_{x+y}(x+y)=f(x+y)=f(x)+f(y)=\lambda_xx+\lambda_yy.$$
+La famille $(x;y)$ étant libre, on en déduit que $\lambda_x=\lambda_{x+y}=\lambda_y$.
+
+On note $\lambda$ cette valeur commune. On a $f(x)=\lambda x$ pour tout $x \neq 0$, et aussi pour $x=0$, donc $f=\lambda\Id_E$.
+\end{corrige}
+
+\begin{corrige}{nilpotent}
+On s'inspire de la somme géométrique $1+x+\dots+x^{n-1}$. On a
+$$(\Id_E-f) \circ \sum_{k=0}^{n-1}f^k=\sum_{k=0}^{n-1}(f^k-f^{k+1})=\Id_E-f^n=\Id_E$$
+car la somme est télescopique. De plus, $\Id_E$ et $f$ commutent donc on a aussi $\of{\sum_{k=0}^{n-1}f^k} \circ (\Id_E-f)=\Id_E$. Ainsi, $\Id_E-f$ est inversible et
+$$(\Id_E-f)^{-1}=\Id_E+f+f^2+\dots+f^{n-1}.$$
+\end{corrige}
+
+\begin{corrige}{delta}
+\begin{enumerate}
+\item Soient $P,Q \in \C_n[X]$ et $\lambda \in \C$. On a $\Delta(\lambda P+Q)=\lambda\Delta(P)+\Delta(Q)$ et $\deg\of{\Delta(P)} \leq n$ donc $\Delta$ est un endomorphisme de $\C_n[X]$.
+
+Soit $P=\dsum{k=0}{d}a_kX^k$ avec $d \geq 1$ et $a_d \neq 0$. On a $\Delta(P)=\dsum{k=1}{d}a_k\of{(X+1)^k-X^k}$. Or, pour tout $k \geq 1$, le polynôme $(X+1)^k-X^k$ est de degré $k-1$ et de coefficient dominant $k$ (les termes en $X^k$ se simplifient). Ainsi, $\Delta(P)$ est de degré $d-1$, de coefficient dominant $d\,a_d$.
+\item D'après la question précédente, si $P$ n'est pas constant, alors $\Delta(P) \neq 0$. Réciproquement, si $P$ est constant, alors $\Delta(P)=0$. On a donc $\Ker(\Delta)=\C_0[X]$, qui est de dimension $1$.
+
+Par ailleurs, toujours d'après la question 1, on a $\im(\Delta) \subset \C_{n-1}[X]$. Or le théorème du rang donne $\rg(\Delta)=(n+1)-1=n=\dim\of{\C_{n-1}[X]}$ donc $\im(\Delta)=\C_{n-1}[X]$. Autrement dit, tout $Q \in \C_{n-1}[X]$ possède un antécédent $P$ par $\Delta$, \cad $Q=P(X+1)-P(X)$.
+\item Notons $T$ l'endomorphisme $P \longmapsto P(X+1)$ de $\C_n[X]$. On a $\Delta=T-\Id$, et $T$ et $\Id$ commutent donc on peut appliquer la formule du binôme :
+$$\Delta^m=\dsum{k=0}{m}\binom{m}{k}(-1)^{m-k}T^k.$$
+Or $T^k(P)=P(X+k)$ et $(-1)^{m-k}=(-1)^m(-1)^k$, d'où la formule demandée.
+\item Si $P=0$, le résultat est évident. Sinon, notons $d=\deg(P)$, et on a $d \leq n-1$. D'après la question 1, $\Delta$ fait diminuer le degré de $1$ tant que le polynôme n'est pas constant. Ainsi, $\Delta^d(P)$ est constant et $\Delta^{d+1}(P)=0$. Or $n \geq d+1$ donc $\Delta^n(P)=0$. En évaluant en $0$ la formule de la question 3 avec $m=n$, il vient
+$$(-1)^n\dsum{k=0}{n}(-1)^k\binom{n}{k}P(k)=0$$
+d'où le résultat.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{racinecarree}
+La réponse est non. Supposons par l'absurde qu'un tel endomorphisme $\Delta$ existe. L'idée est de comparer les noyaux des puissances de $\Delta$.
+
+Le noyau de $\Delta^2=D$ est $\R_0[X]$, qui est de dimension $1$. Si $\Delta$ était injectif, $\Delta^2$ le serait aussi, ce qui est faux, donc $\Ker(\Delta) \neq \set{0}$. Or $\Ker(\Delta) \subset \Ker(\Delta^2)$, qui est de dimension $1$, d'où $\Ker(\Delta)=\Ker(\Delta^2)$.
+
+On en déduit que $\Ker(\Delta^3)=\Ker(\Delta^2)$. En effet, une inclusion est évidente et, si $\Delta^3(P)=0$, alors $\Delta(P) \in \Ker(\Delta^2)=\Ker(\Delta)$ donc $\Delta^2(P)=0$. On montre de la même façon que $\Ker(\Delta^4)=\Ker(\Delta^3)$.
+
+On a donc $\Ker(\Delta^4)=\Ker(\Delta^2)$, \cad $\Ker(D^2)=\Ker(D)$. Mais $D^2(X)=0$ alors que $D(X)=1 \neq 0$, ce qui est absurde.
+\end{corrige}
+
+\begin{corrige}{injective}
+$\aller$ Supposons $u$ injective et soit $E=F \oplus G$. Par linéarité, on a $u(E)=u(F)+u(G)$. Soit $y \in u(F) \cap u(G)$. Il existe $a \in F$ et $b \in G$ tels que $y=u(a)=u(b)$. Or $u$ est injective donc $a=b \in F \cap G=\set{0}$. Ainsi $y=0$ et la somme est directe.
+
+$\retour$ On raisonne par contraposée. Supposons que $u$ n'est pas injective et cherchons une décomposition pour laquelle la somme n'est pas directe. Il existe $k \in \Ker(u)$ non nul et, puisque $u$ n'est pas nulle, il existe $x \in E$ tel que $u(x) \neq 0$.
+
+Montrons que la famille $(x;x+k)$ est libre. Si $\alpha x+\beta(x+k)=0$, alors en appliquant $u$ on obtient $(\alpha+\beta)u(x)=0$ donc $\alpha+\beta=0$. Il reste $\beta k=0$, d'où $\beta=0$ puis $\alpha=0$.
+
+Posons alors $F=\Vect(x)$. On complète la famille libre $(x;x+k)$ en une base de $E$ (c'est le théorème de la base incomplète, que l'on admet si $E$ n'est pas de dimension finie), ce qui fournit un supplémentaire $G$ de $F$ contenant $x+k$. Or $u(x)=u(x+k)$ appartient à $u(F) \cap u(G)$ et n'est pas nul, donc la somme $u(F)+u(G)$ n'est pas directe pour cette décomposition.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Projecteurs et sommes directes}
+
+\begin{corrige}{projplan}
+\begin{enumerate}
+\item Soit $u=(x;y;z) \in \R^3$. On cherche $\lambda \in \R$ tel que $u-\lambda(1;1;1) \in F$, \cad $x+y+z-3\lambda=0$. Cette équation possède une unique solution, qui est $\lambda=\frac{x+y+z}{3}$. Tout vecteur de $\R^3$ s'écrit donc de façon unique comme la somme d'un vecteur de $F$ et d'un vecteur de $G$, ce qui signifie que $\R^3=F \oplus G$.
+\item D'après la question précédente, la projection de $u$ sur $F$ parallèlement à $G$ est $p(u)=u-\lambda(1;1;1)$, soit
+$$\left\{\begin{aligned} x'&=\tfrac{1}{3}(2x-y-z) \\ y'&=\tfrac{1}{3}(-x+2y-z) \\ z'&=\tfrac{1}{3}(-x-y+2z) \end{aligned}\right.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{projr2}
+On note $(x';y')=p(x;y)$. On remarque que $x'=-\frac{1}{5}(x+2y)$ et $y'=\frac{3}{5}(x+2y)$ donc
+$$p(x;y)=\frac{x+2y}{5}\,(-1;3).$$
+On a alors $x'+2y'=\frac{x+2y}{5}(-1+6)=x+2y$, d'où $p(x';y')=\frac{x'+2y'}{5}(-1;3)=p(x;y)$. Autrement dit $p \circ p=p$, donc $p$ est un projecteur.
+
+L'expression de $p$ donne immédiatement $\im(p)=\Vect\of{(-1;3)}$. Quant au noyau, c'est la droite d'équation $x+2y=0$, \cad $\Ker(p)=\Vect\of{(2;-1)}$.
+\end{corrige}
+
+\begin{corrige}{idplusp}
+Cherchons un inverse de la forme $\Id_E+\lambda p$. On a $p^2=p$ donc
+$$(\Id_E+p) \circ (\Id_E+\lambda p)=\Id_E+(1+\lambda)p+\lambda p^2=\Id_E+(1+2\lambda)p.$$
+Il suffit donc de prendre $\lambda=-\frac{1}{2}$. Ces deux endomorphismes commutent, donc $\Id_E+p \in \GL(E)$ et
+$$(\Id_E+p)^{-1}=\Id_E-\frac{1}{2}p.$$
+\end{corrige}
+
+\begin{corrige}{sommeproj}
+\begin{enumerate}
+\item En développant l'égalité $(p+q)^2=p+q$, on obtient $p+p \circ q+q \circ p+q=p+q$ donc
+$$p \circ q+q \circ p=0 \qquad (1)$$
+En composant $(1)$ à gauche par $p$, il vient $p \circ q+p \circ q \circ p=0$. En composant à droite par $p$, il vient $p \circ q \circ p+q \circ p=0$. Par différence, on a $p \circ q=q \circ p$ et, en reportant dans $(1)$, $2\,p \circ q=0$. Finalement, $p \circ q=q \circ p=0$.
+\item Soit $x \in \im(p) \cap \im(q)$. On a $x=p(x)$ et $x=q(x)$ donc $x=p\of{q(x)}=0$ d'après la question précédente.
+\item Si $p(x)=q(x)=0$, alors $(p+q)(x)=0$. Réciproquement, supposons que $p(x)+q(x)=0$. En appliquant $p$, on a $p(x)+p\of{q(x)}=0$ d'où $p(x)=0$ d'après la question 1, et par suite $q(x)=0$.
+\item L'inclusion $\im(p+q) \subset \im(p)+\im(q)$ est évidente. Réciproquement, soit $y=p(a)+q(b)$. D'après la question 1, on a
+$$(p+q)(y)=p(a)+p\of{q(b)}+q\of{p(a)}+q(b)=p(a)+q(b)=y$$
+donc $y \in \im(p+q)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{projcomp}
+Pour alléger, on écrit $qp$ à la place de $q \circ p$. On a $pq=0$ donc
+$$rp=p^2+qp-qp^2=p \qquad \text{ et } \qquad rq=pq+q^2-qpq=q.$$
+
+\underline{$r$ est un projecteur} : d'après ces égalités, $r^2=rp+rq-(rq)p=p+q-qp=r$.
+
+\underline{Image de $r$} : pour tout $x \in E$, $r(x)=p(x)+q\of{x-p(x)} \in \im(p)+\im(q)$. Réciproquement, on a $rp=p$ et $rq=q$ donc $\im(p) \subset \im(r)$ et $\im(q) \subset \im(r)$. Ainsi, $\im(r)=\im(p)+\im(q)$. De plus, cette somme est directe : si $x=p(x)=q(x)$, alors $x=p\of{q(x)}=0$. Finalement, $\im(r)=\im(p) \oplus \im(q)$.
+
+\underline{Noyau de $r$} : si $p(x)=q(x)=0$, alors $r(x)=0$. Réciproquement, on remarque que $pr=p^2+pq-pqp=p$. Si $r(x)=0$, on a donc $p(x)=p\of{r(x)}=0$, puis $0=r(x)=q(x)$. Ainsi, $\Ker(r)=\Ker(p) \cap \Ker(q)$.
+\end{corrige}
+
+\begin{corrige}{degre2a}
+\begin{enumerate}
+\item L'hypothèse s'écrit $f \circ (3\Id_E-f)=(3\Id_E-f) \circ f=2\Id_E$ donc $f$ est inversible et $f^{-1}=\frac{1}{2}(3\Id_E-f)$.
+\item Soit $x \in E$. On procède par analyse-synthèse.
+
+\underline{Analyse} : supposons que $x=a+b$ avec $f(a)=a$ et $f(b)=2b$. On a alors $f(x)=a+2b$ d'où $b=f(x)-x$ et $a=2x-f(x)$. La décomposition est donc unique si elle existe.
+
+\underline{Synthèse} : posons $a=2x-f(x)$ et $b=f(x)-x$. On a bien $a+b=x$. De plus, $f^2=3f-2\Id_E$ donc
+$$f(a)=2f(x)-3f(x)+2x=a \qquad \text{ et } \qquad f(b)=3f(x)-2x-f(x)=2b.$$
+
+On en conclut que $E=\Ker(f-\Id_E) \oplus \Ker(f-2\Id_E)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{degre2b}
+\begin{enumerate}
+\item On a $f \circ (f-\Id_E)=(f-\Id_E) \circ f=2\Id_E$ donc $f$ est un automorphisme et $f^{-1}=\frac{1}{2}(f-\Id_E)$.
+\item
+\begin{enumerate}
+\item On factorise : $X^2-X-2=(X+1)(X-2)$. Les polynômes $X+1$ et $X-2$ sont premiers entre eux et leur produit annule $f$ donc, d'après le lemme des noyaux,
+$$E=\Ker(f^2-f-2\Id_E)=\Ker(f+\Id_E) \oplus \Ker(f-2\Id_E).$$
+\item On raisonne par analyse-synthèse. Soit $x \in E$.
+
+\underline{Analyse} : si $x=a+b$ avec $f(a)=-a$ et $f(b)=2b$, alors $f(x)=-a+2b$. On en déduit que $b=\frac{1}{3}\of{x+f(x)}$ et $a=\frac{1}{3}\of{2x-f(x)}$ donc la décomposition est unique si elle existe.
+
+\underline{Synthèse} : définissons $a$ et $b$ par ces formules. On a $a+b=x$ et, comme $f^2=f+2\Id_E$,
+$$f(a)=\frac{1}{3}\of{2f(x)-f(x)-2x}=-a \qquad \text{ et } \qquad f(b)=\frac{1}{3}\of{f(x)+f(x)+2x}=2b$$
+d'où le résultat.
+\end{enumerate}
+\item On a $(f-2\Id_E) \circ (f+\Id_E)=0$ donc $\im(f+\Id_E) \subset \Ker(f-2\Id_E)$. Par ailleurs, d'après le théorème du rang et la question 2,
+$$\rg(f+\Id_E)=\dim(E)-\dim\of{\Ker(f+\Id_E)}=\dim\of{\Ker(f-2\Id_E)}.$$
+L'inclusion et l'égalité des dimensions donnent bien $\im(f+\Id_E)=\Ker(f-2\Id_E)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{cube}
+\begin{enumerate}
+\item On a $X^3-1=(X-1)(X^2+X+1)$. Le polynôme $X^2+X+1$ vaut $3 \neq 0$ en $1$ donc ces deux facteurs sont premiers entre eux. Or $X^3-1$ annule $f$, et le lemme des noyaux donne le résultat.
+
+On peut aussi se passer du lemme des noyaux. Si $x=a+b$ avec $f(a)=a$ et $f^2(b)+f(b)+b=0$, alors $f^2(x)+f(x)+x=3a$ donc $a=\frac{1}{3}\of{x+f(x)+f^2(x)}$ et $b=x-a$, ce qui prouve l'unicité. Réciproquement, pour ce choix de $a$ et $b$, on a $f(a)=\frac{1}{3}\of{f(x)+f^2(x)+x}=a$ puis
+$$f^2(b)+f(b)+b=\of{f^2(x)+f(x)+x}-3a=0.$$
+\item Notons $N=\Ker(f^2+f+\Id_E)$. On a $(f^2+f+\Id_E) \circ (f-\Id_E)=f^3-\Id_E=0$ donc $\im(f-\Id_E) \subset N$.
+
+Réciproquement, soit $x \in N$. On a $f^2(x)+f(x)+x=0$, ce qui permet d'écrire
+$$3x=\of{x-f(x)}+\of{x-f^2(x)}=-(f-\Id_E)(x)-(f-\Id_E)\of{f(x)+x}$$
+et donc $x \in \im(f-\Id_E)$. Ainsi $\im(f-\Id_E)=N$ et, d'après la question 1, on a $E=\Ker(f-\Id_E) \oplus \im(f-\Id_E)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{pseudo}
+\begin{enumerate}
+\item \underline{Intersection} : soit $x \in \im(g) \cap \Ker(f)$. On a $f(x)=0$ et il existe $y \in F$ tel que $x=g(y)$. Il vient $x=g(y)=g \circ f \circ g(y)=g\of{f(x)}=0$.
+
+\underline{Somme} : soit $x \in E$. On écrit $x=g\of{f(x)}+\of{x-g\of{f(x)}}$. Le premier vecteur appartient à $\im(g)$, et le second appartient à $\Ker(f)$ puisque $f(x)-f \circ g \circ f(x)=0$.
+
+On a donc $E=\im(g) \oplus \Ker(f)$.
+\item Montrons que ces deux ensembles sont égaux. Il est clair que $f\of{\im(g)} \subset \im(f)$. Réciproquement, soit $y=f(x) \in \im(f)$. On a $y=f\of{g\of{f(x)}}$ donc $y \in f\of{\im(g)}$, d'où $f\of{\im(g)}=\im(f)$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Rang et dimension}
+
+\begin{corrige}{composees}
+\begin{enumerate}
+\item Remarquons que l'inclusion $\Ker(f) \subset \Ker(g \circ f)$ est toujours vraie.
+
+$\aller$ Supposons $\Ker(g \circ f)=\Ker(f)$ et soit $y \in \Ker(g) \cap \im(f)$. Il existe $x \in E$ tel que $y=f(x)$, et $g\of{f(x)}=0$ donc $x \in \Ker(g \circ f)=\Ker(f)$. On a donc $y=f(x)=0$.
+
+$\retour$ Supposons $\Ker(g) \cap \im(f)=\set{0_F}$ et soit $x \in \Ker(g \circ f)$. On a $f(x) \in \Ker(g) \cap \im(f)$ donc $f(x)=0$, \cad $x \in \Ker(f)$.
+\item De même, l'inclusion $\im(g \circ f) \subset \im(g)$ est toujours vraie.
+
+$\aller$ Supposons $\im(g \circ f)=\im(g)$ et soit $y \in F$. On a $g(y) \in \im(g \circ f)$ donc il existe $x \in E$ tel que $g(y)=g\of{f(x)}$. Il suffit alors d'écrire $y=\of{y-f(x)}+f(x)$, avec $y-f(x) \in \Ker(g)$ et $f(x) \in \im(f)$.
+
+$\retour$ Supposons $\Ker(g)+\im(f)=F$ et soit $z=g(y) \in \im(g)$. On peut écrire $y=k+f(x)$ avec $k \in \Ker(g)$ et $x \in E$, d'où $z=g(k)+g\of{f(x)}=g\of{f(x)} \in \im(g \circ f)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{carre}
+\begin{enumerate}
+\item On a toujours $\Ker(f) \subset \Ker(f^2)$.
+
+$\aller$ Soit $y \in \im(f) \cap \Ker(f)$. On a $f(y)=0$ et il existe $x \in E$ tel que $y=f(x)$. On en déduit que $f^2(x)=0$ donc $x \in \Ker(f^2)=\Ker(f)$, et $y=f(x)=0$.
+
+$\retour$ Soit $x \in \Ker(f^2)$. On a $f(x) \in \im(f) \cap \Ker(f)$ donc $f(x)=0$ et $x \in \Ker(f)$.
+\item On a toujours $\im(f^2) \subset \im(f)$.
+
+$\aller$ Soit $x \in E$. On a $f(x) \in \im(f)=\im(f^2)$ donc il existe $a \in E$ tel que $f(x)=f^2(a)$. On écrit alors $x=f(a)+\of{x-f(a)}$, avec $f(a) \in \im(f)$ et $x-f(a) \in \Ker(f)$.
+
+$\retour$ Soit $y=f(x) \in \im(f)$. On peut écrire $x=f(a)+k$ avec $k \in \Ker(f)$, d'où $y=f^2(a) \in \im(f^2)$.
+\item D'après le théorème du rang, $\dim\of{\Ker(f)}+\dim\of{\im(f)}=\dim(E)$. La formule de Grassmann s'écrit donc $\dim\of{\Ker(f)+\im(f)}=\dim(E)-\dim\of{\Ker(f) \cap \im(f)}$ et on en déduit que
+$$\Ker(f) \cap \im(f)=\set{0} \Longleftrightarrow \Ker(f)+\im(f)=E \Longleftrightarrow E=\Ker(f) \oplus \im(f).$$
+Or, d'après la question 1, la première propriété équivaut à $\Ker(f^2)=\Ker(f)$ et, d'après la question 2, la deuxième équivaut à $\im(f^2)=\im(f)$. Les trois propriétés de l'énoncé sont donc équivalentes.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{dimker}
+L'idée est d'appliquer le théorème du rang à la restriction $h$ de $f$ à $\Ker(g \circ f)$ :
+$$\dim\of{\Ker(g \circ f)}=\dim\of{\Ker(h)}+\rg(h).$$
+D'une part, $\Ker(h) \subset \Ker(f)$. D'autre part, si $x \in \Ker(g \circ f)$, alors $g\of{h(x)}=0$ donc $\im(h) \subset \Ker(g)$. On en déduit que
+$$\dim\of{\Ker(g \circ f)} \leq \dim\of{\Ker(f)}+\dim\of{\Ker(g)}.$$
+\end{corrige}
+
+\begin{corrige}{directes}
+On note $n=\dim(E)$. D'après la formule de Grassmann, on a
+$$\begin{aligned}
+n&=\dim\of{\Ker(f)}+\dim\of{\Ker(g)}-\dim\of{\Ker(f) \cap \Ker(g)} \\
+n&=\rg(f)+\rg(g)-\dim\of{\im(f) \cap \im(g)}.
+\end{aligned}$$
+En additionnant ces deux égalités et en appliquant le théorème du rang à $f$ et à $g$, il vient
+$$2n=2n-\dim\of{\Ker(f) \cap \Ker(g)}-\dim\of{\im(f) \cap \im(g)}.$$
+La somme de ces deux dimensions est donc nulle. Or elles sont positives, donc chacune est nulle et les deux intersections sont réduites à $\set{0}$, ce qui prouve que les sommes sont directes.
+\end{corrige}
+
+\begin{corrige}{fgnul}
+\begin{enumerate}
+\item On a $f \circ g=0$ donc $\im(g) \subset \Ker(f)$. D'après le théorème du rang, on en déduit que $\rg(g) \leq \dim\of{\Ker(f)}=n-\rg(f)$, d'où le résultat.
+\item On vient de voir que $\rg(f)+\rg(g) \leq n$. Or cette valeur est atteinte, par exemple pour $f=\Id_E$ et $g=0$, donc la plus grande valeur est $n$.
+\item On a $E=\im(f+g) \subset \im(f)+\im(g)$ donc $n \leq \dim\of{\im(f)+\im(g)} \leq \rg(f)+\rg(g)$. Avec l'inégalité de la question 1, on obtient $\rg(f)+\rg(g)=n$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{rangsomme}
+On a $\im(f+g) \subset \im(f)+\im(g)$ donc
+$$\rg(f+g) \leq \dim\of{\im(f)+\im(g)} \leq \rg(f)+\rg(g).$$
+Pour la seconde inégalité, on applique ce résultat à $f=(f+g)+(-g)$. Or $\rg(-g)=\rg(g)$ donc $\rg(f) \leq \rg(f+g)+\rg(g)$, \cad $\rg(f)-\rg(g) \leq \rg(f+g)$. En échangeant les rôles de $f$ et $g$, on a également $\rg(g)-\rg(f) \leq \rg(f+g)$, d'où finalement $\abs{\rg(f)-\rg(g)} \leq \rg(f+g)$.
+\end{corrige}
+
+\begin{corrige}{egalite}
+On a toujours $\im(f+g) \subset \im(f)+\im(g)$ donc
+$$\rg(f+g) \leq \dim\of{\im(f)+\im(g)}=\rg(f)+\rg(g)-\dim\of{\im(f) \cap \im(g)} \qquad (1)$$
+
+$\aller$ Supposons $\rg(f+g)=\rg(f)+\rg(g)$. D'après $(1)$, on a $\dim\of{\im(f) \cap \im(g)} \leq 0$ donc $\im(f) \cap \im(g)=\set{0}$.
+
+Montrons alors que $\Ker(f+g)=\Ker(f) \cap \Ker(g)$. Si $f(x)+g(x)=0$, alors $f(x)=g(-x) \in \im(f) \cap \im(g)$ donc $f(x)=0$ et $g(x)=0$, et l'autre inclusion est évidente. Notons $n=\dim(E)$. La formule de Grassmann et le théorème du rang donnent
+$$\begin{aligned}
+\dim\of{\Ker(f)+\Ker(g)}&=\dim\of{\Ker(f)}+\dim\of{\Ker(g)}-\dim\of{\Ker(f+g)} \\
+&=n-\rg(f)+n-\rg(g)-\of{n-\rg(f+g)}=n
+\end{aligned}$$
+et donc $\Ker(f)+\Ker(g)=E$.
+
+$\retour$ Supposons les deux conditions vérifiées et montrons que $\im(f)+\im(g) \subset \im(f+g)$. Soit $y=f(a)+g(b)$. On peut écrire $a=a_1+a_2$ et $b=b_1+b_2$ avec $a_1,b_1 \in \Ker(f)$ et $a_2,b_2 \in \Ker(g)$. On a $f(a)=f(a_2)$ et $g(b)=g(b_1)$ donc
+$$(f+g)(a_2+b_1)=f(a_2)+g(b_1)=y$$
+ce qui prouve que $\im(f+g)=\im(f)+\im(g)$. Or $\im(f) \cap \im(g)=\set{0}$, donc on a égalité dans $(1)$ et $\rg(f+g)=\rg(f)+\rg(g)$.
+\end{corrige}
+
+\begin{corrige}{exacte}
+On note $r_p=\rg(f_p)$ pour $0 \leq p \leq n-1$. L'idée est d'exprimer chaque dimension en fonction de ces rangs, grâce au théorème du rang.
+
+L'application $f_0$ est injective donc $\alpha_0=r_0$. Pour $1 \leq p \leq n-1$, on a $\Ker(f_p)=\im(f_{p-1})$ donc $\alpha_p=\dim\of{\Ker(f_p)}+r_p=r_{p-1}+r_p$. Enfin, $f_{n-1}$ est surjective donc $\alpha_n=r_{n-1}$.
+
+On obtient ainsi une somme télescopique :
+$$\begin{aligned}
+\dsum{p=0}{n}(-1)^p\alpha_p&=r_0+\sum_{p=1}^{n-1}(-1)^p(r_{p-1}+r_p)+(-1)^nr_{n-1} \\
+&=r_0+\sum_{p=1}^{n-1}\of{(-1)^pr_p-(-1)^{p-1}r_{p-1}}+(-1)^nr_{n-1} \\
+&=r_0+(-1)^{n-1}r_{n-1}-r_0+(-1)^nr_{n-1}=0.
+\end{aligned}$$
+\end{corrige}
+
+\begin{corrige}{invariants}
+Notons $N=\card(G)$ et posons $p=\frac{1}{N}\dsum{g \in G}{}g$. Nous allons montrer que $p$ est un projecteur d'image $F$.
+
+\underline{$p$ est un projecteur} : soit $h \in G$. L'application $g \longmapsto h \circ g$ est une bijection de $G$ sur $G$ donc
+$$h \circ p=\frac{1}{N}\sum_{g \in G}h \circ g=\frac{1}{N}\sum_{g \in G}g=p.$$
+On en déduit que $p \circ p=\frac{1}{N}\dsum{h \in G}{}h \circ p=\frac{1}{N} \times N\,p=p$.
+
+\underline{Image de $p$} : si $y=p(x)$, alors pour tout $h \in G$, on a $h(y)=h \circ p(x)=p(x)=y$ donc $y \in F$. Réciproquement, si $x \in F$, alors $p(x)=\frac{1}{N}\dsum{g \in G}{}g(x)=x$ donc $x \in \im(p)$. On a donc $\im(p)=F$.
+
+\underline{Conclusion} : on sait que la trace d'un projecteur est égale à son rang. Par linéarité de la trace, il vient
+$$\dim(F)=\rg(p)=\tr(p)=\frac{1}{\card(G)}\sum_{g \in G}\tr(g).$$
+\end{corrige}
+
+\end{document}

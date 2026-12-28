@@ -1,0 +1,479 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Probabilités sur un univers fini}}\\[0.4em]
+{\large MPSI}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\newcommand{\Pro}{\mathbb{P}}
+\newcommand{\Esp}{\mathbb{E}}
+\newcommand{\Var}{\mathbb{V}}
+\needspace{14\baselineskip}
+\section{Événements et probabilités}
+
+\begin{exo}{modele}{Modéliser une expérience}{\etoiles}
+Pour chaque expérience, proposer un univers $\Omega$, y décrire les événements donnés, puis exprimer les autres événements à l'aide de ceux-ci.
+\begin{enumerate}
+\item On tire simultanément trois cartes d'un tas de cartes numérotées de $1$ à $n$, avec $n \geq 3$. On note $A_i$ l'événement \og la carte numéro $i$ a été tirée \fg{}.
+\begin{enumerate}
+\item On obtient au moins une carte de numéro inférieur ou égal à $3$.
+\item On obtient trois cartes de numéros consécutifs.
+\item Le plus grand numéro tiré est supérieur ou égal à $\frac{n}{2}$.
+\end{enumerate}
+\item On lance $n$ fois une pièce, avec $n \geq 2$. On note $P_i$ l'événement \og on obtient pile au $i$-ième lancer \fg{}.
+\begin{enumerate}
+\item On obtient au moins une fois pile.
+\item On obtient pile exactement deux fois.
+\item Chaque pile est suivi d'un face.
+\item On obtient plus de piles que de faces.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{lancers}{Lancers indépendants}{\etoiles}
+Soit $n \in \N^*$.
+\begin{enumerate}
+\item On lance $n$ fois une pièce équilibrée. On munit $\Omega=\set{P;F}^n$ de la probabilité uniforme et on note $P_i$ l'événement \og on obtient pile au $i$-ième lancer \fg{}. Montrer que les événements $P_1,\dots,P_n$ sont mutuellement indépendants.
+\item La pièce est maintenant truquée : elle tombe sur pile avec la probabilité $p \in [0;1]$. Les lancers sont indépendants. Calculer la probabilité de chaque événement élémentaire.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{proportion}{Une probabilité proportionnelle à $k$}{\etoile}
+On munit $\Omega=\set{1;2;\dots;n}$ d'une probabilité pour laquelle la probabilité de chaque singleton $\set{k}$ est proportionnelle à $k$. Déterminer cette probabilité.
+\end{exo}
+
+\begin{exo}{six}{Au moins une chance sur deux}{\etoile}
+\begin{enumerate}
+\item Combien de fois faut-il lancer un dé équilibré pour avoir au moins une chance sur deux d'obtenir un six ?
+\item Combien de fois faut-il lancer deux dés équilibrés pour avoir au moins une chance sur deux d'obtenir un double six ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{urnes}{Boules dans des urnes}{\etoile}
+On répartit au hasard $r$ boules numérotées dans $n$ urnes, avec $r \leq n$. Chaque urne peut contenir plusieurs boules et toutes les répartitions sont équiprobables. Déterminer la probabilité des événements suivants.
+\begin{enumerate}
+\item $A$ : \og chaque urne contient au plus une boule \fg{}
+\item $B$ : \og il existe une urne contenant au moins deux boules \fg{}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{famille}{Une famille de $n$ enfants}{\etoiles}
+Une famille a $n$ enfants, avec $n \geq 2$. On suppose que toutes les répartitions de filles et de garçons sont équiprobables. On note $A$ l'événement \og les enfants sont tous du même sexe \fg{} et $B$ l'événement \og il y a au moins deux filles \fg{}.
+\begin{enumerate}
+\item Calculer les probabilités de $A$ et de $B$.
+\item Montrer que $A$ et $B$ sont indépendants si, et seulement si $n=3$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{blanches}{Attendre une boule blanche}{\etoile}
+Une urne contient des boules blanches en proportion $p$ et des boules noires en proportion $q$, avec $p+q=1$. On effectue des tirages successifs avec remise.
+\begin{enumerate}
+\item Quelle est la probabilité que la première boule blanche apparaisse au $n$-ième tirage ?
+\item Soit $k \in \set{1;\dots;n}$. Quelle est la probabilité que la $k$-ième boule blanche apparaisse au $n$-ième tirage ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{noires}{Une urne qui se remplit}{\etoiles}
+Une urne contient une boule blanche et $n$ boules noires, avec $n \geq 1$. On tire une boule. Si elle est noire, on remet dans l'urne deux boules noires et on recommence. On s'arrête lorsqu'on obtient la boule blanche. Calculer la probabilité d'obtenir la boule blanche au $k$-ième tirage.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Probabilités conditionnelles}
+
+\begin{exo}{lunettes}{Porteurs de lunettes}{\etoile}
+Dans une salle des professeurs, $60~\%$ des personnes sont des femmes. Une femme sur trois et un homme sur deux portent des lunettes. Quelle est la probabilité qu'un porteur de lunettes pris au hasard soit une femme ?
+\end{exo}
+
+\begin{exo}{depistage}{Un test de dépistage}{\etoile}
+À une date donnée, $3~\%$ d'une population est atteinte d'hépatite. On dispose d'un test de dépistage. Si la personne est malade, le test est positif avec une probabilité de $95~\%$. Si la personne est saine, le test est positif avec une probabilité de $10~\%$.
+\begin{enumerate}
+\item Le test d'une personne est positif. Quelle est la probabilité qu'elle soit malade ? qu'elle soit saine ?
+\item Le test d'une personne est négatif. Quelle est la probabilité qu'elle soit malade ? qu'elle soit saine ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{processeurs}{Trois fabricants de microprocesseurs}{\etoile}
+Trois entreprises X, Y et Z se partagent le marché des microprocesseurs : $25~\%$ pour X, $35~\%$ pour Y et $40~\%$ pour Z. Les pourcentages de microprocesseurs non conformes sont $5~\%$ pour X, $4~\%$ pour Y et $2~\%$ pour Z. Dans un lot constitué dans ces proportions, on prélève au hasard un microprocesseur.
+\begin{enumerate}
+\item Quelle est la probabilité qu'il soit non conforme ?
+\item Il est non conforme. Quelle est la probabilité qu'il soit fabriqué par X ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{deuxdes}{Quel dé a été lancé ?}{\etoile}
+Une pochette contient deux dés. L'un est équilibré. L'autre donne un six une fois sur deux, les cinq autres faces étant équiprobables. On tire un dé au hasard et on le lance.
+\begin{enumerate}
+\item On obtient un six. Quelle est la probabilité que le dé tiré soit équilibré ?
+\item On obtient un cinq. Même question.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{pipes}{Des dés pipés}{\etoiles}
+\begin{enumerate}
+\item Énoncer et démontrer la formule de Bayes.
+\item On dispose de $100$ dés dont $25$ sont pipés. Un dé pipé donne un six avec la probabilité $\frac{1}{2}$.
+\begin{enumerate}
+\item On tire un dé au hasard, on le lance et on obtient un six. Quelle est la probabilité que ce dé soit pipé ?
+\item Soit $n \in \N^*$. On tire un dé au hasard, on le lance $n$ fois et on obtient $n$ fois un six. Quelle est la probabilité $p_n$ que ce dé soit pipé ?
+\item Déterminer $\limite{n \to +\infty}{p_n}$ et interpréter ce résultat.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{coffres}{Le trésor dans le dernier coffre}{\etoiles}
+On considère $N$ coffres. Avec une probabilité $p \in \left]0;1\right[$, un trésor a été placé dans l'un de ces coffres, choisi de façon équiprobable. On a ouvert $N-1$ coffres sans trouver le trésor. Quelle est la probabilité qu'il soit dans le dernier coffre ?
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Variables aléatoires}
+
+\begin{exo}{indicatrices}{Événements et indicatrices}{\etoile}
+Montrer que deux événements sont indépendants si, et seulement si leurs fonctions indicatrices sont des variables aléatoires indépendantes.
+\end{exo}
+
+\begin{exo}{egales}{Deux variables égales}{\etoile}
+Soient $X$ et $Y$ deux variables aléatoires indépendantes, à valeurs dans $\set{a_1;\dots;a_n}$, telles que $\Pro(X=a_i)=\Pro(Y=a_i)=p_i$ pour tout $i$. Déterminer $\Pro(X=Y)$.
+\end{exo}
+
+\begin{exo}{sommediff}{Somme et différence}{\etoile}
+Soient $X$ et $Y$ deux variables aléatoires réelles indépendantes. Les variables aléatoires $X+Y$ et $X-Y$ sont-elles forcément indépendantes ?
+\end{exo}
+
+\begin{exo}{signes}{Un produit de signes}{\etoiles}
+Soient $p \in \left]0;1\right[$ et $(X_k)_{k \in \N^*}$ une suite de variables aléatoires mutuellement indépendantes telles que $\Pro(X_k=1)=p$ et $\Pro(X_k=-1)=1-p$.
+\begin{enumerate}
+\item Calculer l'espérance de $X_k$.
+\item Pour tout $n \in \N^*$, on pose $Y_n=\dprod{k=1}{n}X_k$. Déterminer $\Pro(Y_n=1)$.
+\item Déterminer la limite de $\Pro(Y_n=1)$ quand $n \to +\infty$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{minmax}{Minimum et maximum}{\etoiles}
+Soient $X$ et $Y$ deux variables aléatoires indépendantes à valeurs dans $\set{1;\dots;n}$.
+\begin{enumerate}
+\item Montrer que $\Esp(X)=\dsum{k=1}{n}\Pro(X \geq k)$.
+\item On suppose que $X$ et $Y$ suivent la loi uniforme sur $\set{1;\dots;n}$. Déterminer les espérances de $\min(X;Y)$, $\max(X;Y)$ et $\abs{X-Y}$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Loi binomiale}
+
+\begin{exo}{nmoinsx}{Compter les échecs}{\etoile}
+Soit $X$ une variable aléatoire qui suit la loi binomiale de paramètres $n$ et $p$. Déterminer la loi de $Y=n-X$.
+\end{exo}
+
+\begin{exo}{inverse}{L'espérance de $\frac{1}{X+1}$}{\etoiles}
+Soit $X$ une variable aléatoire qui suit la loi binomiale de paramètres $n$ et $p \in \left]0;1\right[$. Calculer l'espérance de $Y=\frac{1}{X+1}$.
+\end{exo}
+
+\begin{exo}{archers}{Deux archers}{\etoiles}
+\begin{enumerate}
+\item Soient $X$ et $Y$ deux variables aléatoires indépendantes suivant des lois de Bernoulli de paramètres $p$ et $q$. Déterminer la loi de $Z=\max(X;Y)$.
+\item Deux archers tirent indépendamment, une fois chacun, sur chacune de $n$ cibles. À chaque tir, le premier touche la cible avec la probabilité $p$, le second avec la probabilité $q$.
+\begin{enumerate}
+\item Quelle est la loi du nombre de cibles touchées au moins une fois ?
+\item Quelle est la loi du nombre de cibles manquées par les deux archers ?
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{qcm}{Réponses au hasard dans un QCM}{\etoiles}
+Un étudiant répond à un QCM de $n$ questions ayant chacune $4$ choix possibles, dont un seul est correct. Pour chaque question, et indépendamment des autres, il sait répondre avec une probabilité $p$, et il donne alors la bonne réponse. Sinon, il choisit au hasard l'une des $4$ réponses. On note $X$ le nombre de questions qu'il sait résoudre et $Y$ le nombre de bonnes réponses qu'il donne au hasard.
+\begin{enumerate}
+\item Déterminer la loi de $Z=X+Y$.
+\item Calculer l'espérance et la variance de $Z$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{peage}{À la barrière de péage}{\etoiles}
+À un péage autoroutier, $n$ voitures franchissent au hasard et indépendamment l'une des trois barrières mises à leur disposition. On note $X_1$, $X_2$ et $X_3$ les nombres de voitures ayant franchi chacune de ces barrières.
+\begin{enumerate}
+\item Déterminer la loi de $X_1$.
+\item Calculer les variances de $X_1$, de $X_2$ et de $X_1+X_2$.
+\item En déduire la covariance de $X_1$ et $X_2$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{caracteristique}{Fonction caractéristique}{\etoiless}
+Dans cet exercice, les variables aléatoires prennent leurs valeurs dans une partie finie de $\Z$. On appelle fonction caractéristique d'une variable aléatoire $X$ la fonction $\f_X$ définie sur $\R$ par $\f_X(u)=\Esp\of{\e^{iuX}}$.
+\begin{enumerate}
+\item Montrer que $\f_X$ est $2\pi$-périodique et de classe $\mathscr{C}^\infty$. Calculer $\f_X(0)$. Exprimer $\f_X'(0)$ et $\f_X''(0)$ à l'aide de moments de $X$.
+\item Calculer la fonction caractéristique d'une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$.
+\item Même question pour la loi binomiale de paramètres $n$ et $p$.
+\item Soit $x_0 \in \Z$. Montrer que $\Pro(X=x_0)=\frac{1}{2\pi}\dint{0}{2\pi}\f_X(u)\e^{-iux_0}\,\du$. En déduire que si $\f_X=\f_Y$, alors $X$ et $Y$ ont la même loi.
+\item Soient $X$ et $Y$ deux variables aléatoires indépendantes. Montrer que $\f_{X+Y}=\f_X\f_Y$. Retrouver le résultat de la question 3).
+\end{enumerate}
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Événements et probabilités}
+
+\begin{corrige}{modele}
+\begin{enumerate}
+\item On prend pour $\Omega$ l'ensemble des parties à $3$ éléments de $\set{1;\dots;n}$. On a alors $A_i=\set{\omega \in \Omega ~|~ i \in \omega}$.
+\begin{enumerate}
+\item L'événement est $A_1 \cup A_2 \cup A_3$.
+\item L'événement est $\bigcup_{i=1}^{n-2}\of{A_i \cap A_{i+1} \cap A_{i+2}}$.
+\item Le plus grand numéro est supérieur ou égal à $\frac{n}{2}$ si, et seulement si l'on a tiré au moins une carte de numéro $i \geq \frac{n}{2}$ donc l'événement est $\bigcup_{\frac{n}{2} \leq i \leq n}A_i$.
+\end{enumerate}
+\item On prend $\Omega=\set{P;F}^n$. On a alors $P_i=\set{(\omega_1;\dots;\omega_n) \in \Omega ~|~ \omega_i=P}$.
+\begin{enumerate}
+\item L'événement est $\bigcup_{i=1}^nP_i$.
+\item On choisit les deux lancers qui donnent pile, et tous les autres doivent donner face. L'événement est donc $\bigcup_{1 \leq i<j \leq n}\of{P_i \cap P_j \cap \bigcap_{k \neq i,j}\bar{P_k}}$.
+\item Il ne doit pas y avoir deux piles à la suite. De plus, le dernier lancer ne doit pas être un pile, car il ne serait pas suivi d'un face. L'événement est donc $\bar{P_n} \cap \bigcap_{i=1}^{n-1}\of{\bar{P_i} \cup \bar{P_{i+1}}}$.
+\item Il faut strictement plus de $\frac{n}{2}$ piles. L'événement est donc la réunion, pour toutes les parties $I$ de $\set{1;\dots;n}$ telles que $\card(I)>\frac{n}{2}$, des événements $\bigcap_{i \in I}P_i$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{lancers}
+\begin{enumerate}
+\item Soit $I$ une partie non vide de $\set{1;\dots;n}$ à $k$ éléments. L'événement $\bigcap_{i \in I}P_i$ impose le résultat de $k$ lancers et laisse les $n-k$ autres libres. Il contient donc $2^{n-k}$ éléments et
+$$\Pro\of{\bigcap_{i \in I}P_i}=\frac{2^{n-k}}{2^n}=\frac{1}{2^k}.$$
+En particulier, on a $\Pro(P_i)=\frac{1}{2}$ pour tout $i$ donc $\Pro\of{\bigcap_{i \in I}P_i}=\prod_{i \in I}\Pro(P_i)$. Ceci est vrai pour toute partie $I$, ce qui prouve que les événements $P_1,\dots,P_n$ sont mutuellement indépendants.
+\item Soit $\omega=(\omega_1;\dots;\omega_n) \in \Omega$ contenant $k$ fois pile. L'événement $\set{\omega}$ est l'intersection des $P_i$ pour les $k$ indices tels que $\omega_i=P$, et des $\bar{P_i}$ pour les autres. Or ces événements sont mutuellement indépendants donc
+$$\Pro\of{\set{\omega}}=p^k(1-p)^{n-k}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{proportion}
+Il existe $\lambda \in \R$ tel que $\Pro\of{\set{k}}=\lambda k$ pour tout $k$. Or la somme de ces probabilités est égale à $1$ donc $\lambda\dsum{k=1}{n}k=\lambda\frac{n(n+1)}{2}=1$, d'où $\lambda=\frac{2}{n(n+1)}$.
+
+Réciproquement, les nombres $\frac{2k}{n(n+1)}$ sont positifs et leur somme est égale à $1$. Il existe donc une unique probabilité qui convient, et elle est définie par $\Pro\of{\set{k}}=\frac{2k}{n(n+1)}$.
+\end{corrige}
+
+\begin{corrige}{six}
+Dans les deux cas, on passe par l'événement contraire.
+\begin{enumerate}
+\item La probabilité de n'obtenir aucun six en $n$ lancers est $\of{\frac{5}{6}}^n$. On cherche donc $n$ tel que $1-\of{\frac{5}{6}}^n \geq \frac{1}{2}$, \cad $\of{\frac{5}{6}}^n \leq \frac{1}{2}$, ou encore
+$$n \geq \frac{\ln(2)}{\ln\of{\frac{6}{5}}} \approx 3{,}8.$$
+Il faut donc lancer le dé au moins $4$ fois.
+\item La probabilité d'obtenir un double six est $\frac{1}{36}$. De la même façon, il vient
+$$n \geq \frac{\ln(2)}{\ln\of{\frac{36}{35}}} \approx 24{,}6.$$
+Il faut donc lancer les deux dés au moins $25$ fois.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{urnes}
+\begin{enumerate}
+\item On peut voir une répartition comme une application de l'ensemble des $r$ boules dans l'ensemble des $n$ urnes. Il y a donc $n^r$ répartitions. L'événement $A$ correspond aux applications injectives, qui sont au nombre de $\frac{n!}{(n-r)!}$, d'où
+$$\Pro(A)=\frac{n!}{(n-r)!\,n^r}.$$
+\item On remarque que $B$ est l'événement contraire de $A$ donc $\Pro(B)=1-\frac{n!}{(n-r)!\,n^r}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{famille}
+Il y a $2^n$ répartitions possibles.
+\begin{enumerate}
+\item L'événement $A$ est réalisé par deux répartitions (que des filles ou que des garçons) donc $\Pro(A)=\frac{2}{2^n}=\frac{1}{2^{n-1}}$.
+
+Pour $B$, on passe par l'événement contraire $\bar{B}$, qui est \og il y a zéro ou une fille \fg{}. Il est réalisé par $1+n$ répartitions donc $\Pro(B)=1-\frac{n+1}{2^n}$.
+\item On a $n \geq 2$ donc $A \cap B$ est l'événement \og il n'y a que des filles \fg{}, dont la probabilité est $\frac{1}{2^n}$. Les événements $A$ et $B$ sont donc indépendants si, et seulement si
+$$\frac{1}{2^n}=\frac{1}{2^{n-1}}\of{1-\frac{n+1}{2^n}} \Longleftrightarrow \frac{1}{2}=1-\frac{n+1}{2^n} \Longleftrightarrow 2^{n-1}=n+1.$$
+Pour $n=2$, on a $2 \neq 3$. Pour $n=3$, on a bien $4=4$. Montrons par récurrence que $2^{n-1}>n+1$ pour tout $n \geq 4$. C'est vrai pour $n=4$ car $8>5$. Si $2^{n-1}>n+1$, alors $2^n>2n+2>n+2$ donc l'inégalité est vraie au rang suivant. La seule solution est donc $n=3$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{blanches}
+Les tirages se font avec remise donc ils sont indépendants.
+\begin{enumerate}
+\item Les $n-1$ premières boules sont noires et la $n$-ième est blanche donc la probabilité est $q^{n-1}p$.
+\item On doit obtenir exactement $k-1$ boules blanches au cours des $n-1$ premiers tirages, puis une boule blanche au $n$-ième. Or le nombre de boules blanches obtenues en $n-1$ tirages suit la loi binomiale de paramètres $n-1$ et $p$ donc la probabilité est
+$$\binom{n-1}{k-1}p^{k-1}q^{n-k} \times p=\binom{n-1}{k-1}p^kq^{n-k}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{noires}
+On note $N_i$ l'événement \og le $i$-ième tirage a lieu et donne une boule noire \fg{} et $B_k$ l'événement \og on obtient la boule blanche au $k$-ième tirage \fg{}. À chaque boule noire tirée, l'urne gagne une boule noire. Si les $i-1$ premiers tirages ont donné des boules noires, l'urne contient donc $n+i-1$ boules noires et une blanche. D'après la formule des probabilités composées, on a
+$$\Pro(B_k)=\Pro(N_1 \cap \dots \cap N_{k-1} \cap B_k)=\of{\prod_{i=1}^{k-1}\frac{n+i-1}{n+i}} \times \frac{1}{n+k}.$$
+Or le produit est télescopique, et il est égal à $\frac{n}{n+k-1}$ donc
+$$\Pro(B_k)=\frac{n}{(n+k-1)(n+k)}.$$
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Probabilités conditionnelles}
+
+\begin{corrige}{lunettes}
+Notons $F$ l'événement \og la personne est une femme \fg{} et $L$ l'événement \og la personne porte des lunettes \fg{}. D'après la formule des probabilités totales, on a
+$$\Pro(L)=\Pro(F)\Pro_F(L)+\Pro(\bar{F})\Pro_{\bar{F}}(L)=0{,}6 \times \frac{1}{3}+0{,}4 \times \frac{1}{2}=0{,}2+0{,}2=0{,}4.$$
+La probabilité cherchée est donc $\Pro_L(F)=\frac{\Pro(F \cap L)}{\Pro(L)}=\frac{0{,}2}{0{,}4}=\frac{1}{2}$.
+\end{corrige}
+
+\begin{corrige}{depistage}
+On note $M$ l'événement \og la personne est malade \fg{} et $T$ l'événement \og le test est positif \fg{}. D'après la formule des probabilités totales, on a
+$$\Pro(T)=0{,}03 \times 0{,}95+0{,}97 \times 0{,}1=0{,}0285+0{,}097=0{,}1255.$$
+\begin{enumerate}
+\item D'après la formule de Bayes, on a $\Pro_T(M)=\frac{0{,}0285}{0{,}1255} \approx 0{,}227$ et $\Pro_T(\bar{M})=1-\Pro_T(M) \approx 0{,}773$. On remarque qu'une personne dont le test est positif a plus de chances d'être saine que malade ! En effet, la maladie est rare donc il y a beaucoup de faux positifs.
+\item On a $\Pro(\bar{T})=1-0{,}1255=0{,}8745$ et $\Pro(M \cap \bar{T})=0{,}03 \times 0{,}05=0{,}0015$ donc
+$$\Pro_{\bar{T}}(M)=\frac{0{,}0015}{0{,}8745} \approx 0{,}002 \quad \text{ et } \quad \Pro_{\bar{T}}(\bar{M}) \approx 0{,}998.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{processeurs}
+On note $X$, $Y$ et $Z$ les événements \og le microprocesseur est fabriqué par X, Y, Z \fg{} et $D$ l'événement \og il est non conforme \fg{}. Les événements $X$, $Y$ et $Z$ forment un système complet d'événements.
+\begin{enumerate}
+\item D'après la formule des probabilités totales, on a
+$$\Pro(D)=0{,}25 \times 0{,}05+0{,}35 \times 0{,}04+0{,}4 \times 0{,}02=0{,}0125+0{,}014+0{,}008=0{,}0345.$$
+\item On applique la formule de Bayes, et il vient $\Pro_D(X)=\frac{0{,}0125}{0{,}0345}=\frac{25}{69} \approx 0{,}36$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{deuxdes}
+Notons $E$ l'événement \og le dé tiré est équilibré \fg{}. On a $\Pro(E)=\frac{1}{2}$.
+\begin{enumerate}
+\item Soit $S$ l'événement \og obtenir un six \fg{}. D'après la formule de Bayes, on a
+$$\Pro_S(E)=\frac{\frac{1}{2} \times \frac{1}{6}}{\frac{1}{2} \times \frac{1}{6}+\frac{1}{2} \times \frac{1}{2}}=\frac{\frac{1}{6}}{\frac{2}{3}}=\frac{1}{4}.$$
+\item Le dé truqué donne chacune des cinq autres faces avec la probabilité $\frac{1}{5} \times \frac{1}{2}=\frac{1}{10}$. En notant $C$ l'événement \og obtenir un cinq \fg{}, il vient
+$$\Pro_C(E)=\frac{\frac{1}{2} \times \frac{1}{6}}{\frac{1}{2} \times \frac{1}{6}+\frac{1}{2} \times \frac{1}{10}}=\frac{\frac{1}{6}}{\frac{4}{15}}=\frac{5}{8}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{pipes}
+\begin{enumerate}
+\item \underline{Énoncé} : soient $(A_1;\dots;A_n)$ un système complet d'événements de probabilités non nulles et $B$ un événement de probabilité non nulle. Pour tout $j \in \set{1;\dots;n}$, on a
+$$\Pro_B(A_j)=\frac{\Pro(A_j)\Pro_{A_j}(B)}{\dsum{i=1}{n}\Pro(A_i)\Pro_{A_i}(B)}.$$
+\underline{Démonstration} : par définition, on a $\Pro_B(A_j)=\frac{\Pro(A_j \cap B)}{\Pro(B)}$ et $\Pro(A_j \cap B)=\Pro(A_j)\Pro_{A_j}(B)$. Pour le dénominateur, il suffit d'appliquer la formule des probabilités totales, qui donne $\Pro(B)=\dsum{i=1}{n}\Pro(A_i \cap B)=\dsum{i=1}{n}\Pro(A_i)\Pro_{A_i}(B)$.
+\item On note $T$ l'événement \og le dé tiré est pipé \fg{}. On a $\Pro(T)=\frac{1}{4}$.
+\begin{enumerate}
+\item Soit $S$ l'événement \og obtenir un six \fg{}. D'après la formule de Bayes, on a
+$$\Pro_S(T)=\frac{\frac{1}{4} \times \frac{1}{2}}{\frac{1}{4} \times \frac{1}{2}+\frac{3}{4} \times \frac{1}{6}}=\frac{\frac{1}{8}}{\frac{1}{8}+\frac{1}{8}}=\frac{1}{2}.$$
+\item Une fois le dé choisi, les lancers sont indépendants donc
+$$p_n=\frac{\frac{1}{4}\of{\frac{1}{2}}^n}{\frac{1}{4}\of{\frac{1}{2}}^n+\frac{3}{4}\of{\frac{1}{6}}^n}=\frac{1}{1+3 \times \of{\frac{1}{3}}^n}=\frac{1}{1+3^{1-n}}.$$
+\item On a $\limite{n \to +\infty}{p_n}=1$. Concrètement, si l'on n'obtient que des six au cours d'un grand nombre de lancers, il est presque certain que le dé est pipé.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{coffres}
+On note $D$ l'événement \og le trésor est dans le dernier coffre \fg{} et $V$ l'événement \og les $N-1$ premiers coffres sont vides \fg{}. On a $\Pro(D)=\frac{p}{N}$. L'événement $V$ est réalisé si le trésor est dans le dernier coffre, ou s'il n'y a pas de trésor. Ces deux cas sont incompatibles donc $\Pro(V)=\frac{p}{N}+1-p$. Or $D \subset V$ donc
+$$\Pro_V(D)=\frac{\Pro(D)}{\Pro(V)}=\frac{\frac{p}{N}}{\frac{p}{N}+1-p}=\frac{p}{p+N(1-p)}.$$
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Variables aléatoires}
+
+\begin{corrige}{indicatrices}
+Soient $A$ et $B$ deux événements. On note $X$ et $Y$ leurs fonctions indicatrices, \cad que $X$ est égale à $1$ si $A$ est réalisé et à $0$ sinon, et de même pour $Y$ avec $B$. On a donc $\set{X=1}=A$, $\set{X=0}=\bar{A}$, $\set{Y=1}=B$ et $\set{Y=0}=\bar{B}$.
+
+$\retour$ Si $X$ et $Y$ sont indépendantes, alors $\Pro(A \cap B)=\Pro(X=1;Y=1)=\Pro(X=1)\Pro(Y=1)=\Pro(A)\Pro(B)$.
+
+$\aller$ Supposons $A$ et $B$ indépendants. On a
+$$\Pro(\bar{A} \cap B)=\Pro(B)-\Pro(A \cap B)=\Pro(B)\of{1-\Pro(A)}=\Pro(\bar{A})\Pro(B)$$
+donc $\bar{A}$ et $B$ sont indépendants. On peut appliquer ce résultat à d'autres couples : $A$ et $\bar{B}$ sont indépendants, puis $\bar{A}$ et $\bar{B}$ aussi. On a donc $\Pro(X=x;Y=y)=\Pro(X=x)\Pro(Y=y)$ pour tous $x,y \in \set{0;1}$, ce qui prouve que $X$ et $Y$ sont indépendantes.
+\end{corrige}
+
+\begin{corrige}{egales}
+On suppose que les $a_i$ sont deux à deux distincts. L'événement $\set{X=Y}$ est la réunion disjointe des événements $\set{X=a_i} \cap \set{Y=a_i}$. Or $X$ et $Y$ sont indépendantes donc
+$$\Pro(X=Y)=\dsum{i=1}{n}\Pro(X=a_i)\Pro(Y=a_i)=\dsum{i=1}{n}p_i^2.$$
+\end{corrige}
+
+\begin{corrige}{sommediff}
+La réponse est non. Pour le voir, prenons $X$ et $Y$ indépendantes, de loi de Bernoulli de paramètre $\frac{1}{2}$. Si $X+Y=2$, alors $X=Y=1$ et $X-Y=0$ donc $\Pro(X+Y=2;X-Y=1)=0$. Or
+$$\Pro(X+Y=2)=\Pro(X=1;Y=1)=\frac{1}{4} \quad \text{ et } \quad \Pro(X-Y=1)=\Pro(X=1;Y=0)=\frac{1}{4}$$
+donc le produit de ces probabilités n'est pas nul. Ainsi, $X+Y$ et $X-Y$ ne sont pas indépendantes.
+\end{corrige}
+
+\begin{corrige}{signes}
+\begin{enumerate}
+\item On a $\Esp(X_k)=1 \times p+(-1) \times (1-p)=2p-1$.
+\item La variable $Y_n$ prend les valeurs $1$ et $-1$. L'idée est de calculer son espérance de deux façons. Posons $a_n=\Pro(Y_n=1)$. D'une part, on a $\Esp(Y_n)=a_n-(1-a_n)=2a_n-1$. D'autre part, les $X_k$ sont mutuellement indépendantes donc $\Esp(Y_n)=\dprod{k=1}{n}\Esp(X_k)=(2p-1)^n$. On en déduit que
+$$\Pro(Y_n=1)=\frac{1+(2p-1)^n}{2}.$$
+\item On a $0<p<1$ donc $-1<2p-1<1$, et par conséquent $\limite{n \to +\infty}{\Pro(Y_n=1)}=\frac{1}{2}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{minmax}
+\begin{enumerate}
+\item On écrit $\Pro(X \geq k)=\dsum{j=k}{n}\Pro(X=j)$, puis on échange les sommes :
+$$\dsum{k=1}{n}\Pro(X \geq k)=\sum_{1 \leq k \leq j \leq n}\Pro(X=j)=\dsum{j=1}{n}j\,\Pro(X=j)=\Esp(X).$$
+\item On pose $m=\min(X;Y)$ et $M=\max(X;Y)$.
+
+\underline{Minimum} : on a $m \geq k$ si, et seulement si $X \geq k$ et $Y \geq k$. Par indépendance, il vient $\Pro(m \geq k)=\Pro(X \geq k)^2=\of{\frac{n-k+1}{n}}^2$. D'après la question 1, et en posant $j=n-k+1$, on a donc
+$$\Esp(m)=\frac{1}{n^2}\dsum{j=1}{n}j^2=\frac{(n+1)(2n+1)}{6n}.$$
+
+\underline{Maximum} : on remarque que $m+M=X+Y$. Or $\Esp(X)=\Esp(Y)=\frac{n+1}{2}$ donc
+$$\Esp(M)=n+1-\Esp(m)=\frac{(n+1)(6n-2n-1)}{6n}=\frac{(n+1)(4n-1)}{6n}.$$
+
+\underline{Écart} : on a $\abs{X-Y}=M-m$ donc
+$$\Esp\of{\abs{X-Y}}=\frac{(n+1)(4n-1-2n-1)}{6n}=\frac{(n+1)(n-1)}{3n}=\frac{n^2-1}{3n}.$$
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Loi binomiale}
+
+\begin{corrige}{nmoinsx}
+La variable $Y$ prend ses valeurs dans $\set{0;\dots;n}$. Pour tout $k \in \set{0;\dots;n}$, on a
+$$\Pro(Y=k)=\Pro(X=n-k)=\binom{n}{n-k}p^{n-k}(1-p)^k=\binom{n}{k}(1-p)^kp^{n-k}$$
+donc $Y$ suit la loi binomiale de paramètres $n$ et $1-p$. C'est assez naturel : si $X$ compte les succès, alors $Y$ compte les échecs.
+\end{corrige}
+
+\begin{corrige}{inverse}
+D'après la formule de transfert, on a
+$$\Esp(Y)=\dsum{k=0}{n}\frac{1}{k+1}\binom{n}{k}p^k(1-p)^{n-k}.$$
+Or $\frac{1}{k+1}\binom{n}{k}=\frac{n!}{(k+1)!\,(n-k)!}=\frac{1}{n+1}\binom{n+1}{k+1}$ donc, en posant $j=k+1$, il vient
+$$\Esp(Y)=\frac{1}{(n+1)p}\dsum{j=1}{n+1}\binom{n+1}{j}p^j(1-p)^{n+1-j}=\frac{1-(1-p)^{n+1}}{(n+1)p}$$
+d'après la formule du binôme (à laquelle on a retiré le terme $j=0$).
+\end{corrige}
+
+\begin{corrige}{archers}
+\begin{enumerate}
+\item La variable $Z$ prend les valeurs $0$ et $1$. On a $Z=0$ si, et seulement si $X=0$ et $Y=0$ donc, par indépendance, $\Pro(Z=0)=(1-p)(1-q)$. Ainsi, $Z$ suit la loi de Bernoulli de paramètre
+$$1-(1-p)(1-q)=p+q-pq.$$
+\item
+\begin{enumerate}
+\item Pour chaque cible, considérons la variable égale à $1$ si la cible est touchée au moins une fois, et à $0$ sinon. C'est le maximum de deux variables de Bernoulli indépendantes donc, d'après la question précédente, elle suit la loi de Bernoulli de paramètre $p+q-pq$. Or les $n$ cibles donnent des résultats indépendants donc le nombre de cibles touchées au moins une fois suit la loi binomiale de paramètres $n$ et $p+q-pq$.
+\item Une cible est manquée par les deux archers avec la probabilité $(1-p)(1-q)$ donc le nombre de cibles manquées suit la loi binomiale de paramètres $n$ et $(1-p)(1-q)$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{qcm}
+\begin{enumerate}
+\item On remarque que $Z$ est le nombre total de bonnes réponses. Pour chaque question, d'après la formule des probabilités totales, la probabilité de donner une bonne réponse est
+$$r=p \times 1+(1-p) \times \frac{1}{4}=\frac{1+3p}{4}.$$
+Or les questions sont indépendantes donc $Z$ suit la loi binomiale de paramètres $n$ et $r=\frac{1+3p}{4}$.
+\item On a $\Esp(Z)=nr=\frac{n(1+3p)}{4}$. De plus, $1-r=\frac{3(1-p)}{4}$ donc
+$$\Var(Z)=nr(1-r)=\frac{3n(1+3p)(1-p)}{16}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{peage}
+\begin{enumerate}
+\item Chaque voiture choisit la première barrière avec la probabilité $\frac{1}{3}$, et les choix sont indépendants, donc $X_1$ suit la loi binomiale de paramètres $n$ et $\frac{1}{3}$. Il en est de même pour $X_2$ et $X_3$.
+\item On a $\Var(X_1)=\Var(X_2)=n \times \frac{1}{3} \times \frac{2}{3}=\frac{2n}{9}$. Par ailleurs, $X_1+X_2=n-X_3$ donc $\Var(X_1+X_2)=\Var(X_3)=\frac{2n}{9}$.
+\item On sait que $\Var(X_1+X_2)=\Var(X_1)+\Var(X_2)+2\,\mathrm{Cov}(X_1;X_2)$ donc
+$$\mathrm{Cov}(X_1;X_2)=\frac{1}{2}\of{\frac{2n}{9}-\frac{4n}{9}}=-\frac{n}{9}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{caracteristique}
+On note $x_1,\dots,x_m$ les valeurs prises par $X$, qui sont des entiers. D'après la formule de transfert, on a
+$$\f_X(u)=\dsum{k=1}{m}\Pro(X=x_k)\e^{iux_k}.$$
+\begin{enumerate}
+\item Pour tout $k$, $x_k \in \Z$ donc $\e^{i(u+2\pi)x_k}=\e^{iux_k}$, et $\f_X$ est $2\pi$-périodique. De plus, c'est une somme finie de fonctions de classe $\mathscr{C}^\infty$ donc elle est de classe $\mathscr{C}^\infty$. On a $\f_X(0)=\dsum{k=1}{m}\Pro(X=x_k)=1$ et, en dérivant,
+$$\f_X'(0)=\dsum{k=1}{m}ix_k\Pro(X=x_k)=i\,\Esp(X) \quad \text{ et } \quad \f_X''(0)=\dsum{k=1}{m}(ix_k)^2\Pro(X=x_k)=-\Esp(X^2).$$
+\item On a $\f_X(u)=(1-p)\e^0+p\,\e^{iu}=1-p+p\,\e^{iu}$.
+\item On reconnaît la formule du binôme :
+$$\f_X(u)=\dsum{k=0}{n}\binom{n}{k}p^k(1-p)^{n-k}\e^{iuk}=\of{1-p+p\,\e^{iu}}^n.$$
+\item Par linéarité de l'intégrale, on a
+$$\frac{1}{2\pi}\dint{0}{2\pi}\f_X(u)\e^{-iux_0}\,\du=\dsum{k=1}{m}\Pro(X=x_k)\,\frac{1}{2\pi}\dint{0}{2\pi}\e^{iu(x_k-x_0)}\,\du.$$
+Si $x_k=x_0$, la dernière intégrale est égale à $2\pi$. Sinon, $x_k-x_0$ est un entier non nul et l'intégrale est nulle, par périodicité d'une primitive. Il reste donc $\Pro(X=x_0)$ (qui est nul si $x_0$ n'est pas une valeur de $X$).
+
+Supposons à présent que $\f_X=\f_Y$. Cette formule donne $\Pro(X=x_0)=\Pro(Y=x_0)$ pour tout $x_0 \in \Z$ donc $X$ et $Y$ ont la même loi.
+\item Les variables $\e^{iuX}$ et $\e^{iuY}$ sont indépendantes. Or l'espérance d'un produit de variables indépendantes est égale au produit des espérances donc
+$$\f_{X+Y}(u)=\Esp\of{\e^{iuX}\e^{iuY}}=\Esp\of{\e^{iuX}}\Esp\of{\e^{iuY}}=\f_X(u)\f_Y(u).$$
+Une variable qui suit la loi binomiale de paramètres $n$ et $p$ a la même loi que la somme de $n$ variables de Bernoulli de paramètre $p$ mutuellement indépendantes. Sa fonction caractéristique est donc $\of{1-p+p\,\e^{iu}}^n$, et on retrouve bien le résultat de la question 3.
+\end{enumerate}
+\end{corrige}
+
+\end{document}

@@ -1,0 +1,311 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Groupes, anneaux, corps}}\\[0.4em]
+{\large MPSI et MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Groupes}
+
+\begin{exo}{relativiste}{Une loi sur $\left]-1;1\right[$}{\etoile}
+Sur $\left]-1;1\right[$, on définit la loi $*$ par $x*y=\frac{x+y}{1+xy}$. Démontrer que $\of{\left]-1;1\right[;*}$ est un groupe abélien.
+\end{exo}
+
+\begin{exo}{nonabelien}{Un groupe non abélien}{\etoile}
+On définit sur $\R^2$ la loi $*$ par $(x\,;y)*(x'\,;y')=\of{x+x' \,; y\e^{x'}+y'\e^{-x}}$. Montrer que $\of{\R^2\,;*}$ est un groupe non abélien.
+\end{exo}
+
+\begin{exo}{unite}{Nombres complexes de module 1}{\etoile}
+Démontrer que $(\U\,;\times)$ et, pour $n \in \N^*$, $(\U_n\,;\times)$ sont des groupes.
+\end{exo}
+
+\begin{exo}{carres}{Un groupe où tout carré vaut $e$}{\etoile}
+Soit $G$ un groupe, d'élément neutre $e$, tel que pour tout $x \in G$, $x^2=e$. Montrer que $G$ est abélien.
+\end{exo}
+
+\begin{exo}{centre}{Centre d'un groupe}{\etoiles}
+Soit $G$ un groupe. On note $Z(G)=\set{a \in G ~|~ \forall g \in G, ~ ga=ag}$ le centre de $G$.
+\begin{enumerate}
+\item Montrer que $Z(G)$ est un sous-groupe de $G$.
+\item Montrer que $Z(\mathfrak{S}_n)=\set{\mathrm{id}}$ pour $n \geq 3$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{distingue}{Sous-groupes distingués}{\etoiles}
+Soient $G$ un groupe et $H$ un sous-groupe de $G$. On dit que $H$ est distingué dans $G$ si pour tout $g \in G$, $g^{-1}Hg \subset H$. Soit $f : G \longrightarrow G'$ un morphisme de groupes.
+\begin{enumerate}
+\item Montrer que si $H'$ est un sous-groupe distingué de $G'$, alors $f^{-1}(H')$ est un sous-groupe distingué de $G$.
+\item En déduire que $\Ker(f)$ est un sous-groupe distingué de $G$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{ordre}{Puissances d'un générateur}{\etoile}
+Soient $G$ un groupe cyclique d'ordre $n$, $a$ un générateur de $G$ et $m \in \N^*$. Montrer que $a^m=1$ si, et seulement si $n$ divise $m$.
+\end{exo}
+
+\begin{exo}{caractere}{Somme des valeurs d'un morphisme}{\etoiles}
+Soient $G$ un groupe abélien fini et $\f : G \longrightarrow \C^*$ un morphisme de groupes, non constant égal à $1$. Montrer que $\sum_{g \in G} \f(g)=0$.
+\end{exo}
+
+\begin{exo}{impair}{Morphismes de $\mathfrak{S}_n$ dans $\Z/N\Z$}{\etoiles}
+Soient $n \geq 2$ et $N \in \N$ un nombre impair. Montrer que le seul morphisme de groupes de $\mathfrak{S}_n$ dans $\Z/N\Z$ est l'application nulle.
+\end{exo}
+
+\begin{exo}{sousgroupes}{Sous-groupes de $(\R\,;+)$}{\etoiless}
+Montrer que les sous-groupes de $(\R\,;+)$ sont soit de la forme $a\Z$ avec $a \in \R_+$, soit denses dans $\R$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Anneaux}
+
+\begin{exo}{unites}{Groupe des éléments inversibles}{\etoile}
+Soit $(A\,;+;\times)$ un anneau. On note $A^*$ l'ensemble de ses éléments inversibles. Montrer que $(A^*\,;\times)$ est un groupe.
+\end{exo}
+
+\begin{exo}{centreanneau}{Centre d'un anneau}{\etoile}
+Soit $A$ un anneau. Montrer que $Z(A)=\set{a \in A ~|~ \forall x \in A, ~ ax=xa}$ est un sous-anneau de $A$.
+\end{exo}
+
+\begin{exo}{gauss}{Entiers de Gauss}{\etoiles}
+On pose $\Z[i]=\set{a+ib ~|~ a,b \in \Z}$.
+\begin{enumerate}
+\item Montrer que $\Z[i]$ est un anneau.
+\item Montrer que tout élément inversible de $\Z[i]$ est de module $1$.
+\item Déterminer l'ensemble $\Z[i]^*$ des éléments inversibles. Quel groupe reconnaît-on ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{nilpotent}{Éléments nilpotents}{\etoiles}
+Soit $(A\,;+;\times)$ un anneau. Un élément $a \in A$ est dit \emph{nilpotent} s'il existe $n \in \N^*$ tel que $a^n=0$.
+\begin{enumerate}
+\item Quels sont les éléments nilpotents d'un anneau intègre ?
+\item Soient $a$ et $b$ deux éléments nilpotents de $A$ qui commutent. Montrer que $ab$ et $a+b$ sont nilpotents.
+\item Soit $a$ un élément nilpotent de $A$. Montrer que $1-a$ est inversible et exprimer son inverse en fonction de $a$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{ideal}{Éléments non inversibles}{\etoiless}
+Soit $A$ un sous-anneau d'un corps $K$. On suppose que pour tout élément non nul $x$ de $K$, $x \in A$ ou $x^{-1} \in A$. On note $I$ l'ensemble des éléments non inversibles de l'anneau $A$.
+\begin{enumerate}
+\item Montrer que $I$ est un idéal de $A$.
+\item Montrer que tout idéal de $A$ autre que $A$ est inclus dans $I$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Corps}
+
+\begin{exo}{racinedeux}{Le corps $\Q[\sqrt{2}]$}{\etoile}
+On pose $\Q[\sqrt{2}]=\set{P(\sqrt{2}) ~|~ P \in \Q[X]}$.
+\begin{enumerate}
+\item Démontrer que $\Q[\sqrt{2}]=\set{\alpha\sqrt{2}+\beta ~|~ (\alpha\,;\beta) \in \Q^2}$.
+\item Montrer que $\Q[\sqrt{2}]$, muni des lois usuelles $+$ et $\times$, est un corps.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{conjugaison}{Morphismes de $\C$ fixant les réels}{\etoile}
+Soit $f : \C \longrightarrow \C$ un morphisme d'anneaux tel que $f(x)=x$ pour tout $x \in \R$. Montrer que $f$ est l'identité ou la conjugaison complexe.
+\end{exo}
+
+\begin{exo}{injectif}{Morphismes de corps}{\etoile}
+Montrer que tout morphisme de corps est injectif.
+\end{exo}
+
+\begin{exo}{fini}{Anneaux intègres finis}{\etoiles}
+Démontrer que tout anneau intègre fini est un corps.
+\end{exo}
+
+\begin{exo}{wilson}{Produit des éléments non nuls}{\etoiles}
+Soit $K$ un corps fini. Calculer $\prod_{x \in K\prive{0}} x$.
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Groupes}
+
+\begin{corrige}{relativiste}
+\underline{Loi interne} : soient $x,y \in \left]-1;1\right[$. On a $xy>-1$ donc $1+xy>0$. De plus,
+$$1+xy-(x+y)=(1-x)(1-y)>0 \qquad \text{et} \qquad 1+xy+(x+y)=(1+x)(1+y)>0$$
+d'où $-(1+xy)<x+y<1+xy$. En divisant par $1+xy>0$, on obtient bien $x*y \in \left]-1;1\right[$.
+
+\underline{Commutativité} : elle est évidente car $x$ et $y$ jouent le même rôle.
+
+\underline{Associativité} : soient $x,y,z \in \left]-1;1\right[$. On a
+$$(x*y)*z=\frac{\frac{x+y}{1+xy}+z}{1+\frac{x+y}{1+xy}z}=\frac{x+y+z+xyz}{1+xy+xz+yz}.$$
+On remarque que cette expression est symétrique en $x$, $y$ et $z$, donc $(x*y)*z=(y*z)*x=x*(y*z)$ par commutativité.
+
+\underline{Élément neutre et inverses} : on a $x*0=x$ et $x*(-x)=0$ donc $0$ est l'élément neutre et l'inverse de $x$ est $-x$, qui appartient bien à $\left]-1;1\right[$.
+
+Ainsi, $\of{\left]-1;1\right[;*}$ est un groupe abélien.
+\end{corrige}
+
+\begin{corrige}{nonabelien}
+Il est clair que la loi est interne.
+
+\underline{Associativité} : les premières composantes de $\of{(x\,;y)*(x'\,;y')}*(x''\,;y'')$ et de $(x\,;y)*\of{(x'\,;y')*(x''\,;y'')}$ sont toutes les deux égales à $x+x'+x''$. Quant aux secondes, elles valent respectivement
+$$\of{y\e^{x'}+y'\e^{-x}}\e^{x''}+y''\e^{-(x+x')} \qquad \text{et} \qquad y\e^{x'+x''}+\of{y'\e^{x''}+y''\e^{-x'}}\e^{-x}$$
+et il suffit de développer pour voir qu'elles sont égales.
+
+\underline{Élément neutre} : on a $(x\,;y)*(0\,;0)=(x\,;y)$ et $(0\,;0)*(x\,;y)=(x\,;y)$ donc $(0\,;0)$ est l'élément neutre. Attention, il faut bien vérifier les deux égalités car la loi n'est pas commutative.
+
+\underline{Inverses} : on a $(x\,;y)*(-x\,;-y)=\of{0\,;y\e^{-x}-y\e^{-x}}=(0\,;0)$. Cette égalité est vraie pour tout $(x\,;y)$, donc en remplaçant $(x\,;y)$ par $(-x\,;-y)$ on a aussi $(-x\,;-y)*(x\,;y)=(0\,;0)$. L'inverse de $(x\,;y)$ est donc $(-x\,;-y)$.
+
+\underline{Le groupe n'est pas abélien} : par exemple, $(1\,;0)*(0\,;1)=(1\,;\e^{-1})$ alors que $(0\,;1)*(1\,;0)=(1\,;\e)$.
+\end{corrige}
+
+\begin{corrige}{unite}
+Il est inutile de vérifier tous les axiomes : montrons que ce sont des sous-groupes de $(\C^*\,;\times)$. Tout d'abord, $\U$ et $\U_n$ sont inclus dans $\C^*$ et contiennent $1$.
+
+Si $z,z' \in \U$, alors $\abs{\frac{z}{z'}}=\frac{\abs{z}}{\abs{z'}}=1$ donc $\frac{z}{z'} \in \U$. De même, si $z,z' \in \U_n$, alors $\of{\frac{z}{z'}}^n=\frac{z^n}{z'^n}=1$ donc $\frac{z}{z'} \in \U_n$. Ainsi, $\U$ et $\U_n$ sont bien des groupes pour la multiplication.
+\end{corrige}
+
+\begin{corrige}{carres}
+Pour tout $x \in G$, on a $x^2=e$ donc $x$ est son propre inverse. Soient à présent $x,y \in G$. On applique cette remarque à $xy$, à $x$ et à $y$, et il vient $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$. Ceci prouve que $G$ est abélien.
+\end{corrige}
+
+\begin{corrige}{centre}
+\begin{enumerate}
+\item On a $e \in Z(G)$. Soient $a,b \in Z(G)$ et $g \in G$. On a $g(ab)=(ga)b=(ag)b=a(gb)=a(bg)=(ab)g$ donc $ab \in Z(G)$. Par ailleurs, en multipliant l'égalité $ga=ag$ à gauche et à droite par $a^{-1}$, on obtient $a^{-1}g=ga^{-1}$ donc $a^{-1} \in Z(G)$. Ainsi, $Z(G)$ est un sous-groupe de $G$.
+\item On a déjà $\mathrm{id} \in Z(\mathfrak{S}_n)$. Réciproquement, soit $\sigma \in Z(\mathfrak{S}_n)$ et montrons que $\sigma$ fixe tous les éléments. Soit $i \in \set{1;\dots;n}$. Comme $n \geq 3$, il existe $j$ et $k$ tels que $i$, $j$ et $k$ soient deux à deux distincts.
+
+La permutation $\sigma$ commute avec la transposition $(i~j)$ donc $(i~j)=\sigma(i~j)\sigma^{-1}=(\sigma(i)~\sigma(j))$, d'où $\sigma(i) \in \set{i;j}$. Le même raisonnement avec la transposition $(i~k)$ donne $\sigma(i) \in \set{i;k}$. Or $j \neq k$ donc nécessairement $\sigma(i)=i$. Ceci est vrai pour tout $i$, et par conséquent $\sigma=\mathrm{id}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{distingue}
+\begin{enumerate}
+\item Notons $H=f^{-1}(H')$. On sait que l'image réciproque d'un sous-groupe par un morphisme est un sous-groupe, donc $H$ est un sous-groupe de $G$. Soient $g \in G$ et $h \in H$. On a
+$$f(g^{-1}hg)=f(g)^{-1}f(h)f(g) \in f(g)^{-1}H'f(g) \subset H'$$
+car $H'$ est distingué dans $G'$. On en déduit que $g^{-1}hg \in H$, ce qui prouve que $H$ est distingué dans $G$.
+\item On note $e'$ l'élément neutre de $G'$. Le sous-groupe $\set{e'}$ est distingué dans $G'$ puisque $g'^{-1}e'g'=e'$ pour tout $g' \in G'$. Or $\Ker(f)=f^{-1}(\set{e'})$, donc $\Ker(f)$ est distingué dans $G$ d'après la question précédente.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{ordre}
+Le groupe $G=\langle a \rangle$ est de cardinal $n$ donc $a$ est d'ordre $n$, \cad que $n$ est le plus petit entier strictement positif tel que $a^n=1$.
+
+$\retour$ Si $m=nk$ avec $k \in \N$, alors $a^m=(a^n)^k=1$.
+
+$\aller$ Supposons $a^m=1$. Effectuons la division euclidienne de $m$ par $n$ : on a $m=nq+r$ avec $0 \leq r<n$. Il vient $1=a^m=(a^n)^qa^r=a^r$. Or $r<n$ donc, par minimalité de $n$, on a nécessairement $r=0$. Ainsi, $n$ divise $m$.
+\end{corrige}
+
+\begin{corrige}{caractere}
+Notons $S=\sum_{g \in G}\f(g)$. Par hypothèse, il existe $h \in G$ tel que $\f(h) \neq 1$. Or l'application $g \longmapsto hg$ est une bijection de $G$ sur $G$, donc on peut remplacer $g$ par $hg$ dans la somme :
+$$S=\sum_{g \in G}\f(hg)=\sum_{g \in G}\f(h)\f(g)=\f(h)S.$$
+On a donc $\of{1-\f(h)}S=0$ et, comme $\f(h) \neq 1$, on en conclut que $S=0$.
+\end{corrige}
+
+\begin{corrige}{impair}
+Soit $f$ un tel morphisme et soit $\tau$ une transposition. On a $\tau^2=\mathrm{id}$ donc $2f(\tau)=f(\tau^2)=\bar{0}$. Or $N$ est impair donc $2$ et $N$ sont premiers entre eux, et $\bar{2}$ est inversible dans l'anneau $\Z/N\Z$. On en déduit que $f(\tau)=\bar{0}$.
+
+Par ailleurs, on sait que toute permutation est un produit de transpositions, donc $f$ est l'application nulle. Réciproquement, l'application nulle est bien un morphisme.
+\end{corrige}
+
+\begin{corrige}{sousgroupes}
+Soit $G$ un sous-groupe de $(\R\,;+)$. Si $G=\set{0}$, alors $G=0\Z$. On suppose désormais $G \neq \set{0}$. Le sous-groupe $G$ est stable par passage à l'opposé donc $G \cap \R_+^*$ est non vide. De plus, cet ensemble est minoré par $0$ donc il possède une borne inférieure, que l'on note $a$. De deux choses l'une.
+
+\underline{Premier cas} : $a>0$. Montrons d'abord que $a \in G$. Supposons par l'absurde que ce n'est pas le cas. Par définition de la borne inférieure, il existe $x \in G$ tel que $a<x<2a$, puis $y \in G$ tel que $a<y<x$. On a alors $x-y \in G$ et $0<x-y<a$, ce qui contredit la définition de $a$.
+
+Ainsi $a \in G$, et donc $a\Z \subset G$. Réciproquement, soit $x \in G$ et posons $n=E\of{\frac{x}{a}}$. On a $x-na \in G$ et $0 \leq x-na<a$ donc $x-na=0$ par définition de $a$, d'où $x \in a\Z$. On en conclut que $G=a\Z$.
+
+\underline{Second cas} : $a=0$. Soient $x<y$ deux réels, et cherchons un élément de $G$ entre les deux. Par définition de la borne inférieure, il existe $g \in G$ tel que $0<g<y-x$. L'idée est que les multiples de $g$ avancent avec un pas trop petit pour sauter l'intervalle $\left]x;y\right[$. Plus précisément, posons $n=E\of{\frac{x}{g}}+1$. On a $x<ng \leq x+g<y$ et $ng \in G$, donc $G$ est dense dans $\R$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Anneaux}
+
+\begin{corrige}{unites}
+\underline{Loi interne} : soient $a,b \in A^*$. On a $(ab)(b^{-1}a^{-1})=aa^{-1}=1$ et $(b^{-1}a^{-1})(ab)=b^{-1}b=1$ donc $ab$ est inversible, d'inverse $b^{-1}a^{-1}$.
+
+\underline{Associativité} : la multiplication est associative dans $A$ donc elle l'est aussi dans $A^*$.
+
+\underline{Élément neutre et inverses} : on a $1 \in A^*$. De plus, si $a \in A^*$, alors $a^{-1}$ est lui-même inversible (son inverse est $a$) donc $a^{-1} \in A^*$.
+
+Ainsi, $(A^*\,;\times)$ est un groupe.
+\end{corrige}
+
+\begin{corrige}{centreanneau}
+On a clairement $1 \in Z(A)$. Soient $a,b \in Z(A)$ et $x \in A$. On a
+$$(a-b)x=ax-bx=xa-xb=x(a-b) \qquad \text{et} \qquad (ab)x=a(bx)=a(xb)=(ax)b=(xa)b=x(ab)$$
+donc $a-b \in Z(A)$ et $ab \in Z(A)$, ce qui prouve que $Z(A)$ est un sous-anneau de $A$.
+\end{corrige}
+
+\begin{corrige}{gauss}
+\begin{enumerate}
+\item Montrons que $\Z[i]$ est un sous-anneau de $\C$. Il contient $1$. Soient $z=a+ib$ et $z'=a'+ib'$ deux éléments de $\Z[i]$. On a $z-z'=(a-a')+i(b-b') \in \Z[i]$ et $zz'=(aa'-bb')+i(ab'+a'b) \in \Z[i]$, d'où le résultat.
+\item L'idée est de prendre les modules au carré, car ce sont des entiers. Soit $z=a+ib$ un élément inversible de $\Z[i]$ et soit $z'$ son inverse. On a $\abs{z}^2\abs{z'}^2=\abs{zz'}^2=1$. Or $\abs{z}^2=a^2+b^2$ et $\abs{z'}^2$ sont des entiers naturels dont le produit vaut $1$, donc $\abs{z}^2=1$ et $\abs{z}=1$.
+\item Si $z=a+ib$ est inversible, alors $a^2+b^2=1$ avec $a,b \in \Z$ donc $z \in \set{1;-1;i;-i}$. Réciproquement, ces quatre nombres sont inversibles puisque $1 \times 1=(-1) \times (-1)=i \times (-i)=1$. Finalement, $\Z[i]^*=\set{1;-1;i;-i}=\U_4$ et on reconnaît le groupe des racines quatrièmes de l'unité.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{nilpotent}
+\begin{enumerate}
+\item Il est clair que $0$ est nilpotent. Réciproquement, si $a^n=0$ dans un anneau intègre, alors l'un des facteurs est nul et donc $a=0$. Le seul élément nilpotent est $0$.
+\item Soient $n,m \in \N^*$ tels que $a^n=0$ et $b^m=0$. Les éléments $a$ et $b$ commutent donc $(ab)^n=a^nb^n=0$ et $ab$ est nilpotent. Pour la somme, on peut appliquer la formule du binôme (toujours parce que $a$ et $b$ commutent) :
+$$(a+b)^{n+m-1}=\sum_{k=0}^{n+m-1}\binom{n+m-1}{k}a^kb^{n+m-1-k}.$$
+Si $k \geq n$, alors $a^k=0$. Si au contraire $k \leq n-1$, alors $n+m-1-k \geq m$ et $b^{n+m-1-k}=0$. Tous les termes de la somme sont donc nuls, d'où $(a+b)^{n+m-1}=0$.
+\item Soit $n \in \N^*$ tel que $a^n=0$. En reconnaissant une identité géométrique, on a
+$$(1-a)\of{1+a+\dots+a^{n-1}}=1-a^n=1$$
+et ces deux facteurs commutent. Ainsi, $1-a$ est inversible et son inverse est $\sum_{k=0}^{n-1}a^k$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{ideal}
+\begin{enumerate}
+\item On a déjà $0 \in I$.
+
+\underline{Stabilité par produit} : soient $x \in I$ et $a \in A$. Supposons par l'absurde que $ax$ est inversible dans $A$, d'inverse $b$. On aurait alors $(ab)x=1$ donc $x$ serait inversible dans $A$, ce qui est absurde. On a donc $ax \in I$, et en particulier $-x \in I$.
+
+\underline{Stabilité par somme} : soient $x,y \in I$. Si $x=0$ ou $y=0$, le résultat est évident. Sinon, $\frac{x}{y}$ est un élément non nul de $K$ et on peut utiliser l'hypothèse : $\frac{x}{y} \in A$ ou $\frac{y}{x} \in A$. Dans le premier cas, on écrit $x+y=\of{1+\frac{x}{y}}y$, qui est le produit d'un élément de $A$ par un élément de $I$, donc $x+y \in I$ d'après ce qui précède. Dans le second cas, on écrit de même $x+y=\of{1+\frac{y}{x}}x$.
+\item On raisonne par contraposée. Soit $J$ un idéal de $A$ qui n'est pas inclus dans $I$. Il contient donc un élément $x$ inversible dans $A$, et pour tout $a \in A$, on a $a=(ax^{-1})x \in J$. Ainsi $J=A$. Par contraposée, tout idéal autre que $A$ est inclus dans $I$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Corps}
+
+\begin{corrige}{racinedeux}
+\begin{enumerate}
+\item Soient $\alpha,\beta \in \Q$. On a $\alpha\sqrt{2}+\beta=P(\sqrt{2})$ avec $P=\alpha X+\beta$, d'où une première inclusion. Réciproquement, soit $P \in \Q[X]$. On effectue la division euclidienne de $P$ par $X^2-2$ dans $\Q[X]$ : il existe $\alpha,\beta \in \Q$ tels que $P=(X^2-2)Q+\alpha X+\beta$. En évaluant en $\sqrt{2}$, il vient $P(\sqrt{2})=\alpha\sqrt{2}+\beta$.
+\item L'ensemble $\Q[\sqrt{2}]$ contient $1$ et il est stable par différence et par produit, car $P(\sqrt{2})-Q(\sqrt{2})=(P-Q)(\sqrt{2})$ et $P(\sqrt{2})Q(\sqrt{2})=(PQ)(\sqrt{2})$. C'est donc un sous-anneau de $\R$, commutatif et non nul. Il reste à montrer que tout élément non nul est inversible.
+
+Soit $x=\alpha\sqrt{2}+\beta$ un élément non nul. On a $\beta^2-2\alpha^2 \neq 0$ : en effet, dans le cas contraire, on aurait $\alpha=0$ car $\sqrt{2}$ est irrationnel, puis $\beta=0$ et donc $x=0$. On peut alors multiplier par l'expression conjuguée et on obtient
+$$\frac{1}{x}=\frac{\beta-\alpha\sqrt{2}}{\beta^2-2\alpha^2} \in \Q[\sqrt{2}].$$
+Ainsi, $\Q[\sqrt{2}]$ est un corps.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{conjugaison}
+Tout repose sur la valeur de $f(i)$. On a $f(i)^2=f(i^2)=f(-1)=-1$ donc $f(i)=i$ ou $f(i)=-i$. Par ailleurs, pour tous $x,y \in \R$, $f(x+iy)=f(x)+f(i)f(y)=x+f(i)y$.
+
+Si $f(i)=i$, alors $f$ est l'identité, et si $f(i)=-i$, alors $f$ est la conjugaison complexe.
+\end{corrige}
+
+\begin{corrige}{injectif}
+Soit $f : K \longrightarrow L$ un morphisme de corps et soit $x \in K$ non nul. On a $f(x)f(x^{-1})=f(1)=1 \neq 0$ donc $f(x) \neq 0$. On en déduit que $\Ker(f)=\set{0}$, et $f$ est injectif.
+\end{corrige}
+
+\begin{corrige}{fini}
+Soit $A$ un anneau intègre fini. Il est commutatif et non nul, donc il suffit de montrer que tout élément non nul est inversible. Soit $a \in A$ non nul. L'idée est de considérer l'application $f : x \longmapsto ax$ de $A$ dans $A$.
+
+Si $ax=ay$, alors $a(x-y)=0$ donc $x=y$ car $A$ est intègre et $a \neq 0$. Ainsi, $f$ est injective. Or $A$ est fini donc $f$ est bijective et en particulier $1$ possède un antécédent : il existe $b \in A$ tel que $ab=1$. L'élément $a$ est donc inversible, ce qui prouve que $A$ est un corps.
+\end{corrige}
+
+\begin{corrige}{wilson}
+L'idée est de regrouper chaque élément non nul avec son inverse. Il faut donc savoir quels sont les éléments égaux à leur propre inverse : ils vérifient $x^2=1$, \cad $(x-1)(x+1)=0$, et comme $K$ est un corps, $x=1$ ou $x=-1$. Tous les autres se regroupent par paires $\set{x;x^{-1}}$ de produit $1$.
+\begin{itemize}
+\item Si $1 \neq -1$, le produit est égal à $1 \times (-1)=-1$.
+\item Si $1=-1$, le produit est égal à $1$, qui est aussi $-1$ dans ce cas.
+\end{itemize}
+Finalement, on a toujours $\prod_{x \in K\prive{0}}x=-1$. Pour $K=\Z/p\Z$ avec $p$ premier, on retrouve le théorème de Wilson.
+\end{corrige}
+
+\end{document}

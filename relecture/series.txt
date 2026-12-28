@@ -1,0 +1,469 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Séries et familles sommables}}\\[0.4em]
+{\large MPSI et MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Nature d'une série à termes positifs}
+
+\begin{exo}{natures}{Nature de séries}{\etoiles}
+Déterminer la nature de la série $\sum u_n$ dans chacun des cas suivants.
+\begin{enumerate}
+\begin{minipage}[t]{0.47\linewidth}\setlength{\itemsep}{1.5mm}
+\item $u_n=\frac{\abs{\sin(n)}+\abs{\cos(n)}}{n^2}$
+\item $u_n=\frac{\abs{\sin(n)}+\abs{\cos(n)}}{n}$
+\item $u_n=\e^{-\sqrt{n}}$
+\item $u_n=\ln\of{\frac{n^2+n+2}{n^2+n+1}}$
+\item $u_n=n^{-1-\frac{1}{n}}$
+\end{minipage}
+\begin{minipage}[t]{0.47\linewidth}\setlength{\itemsep}{1.5mm}
+\setcounter{enumi}{5}
+\item $u_n=n^{\frac{a}{n^2}}-1$, avec $a>0$
+\item $u_n=\sqrt[3]{n^3+3n^2+1}-\sqrt{n^2+2n}$
+\item $u_n=\of{\ln\of{\e+\frac{1}{n}}}^{-n^2}$
+\item $u_n=\of{n\,\sh\of{\frac{1}{n}}}^{-n^a}$, avec $a \in \R$
+\end{minipage}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{dalembert}{Critère de d'Alembert}{\etoiles}
+Soit $(u_n)_{n \in \N}$ une suite de réels strictement positifs.
+\begin{enumerate}
+\item On suppose que $\limite{n \to +\infty}{\frac{u_{n+1}}{u_n}}=\ell$ avec $\ell<1$. Démontrer que la série $\sum u_n$ converge.
+\item Quelle est la nature de la série $\sum_{n \geq 1}\frac{n!}{n^n}$ ?
+\item Quelle est la nature de la série $\sum\frac{(n!)^2}{(2n)!}$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{cauchy}{Critère de Cauchy}{\etoiles}
+Soit $(u_n)$ une suite de réels strictement positifs telle que $\limite{n \to +\infty}{\sqrt[n]{u_n}}=\ell$.
+\begin{enumerate}
+\item Montrer que si $\ell>1$, alors $\sum u_n$ diverge.
+\item Montrer que si $\ell<1$, alors $\sum u_n$ converge.
+\item Que peut-on dire si $\ell=1$ ?
+\item Déterminer la nature de $\sum u_n$ dans les cas suivants :
+\begin{enumerate}
+\item $u_n=\of{1+\sqrt{n}}^{-n}$
+\item $u_n=\of{\ch\of{\frac{a}{n}}}^{-n^3}$, avec $a \in \R^*$
+\item $u_n=\of{\frac{n+a}{n+b}}^{n^2}$, avec $a,b>0$
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{harmonique}{La série harmonique}{\etoiles}
+Pour tout $n \in \N^*$, on pose $H_n=\dsum{k=1}{n}\frac{1}{k}$.
+\begin{enumerate}
+\item Montrer que $(H_n)$ diverge vers $+\infty$ et que $H_n \sim \ln(n)$.
+\item Montrer qu'il existe un réel $\gamma$ tel que $H_n=\ln(n)+\gamma+o(1)$ quand $n \to +\infty$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{restes}{Équivalents de restes}{\etoiles}
+Déterminer un équivalent, quand $n \to +\infty$, de $\sum_{k=n+1}^{+\infty}\frac{1}{k^2}$ et de $\sum_{k=n+1}^{+\infty}\frac{1}{k^3}$.
+\end{exo}
+
+\begin{exo}{convolution}{Une somme de produits}{\etoiless}
+Soit $\alpha \in \R$. Pour tout $n \geq 2$, on pose $u_n=\dsum{k=1}{n-1}\frac{1}{\of{k(n-k)}^\alpha}$. Déterminer, selon la valeur de $\alpha$, la nature de la série $\sum_{n \geq 2}u_n$.
+\end{exo}
+
+\begin{exo}{bijection}{Une bijection de $\N^*$}{\etoiless}
+Soit $\sigma : \N^* \longrightarrow \N^*$ une bijection. Montrer que la série $\sum_{n \geq 1}\frac{\sigma(n)}{n^2}$ diverge.
+\end{exo}
+
+\begin{exo}{racines}{Racines du terme général}{\etoiless}
+Soit $(u_n)_{n \geq 1}$ une suite à termes positifs telle que $\sum u_n$ converge.
+\begin{enumerate}
+\item Montrer que si $\alpha>1$, alors $\sum\frac{\sqrt{u_n}}{n^\alpha}$ converge.
+\item Pour tout $n \in \N^*$, on pose $S_n=\dsum{k=1}{n}\sqrt{u_k}$.
+\begin{enumerate}
+\item Montrer qu'il existe $K>0$ tel que, pour tout $n \in \N^*$, $S_n \leq K\sqrt{n}$.
+\item En déduire que si $\alpha>\frac{1}{2}$, alors $\sum\frac{\sqrt{u_n}}{n^\alpha}$ converge.
+\end{enumerate}
+\item Donner un contre-exemple pour $\alpha=\frac{1}{2}$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Séries à termes quelconques}
+
+\begin{exo}{alternee}{Une série alternée}{\etoiles}
+Déterminer la nature de la série $\sum_{n \geq 1}\frac{(-1)^n}{\sqrt[n]{n!}}$. Converge-t-elle absolument ?
+\end{exo}
+
+\begin{exo}{abel}{Diviser le terme général par $n$}{\etoiless}
+Soit $(z_n)$ une suite de nombres complexes telle que $\sum z_n$ converge. Montrer que la série $\sum_{n \geq 1}\frac{z_n}{n}$ converge.
+\end{exo}
+
+\begin{exo}{sinus}{La série $\sum\frac{\sin(n)}{n}$}{\etoiless}
+Pour tout $n \in \N^*$, on pose $s_n=\dsum{k=1}{n}\sin(k)$ et $S_n=\dsum{k=1}{n}\frac{\sin(k)}{k}$.
+\begin{enumerate}
+\item Montrer que la suite $(s_n)$ est bornée.
+\item En déduire que la suite $(S_n)$ converge.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{resteal}{Reste d'une série alternée}{\etoiless}
+\begin{enumerate}
+\item Justifier l'existence, pour tout $n \in \N$, de $R_n=\sum_{k=n+1}^{+\infty}\frac{(-1)^k}{k}$.
+\item Montrer que, pour tout $n \in \N$, $R_n+R_{n+1}=\sum_{k=n+1}^{+\infty}\frac{(-1)^k}{k(k+1)}$.
+\item Déterminer un équivalent de $R_n$ quand $n \to +\infty$.
+\item Déterminer la nature de la série $\sum R_n$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Calculs de sommes}
+
+\begin{exo}{logarithme}{Un télescopage}{\etoile}
+Montrer que la série $\sum_{n \geq 2}\ln\of{1-\frac{1}{n^2}}$ converge et calculer sa somme.
+\end{exo}
+
+\begin{exo}{lndeux}{Deux sommes classiques}{\etoiles}
+Montrer que les séries suivantes convergent et calculer leurs sommes.
+\begin{enumerate}
+\item $\sum_{n \geq 1}\frac{(-1)^{n-1}}{n}$
+\item $\sum_{n \geq 0}\frac{(-1)^n}{2n+1}$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{produitc}{Produits de Cauchy}{\etoiles}
+\begin{enumerate}
+\item Montrer que la série $\sum\frac{n+1}{3^n}$ converge et calculer sa somme.
+\item Pour tout $n \in \N$, on pose $u_n=\dsum{k=0}{n}\frac{(-1)^k}{3^k(n-k)!}$. Montrer que la série $\sum u_n$ converge et calculer sa somme.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Familles sommables}
+
+\begin{exo}{famgeo}{Une famille indexée par $\Z$}{\etoile}
+Soit $q \in \C$ avec $\abs{q}<1$. Montrer que la famille $\of{q^{\abs{n}}}_{n \in \Z}$ est sommable et calculer sa somme.
+\end{exo}
+
+\begin{exo}{famrac}{Racine d'un produit}{\etoile}
+Soient $(a_i)_{i \in I}$ et $(b_i)_{i \in I}$ deux familles sommables de réels positifs. Montrer que la famille $\of{\sqrt{a_ib_i}}_{i \in I}$ est sommable.
+\end{exo}
+
+\begin{exo}{famdouble}{Une suite double}{\etoile}
+Montrer que la famille $(u_{p,q})_{(p;q) \in \N^2}$, où $u_{p,q}=\frac{(-1)^p+(-1)^q}{\e^{p+q}+p}$, est sommable.
+\end{exo}
+
+\begin{exo}{doubleun}{Une somme double télescopique}{\etoiles}
+Existence et calcul de $\sum_{p=0}^{+\infty}\,\sum_{q=1}^{+\infty}\frac{1}{(p+q^2)(p+q^2+1)}$.
+\end{exo}
+
+\begin{exo}{doubledeux}{Sommer par paquets}{\etoiless}
+Existence et calcul de $S=\sum_{(p;q) \in \N^2}\frac{1}{p!\,q!\,(p+q+1)}$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Dénombrabilité}
+
+\begin{exo}{finies}{Parties finies de $\N$}{\etoiles}
+Montrer que l'ensemble des parties finies de $\N$ est dénombrable.
+\end{exo}
+
+\begin{exo}{cantor}{Parties de $\N$}{\etoiles}
+Montrer que l'ensemble $\mathscr{P}(\N)$ des parties de $\N$ n'est pas dénombrable.
+
+\textbf{\textit{Indication :}} on raisonnera par l'absurde et, si $\f : \N \longrightarrow \mathscr{P}(\N)$ est une bijection, on pourra considérer l'ensemble $E=\set{n \in \N ~|~ n \notin \f(n)}$.
+\end{exo}
+
+\begin{exo}{algebriques}{Nombres algébriques}{\etoiles}
+Un nombre réel $\alpha$ est dit \textbf{algébrique} s'il existe un polynôme non nul $P \in \Q[X]$ tel que $P(\alpha)=0$. Démontrer que l'ensemble des nombres algébriques est dénombrable.
+\end{exo}
+
+\begin{exo}{decimales}{Des décimales décroissantes}{\etoiless}
+On note $E$ l'ensemble des réels $x \in \left[0;1\right[$ qui admettent une écriture décimale $x=0{,}a_1a_2\dots a_n\dots$ telle que la suite $(a_n)_{n \in \N^*}$ soit décroissante.
+\begin{enumerate}
+\item Montrer que $E$ est dénombrable.
+\item La famille $(x)_{x \in E}$ est-elle sommable ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{echange}{Échanger rationnels et irrationnels}{\etoiless}
+Existe-t-il une fonction continue de $\R$ dans $\R$ qui envoie tous les rationnels sur des irrationnels et tous les irrationnels sur des rationnels ?
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Nature d'une série à termes positifs}
+
+\begin{corrige}{natures}
+\begin{enumerate}
+\item On a $0 \leq u_n \leq \frac{2}{n^2}$ donc la série converge, par comparaison avec une série de Riemann.
+\item Les nombres $\abs{\sin(n)}$ et $\abs{\cos(n)}$ appartiennent à $[0;1]$ donc $\abs{\sin(n)}+\abs{\cos(n)} \geq \sin^2(n)+\cos^2(n)=1$. On a donc $u_n \geq \frac{1}{n}$, et la série diverge.
+\item Par croissances comparées, $n^2\e^{-\sqrt{n}}$ tend vers $0$ donc $u_n=o\of{\frac{1}{n^2}}$, et la série converge.
+\item On écrit $u_n=\ln\of{1+\frac{1}{n^2+n+1}} \sim \frac{1}{n^2}$. La série converge.
+\item On a $u_n=\frac{1}{n}\e^{-\frac{\ln(n)}{n}}$. Or $\frac{\ln(n)}{n}$ tend vers $0$ donc $u_n \sim \frac{1}{n}$, et la série diverge.
+\item On a $u_n=\e^{\frac{a\ln(n)}{n^2}}-1 \sim \frac{a\ln(n)}{n^2}$ donc $u_n=o\of{\frac{1}{n^{3/2}}}$, et la série converge.
+\item On effectue un développement limité de chacun des deux termes :
+$$\sqrt[3]{n^3+3n^2+1}=n\of{1+\frac{3}{n}+\frac{1}{n^3}}^{\frac{1}{3}}=n\of{1+\frac{1}{n}-\frac{1}{n^2}+o\of{\frac{1}{n^2}}}=n+1-\frac{1}{n}+o\of{\frac{1}{n}}$$
+$$\sqrt{n^2+2n}=n\of{1+\frac{2}{n}}^{\frac{1}{2}}=n\of{1+\frac{1}{n}-\frac{1}{2n^2}+o\of{\frac{1}{n^2}}}=n+1-\frac{1}{2n}+o\of{\frac{1}{n}}.$$
+On a donc $u_n \sim -\frac{1}{2n}$. Le terme général est de signe constant à partir d'un certain rang, et la série diverge.
+\item On a $\ln\of{\e+\frac{1}{n}}=1+\ln\of{1+\frac{1}{\e n}}=1+\frac{1}{\e n}+o\of{\frac{1}{n}}$ donc
+$$\ln(u_n)=-n^2\ln\of{1+\frac{1}{\e n}+o\of{\frac{1}{n}}} \sim -\frac{n}{\e}.$$
+Ainsi, $\ln(n^2u_n)=2\ln(n)+\ln(u_n)$ tend vers $-\infty$ donc $u_n=o\of{\frac{1}{n^2}}$, et la série converge.
+\item On a $n\,\sh\of{\frac{1}{n}}=1+\frac{1}{6n^2}+o\of{\frac{1}{n^2}}$ donc $\ln(u_n)=-n^a\ln\of{n\,\sh\of{\frac{1}{n}}} \sim -\frac{n^{a-2}}{6}$. On distingue alors deux cas.
+\begin{itemize}
+\item Si $a \leq 2$, $u_n$ tend vers $1$ (lorsque $a<2$) ou vers $\e^{-\frac{1}{6}}$ (lorsque $a=2$) donc la série diverge grossièrement.
+\item Si $a>2$, $\ln(n^2u_n)$ tend vers $-\infty$ par croissances comparées. On a donc $u_n=o\of{\frac{1}{n^2}}$, et la série converge.
+\end{itemize}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{dalembert}
+\begin{enumerate}
+\item L'idée est de comparer $(u_n)$ à une suite géométrique. On a $0 \leq \ell<1$ donc on peut choisir $r$ tel que $\ell<r<1$. Il existe un rang $N$ à partir duquel $\frac{u_{n+1}}{u_n} \leq r$. Par une récurrence immédiate, on a $u_n \leq r^{n-N}u_N$ pour tout $n \geq N$. Or la série géométrique $\sum r^n$ converge donc, par comparaison, $\sum u_n$ converge.
+\item On a
+$$\frac{u_{n+1}}{u_n}=\frac{(n+1)!}{(n+1)^{n+1}} \times \frac{n^n}{n!}=\of{\frac{n}{n+1}}^n=\of{1+\frac{1}{n}}^{-n}$$
+qui tend vers $\frac{1}{\e}<1$. D'après la question précédente, la série converge.
+\item On a $\frac{u_{n+1}}{u_n}=\frac{(n+1)^2}{(2n+1)(2n+2)}$, qui tend vers $\frac{1}{4}<1$. La série converge également.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{cauchy}
+\begin{enumerate}
+\item Si $\ell>1$, il existe un rang à partir duquel $\sqrt[n]{u_n} \geq 1$, \cad $u_n \geq 1$. Le terme général ne tend donc pas vers $0$, et la série diverge.
+\item Soit $r$ tel que $\ell<r<1$. À partir d'un certain rang, on a $\sqrt[n]{u_n} \leq r$ donc $0<u_n \leq r^n$. Or la série géométrique $\sum r^n$ converge donc $\sum u_n$ aussi.
+\item On ne peut pas conclure. En effet, pour $u_n=\frac{1}{n}$ comme pour $u_n=\frac{1}{n^2}$, $\sqrt[n]{u_n}=\e^{\frac{\ln(u_n)}{n}}$ tend vers $1$. Pourtant, la première série diverge et la seconde converge !
+\item
+\begin{enumerate}
+\item On a $\sqrt[n]{u_n}=\frac{1}{1+\sqrt{n}}$, qui tend vers $0$, donc la série converge.
+\item On a $\sqrt[n]{u_n}=\of{\ch\of{\frac{a}{n}}}^{-n^2}$. Or $\ln\of{\ch\of{\frac{a}{n}}} \sim \frac{a^2}{2n^2}$ donc $\sqrt[n]{u_n}$ tend vers $\e^{-\frac{a^2}{2}}<1$, et la série converge.
+\item On a $\sqrt[n]{u_n}=\of{\frac{n+a}{n+b}}^n=\of{1+\frac{a-b}{n+b}}^n$, qui tend vers $\e^{a-b}$. La série converge donc si $a<b$ et diverge si $a>b$. Il reste le cas $a=b$, pour lequel $u_n=1$, et la série diverge.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{harmonique}
+\begin{enumerate}
+\item La fonction $t \longmapsto \frac{1}{t}$ est décroissante sur $\R_+^*$ donc $\frac{1}{k} \geq \dint{k}{k+1}\frac{\dt}{t}$ pour tout $k \geq 1$, et $\frac{1}{k} \leq \dint{k-1}{k}\frac{\dt}{t}$ pour tout $k \geq 2$. En additionnant ces inégalités, il vient
+$$\ln(n+1) \leq H_n \leq 1+\ln(n).$$
+On en déduit que $\limite{n \to +\infty}{H_n}=+\infty$ puis, en divisant par $\ln(n)$ et d'après le théorème des gendarmes, que $H_n \sim \ln(n)$.
+\item Posons $u_n=H_n-\ln(n)$ et montrons que la suite $(u_n)$ converge. Pour tout $n \geq 1$, on a
+$$u_{n+1}-u_n=\frac{1}{n+1}-\ln\of{1+\frac{1}{n}}=\frac{1}{n}-\frac{1}{n}+O\of{\frac{1}{n^2}}=O\of{\frac{1}{n^2}}$$
+donc la série $\sum(u_{n+1}-u_n)$ converge absolument. Or elle a la même nature que la suite $(u_n)$ donc $(u_n)$ converge vers un réel $\gamma$, \cad $H_n=\ln(n)+\gamma+o(1)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{restes}
+Soit $\alpha>1$. On compare la somme à une intégrale. La fonction $t \longmapsto \frac{1}{t^\alpha}$ est décroissante sur $\R_+^*$ donc, pour tout $k \geq 2$, on a
+$$\dint{k}{k+1}\frac{\dt}{t^\alpha} \leq \frac{1}{k^\alpha} \leq \dint{k-1}{k}\frac{\dt}{t^\alpha}.$$
+On additionne pour $k$ allant de $n+1$ à $N$, puis on fait tendre $N$ vers $+\infty$. Or $\dint{A}{N}\frac{\dt}{t^\alpha}$ tend vers $\frac{1}{(\alpha-1)A^{\alpha-1}}$ donc
+$$\frac{1}{(\alpha-1)(n+1)^{\alpha-1}} \leq \sum_{k=n+1}^{+\infty}\frac{1}{k^\alpha} \leq \frac{1}{(\alpha-1)n^{\alpha-1}}.$$
+Les deux membres extrêmes sont équivalents. En prenant $\alpha=2$ puis $\alpha=3$, on obtient donc
+$$\sum_{k=n+1}^{+\infty}\frac{1}{k^2} \sim \frac{1}{n} \quad \text{ et } \quad \sum_{k=n+1}^{+\infty}\frac{1}{k^3} \sim \frac{1}{2n^2}.$$
+\end{corrige}
+
+\begin{corrige}{convolution}
+Nous allons montrer que la série converge si, et seulement si $\alpha>1$.
+
+\underline{Si $\alpha>1$}, la série $\sum_{k \geq 1}\frac{1}{k^\alpha}$ converge absolument. Or $u_n=\dsum{k=1}{n-1}\frac{1}{k^\alpha} \times \frac{1}{(n-k)^\alpha}$ est le terme général du produit de Cauchy de cette série par elle-même donc $\sum u_n$ converge, et sa somme est $\of{\sum_{k=1}^{+\infty}\frac{1}{k^\alpha}}^2$.
+
+\underline{Si $0<\alpha \leq 1$}, on remarque que $k(n-k) \leq \frac{n^2}{4}$, car $(n-2k)^2 \geq 0$. On a donc
+$$u_n \geq (n-1) \times \of{\frac{4}{n^2}}^\alpha=4^\alpha\,\frac{n-1}{n^{2\alpha}} \sim \frac{4^\alpha}{n^{2\alpha-1}}.$$
+Or $2\alpha-1 \leq 1$ donc la série de terme général $\frac{1}{n^{2\alpha-1}}$ diverge et, par comparaison, $\sum u_n$ aussi.
+
+\underline{Si $\alpha \leq 0$}, chaque terme de la somme est supérieur ou égal à $1$, car $k(n-k) \geq 1$. On a donc $u_n \geq n-1$, et la série diverge (grossièrement).
+\end{corrige}
+
+\begin{corrige}{bijection}
+Notons $S_n=\dsum{k=1}{n}\frac{\sigma(k)}{k^2}$ et étudions $S_{2n}-S_n$. Soit $n \geq 1$. Pour tout $k \leq 2n$, on a $\frac{1}{k^2} \geq \frac{1}{4n^2}$ donc
+$$S_{2n}-S_n=\dsum{k=n+1}{2n}\frac{\sigma(k)}{k^2} \geq \frac{1}{4n^2}\dsum{k=n+1}{2n}\sigma(k).$$
+Or $\sigma$ est injective donc $\sigma(n+1),\dots,\sigma(2n)$ sont $n$ entiers non nuls deux à deux distincts. Leur somme est par conséquent supérieure ou égale à $1+2+\dots+n=\frac{n(n+1)}{2}$, d'où
+$$S_{2n}-S_n \geq \frac{n(n+1)}{8n^2} \geq \frac{1}{8}.$$
+Supposons par l'absurde que la série converge. Alors $S_{2n}-S_n$ tendrait vers $0$, ce qui est absurde. La série diverge donc.
+\end{corrige}
+
+\begin{corrige}{racines}
+\begin{enumerate}
+\item La série $\sum u_n$ converge donc $u_n$ tend vers $0$. À partir d'un certain rang, on a donc $\sqrt{u_n} \leq 1$ et $0 \leq \frac{\sqrt{u_n}}{n^\alpha} \leq \frac{1}{n^\alpha}$. Or $\alpha>1$ donc la série converge, par comparaison.
+\item
+\begin{enumerate}
+\item On applique l'inégalité de Cauchy-Schwarz :
+$$S_n=\dsum{k=1}{n}1 \times \sqrt{u_k} \leq \sqrt{\dsum{k=1}{n}1^2}\sqrt{\dsum{k=1}{n}u_k} \leq \sqrt{n}\sqrt{\sum_{k=1}^{+\infty}u_k}$$
+donc $K=1+\sqrt{\sum_{k=1}^{+\infty}u_k}$ convient (on ajoute $1$ pour être sûr que $K>0$).
+\item On effectue une transformation d'Abel. Posons $S_0=0$, de sorte que $\sqrt{u_k}=S_k-S_{k-1}$ pour tout $k \geq 1$. On a
+$$\dsum{k=1}{n}\frac{\sqrt{u_k}}{k^\alpha}=\dsum{k=1}{n}\frac{S_k}{k^\alpha}-\dsum{k=0}{n-1}\frac{S_k}{(k+1)^\alpha}=\frac{S_n}{(n+1)^\alpha}+\dsum{k=1}{n}S_k\of{\frac{1}{k^\alpha}-\frac{1}{(k+1)^\alpha}}.$$
+D'une part, on a $0 \leq \frac{S_n}{(n+1)^\alpha} \leq \frac{K\sqrt{n}}{n^\alpha}$, qui tend vers $0$ car $\alpha>\frac{1}{2}$.
+
+D'autre part, d'après l'inégalité des accroissements finis, on a $\frac{1}{k^\alpha}-\frac{1}{(k+1)^\alpha} \leq \frac{\alpha}{k^{\alpha+1}}$ donc
+$$0 \leq S_k\of{\frac{1}{k^\alpha}-\frac{1}{(k+1)^\alpha}} \leq \frac{\alpha K}{k^{\alpha+\frac{1}{2}}}.$$
+Or $\alpha+\frac{1}{2}>1$ donc la série de terme général $S_k\of{\frac{1}{k^\alpha}-\frac{1}{(k+1)^\alpha}}$ converge. Les sommes partielles de $\sum\frac{\sqrt{u_n}}{n^\alpha}$ ont donc une limite finie, \cad la série converge.
+\end{enumerate}
+\item On prend $u_1=0$ et $u_n=\frac{1}{n\ln^2(n)}$ pour $n \geq 2$, et on compare à des intégrales de fonctions décroissantes sur $\left[2;+\infty\right[$.
+\begin{itemize}
+\item L'intégrale $\dint{2}{N}\frac{\dt}{t\ln^2(t)}=\frac{1}{\ln(2)}-\frac{1}{\ln(N)}$ est majorée donc $\sum u_n$ converge.
+\item On a $\frac{\sqrt{u_n}}{\sqrt{n}}=\frac{1}{n\ln(n)}$. Or $\dint{2}{N}\frac{\dt}{t\ln(t)}=\ln\of{\ln(N)}-\ln\of{\ln(2)}$ tend vers $+\infty$ donc $\sum\frac{\sqrt{u_n}}{\sqrt{n}}$ diverge.
+\end{itemize}
+\end{enumerate}
+
+\begin{rem} On pouvait aller plus vite pour la question 2 : l'inégalité $\frac{\sqrt{u_n}}{n^\alpha} \leq \frac{1}{2}\of{u_n+\frac{1}{n^{2\alpha}}}$ donne directement la convergence pour $\alpha>\frac{1}{2}$.\end{rem}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Séries à termes quelconques}
+
+\begin{corrige}{alternee}
+On pose $a_n=\sqrt[n]{n!}$. On veut appliquer le critère spécial des séries alternées, donc on montre que la suite $\of{\frac{1}{a_n}}$ est décroissante et tend vers $0$.
+
+\underline{Monotonie} : on a $n!=1 \times 2 \times \dots \times n \leq (n+1)^n$. En multipliant par $(n!)^n$, il vient $(n!)^{n+1} \leq \of{(n+1)!}^n$ puis, en prenant la racine $n(n+1)$-ième, $a_n \leq a_{n+1}$. La suite $\of{\frac{1}{a_n}}$ est donc décroissante.
+
+\underline{Limite} : dans le produit $n!$, au moins $\frac{n}{2}$ facteurs sont supérieurs ou égaux à $\frac{n}{2}$. Pour $n \geq 2$, on a donc $n! \geq \of{\frac{n}{2}}^{\frac{n}{2}}$ d'où $a_n \geq \sqrt{\frac{n}{2}}$, et $\frac{1}{a_n}$ tend vers $0$.
+
+On en conclut que la série converge.
+
+\underline{Convergence absolue} : on a $n! \leq n^n$ donc $a_n \leq n$ et $\frac{1}{a_n} \geq \frac{1}{n}$. Or la série harmonique diverge donc la série ne converge pas absolument.
+\end{corrige}
+
+\begin{corrige}{abel}
+On pose $S_0=0$ et $S_n=\dsum{k=1}{n}z_k$ pour $n \geq 1$. Pour tout $k \geq 1$, on a $z_k=S_k-S_{k-1}$, ce qui permet d'effectuer une transformation d'Abel :
+$$\dsum{k=1}{n}\frac{z_k}{k}=\dsum{k=1}{n}\frac{S_k}{k}-\dsum{k=0}{n-1}\frac{S_k}{k+1}=\frac{S_n}{n+1}+\dsum{k=1}{n}\frac{S_k}{k(k+1)}.$$
+La suite $(S_n)$ converge donc $(\abs{S_n})$ est majorée par un réel $M$. On en déduit que $\frac{S_n}{n+1}$ tend vers $0$ et que $\abs{\frac{S_k}{k(k+1)}} \leq \frac{M}{k^2}$ donc la série $\sum\frac{S_k}{k(k+1)}$ converge absolument. Ainsi, les sommes partielles de $\sum\frac{z_n}{n}$ ont une limite finie, ce qui prouve que la série converge.
+\end{corrige}
+
+\begin{corrige}{sinus}
+\begin{enumerate}
+\item On remarque que $s_n$ est la partie imaginaire de $\dsum{k=1}{n}\e^{ik}=\e^i\,\frac{1-\e^{in}}{1-\e^i}$ (on a bien $\e^i \neq 1$) donc
+$$\abs{s_n} \leq \abs{\frac{1-\e^{in}}{1-\e^i}} \leq \frac{2}{\abs{1-\e^i}}.$$
+En posant $M=\frac{2}{\abs{1-\e^i}}$, on a donc $\abs{s_n} \leq M$ pour tout $n$, et la suite $(s_n)$ est bornée.
+\item On effectue une transformation d'Abel. Posons $s_0=0$. On a $\sin(k)=s_k-s_{k-1}$ pour tout $k \geq 1$ donc
+$$S_n=\dsum{k=1}{n}\frac{s_k}{k}-\dsum{k=0}{n-1}\frac{s_k}{k+1}=\frac{s_n}{n+1}+\dsum{k=1}{n}\frac{s_k}{k(k+1)}.$$
+La suite $(s_n)$ est bornée donc $\frac{s_n}{n+1}$ tend vers $0$. De plus, $\abs{\frac{s_k}{k(k+1)}} \leq \frac{M}{k^2}$ donc la série $\sum\frac{s_k}{k(k+1)}$ converge absolument. On en conclut que la suite $(S_n)$ converge.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{resteal}
+\begin{enumerate}
+\item La suite $\of{\frac{1}{k}}_{k \geq 1}$ est décroissante et tend vers $0$ donc, d'après le critère spécial des séries alternées, $\sum\frac{(-1)^k}{k}$ converge. Son reste d'ordre $n$, qui est $R_n$, existe donc bien.
+\item On décale l'indice : $R_{n+1}=\sum_{k=n+2}^{+\infty}\frac{(-1)^k}{k}=\sum_{k=n+1}^{+\infty}\frac{(-1)^{k+1}}{k+1}$, d'où
+$$R_n+R_{n+1}=\sum_{k=n+1}^{+\infty}(-1)^k\of{\frac{1}{k}-\frac{1}{k+1}}=\sum_{k=n+1}^{+\infty}\frac{(-1)^k}{k(k+1)}.$$
+\item Cette dernière série vérifie, elle aussi, le critère spécial donc son reste est majoré en valeur absolue par son premier terme, \cad $\abs{R_n+R_{n+1}} \leq \frac{1}{(n+1)(n+2)}$. On a donc $R_n+R_{n+1}=O\of{\frac{1}{n^2}}$.
+
+Par ailleurs, $R_n-R_{n+1}=\frac{(-1)^{n+1}}{n+1}$. En additionnant ces deux égalités, il vient
+$$R_n=\frac{(-1)^{n+1}}{2(n+1)}+O\of{\frac{1}{n^2}} \quad \text{ donc } \quad R_n \sim \frac{(-1)^{n+1}}{2n}.$$
+\item La série $\sum\frac{(-1)^{n+1}}{2(n+1)}$ converge d'après le critère spécial, et une série de terme général $O\of{\frac{1}{n^2}}$ converge absolument. Ainsi, $\sum R_n$ est la somme de deux séries convergentes, donc elle converge.
+\end{enumerate}
+
+\begin{rem} Attention, l'équivalent ne suffit pas pour répondre à la question 4, car le terme général n'est pas de signe constant.\end{rem}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Calculs de sommes}
+
+\begin{corrige}{logarithme}
+Pour tout $n \geq 2$, on a
+$$\ln\of{1-\frac{1}{n^2}}=\ln\of{\frac{(n-1)(n+1)}{n^2}}=\ln\of{\frac{n+1}{n}}-\ln\of{\frac{n}{n-1}}$$
+et on reconnaît une somme télescopique. Pour tout $N \geq 2$, il vient donc
+$$\dsum{n=2}{N}\ln\of{1-\frac{1}{n^2}}=\ln\of{\frac{N+1}{N}}-\ln(2)$$
+qui tend vers $-\ln(2)$ lorsque $N$ tend vers $+\infty$. La série converge donc et $\sum_{n=2}^{+\infty}\ln\of{1-\frac{1}{n^2}}=-\ln(2)$.
+\end{corrige}
+
+\begin{corrige}{lndeux}
+Dans les deux cas, l'idée est d'intégrer une somme géométrique.
+\begin{enumerate}
+\item Pour $n \geq 1$ et $x \in [0;1]$, on a $\dsum{k=1}{n}(-x)^{k-1}=\frac{1-(-x)^n}{1+x}$. En intégrant sur $[0;1]$, il vient
+$$\dsum{k=1}{n}\frac{(-1)^{k-1}}{k}=\dint{0}{1}\frac{\dx}{1+x}-\dint{0}{1}\frac{(-x)^n}{1+x}\,\dx.$$
+Or $\abs{\dint{0}{1}\frac{(-x)^n}{1+x}\,\dx} \leq \dint{0}{1}x^n\,\dx=\frac{1}{n+1}$, qui tend vers $0$. La série converge donc et
+$$\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n}=\ln(2).$$
+\item On procède de même, en partant de $\dsum{k=0}{n}(-x^2)^k=\frac{1-(-x^2)^{n+1}}{1+x^2}$ :
+$$\dsum{k=0}{n}\frac{(-1)^k}{2k+1}=\dint{0}{1}\frac{\dx}{1+x^2}-\dint{0}{1}\frac{(-x^2)^{n+1}}{1+x^2}\,\dx.$$
+La dernière intégrale est majorée en valeur absolue par $\dint{0}{1}x^{2n+2}\,\dx=\frac{1}{2n+3}$, qui tend vers $0$. La série converge donc et
+$$\sum_{n=0}^{+\infty}\frac{(-1)^n}{2n+1}=\arctan(1)=\frac{\pi}{4}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{produitc}
+\begin{enumerate}
+\item La série géométrique $\sum\frac{1}{3^n}$ converge absolument, et sa somme est $\frac{1}{1-\frac{1}{3}}=\frac{3}{2}$. Son produit de Cauchy avec elle-même a pour terme général
+$$\dsum{k=0}{n}\frac{1}{3^k} \times \frac{1}{3^{n-k}}=\frac{n+1}{3^n}.$$
+On en déduit que $\sum\frac{n+1}{3^n}$ converge et que $\sum_{n=0}^{+\infty}\frac{n+1}{3^n}=\of{\frac{3}{2}}^2=\frac{9}{4}$.
+\item On écrit $u_n=\dsum{k=0}{n}\of{-\frac{1}{3}}^k \times \frac{1}{(n-k)!}$ et on reconnaît le terme général du produit de Cauchy des séries $\sum\of{-\frac{1}{3}}^n$ et $\sum\frac{1}{n!}$. Elles convergent absolument donc $\sum u_n$ converge et
+$$\sum_{n=0}^{+\infty}u_n=\frac{1}{1+\frac{1}{3}} \times \e=\frac{3\e}{4}.$$
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Familles sommables}
+
+\begin{corrige}{famgeo}
+On partage $\Z$ en trois parties, qui sont $\set{0}$, l'ensemble des entiers strictement positifs et celui des entiers strictement négatifs. On a $\abs{q}<1$ donc la série $\sum_{n \geq 1}\abs{q}^n$ converge. Il vient $\sum_{n \in \Z}\abs{q}^{\abs{n}}=1+2\sum_{n=1}^{+\infty}\abs{q}^n<+\infty$, ce qui prouve que la famille est sommable. Sa somme est
+$$\sum_{n \in \Z}q^{\abs{n}}=1+2\sum_{n=1}^{+\infty}q^n=1+\frac{2q}{1-q}=\frac{1+q}{1-q}.$$
+\end{corrige}
+
+\begin{corrige}{famrac}
+Pour tout $i \in I$, on a $\of{\sqrt{a_i}-\sqrt{b_i}}^2 \geq 0$ donc $0 \leq \sqrt{a_ib_i} \leq \frac{1}{2}(a_i+b_i)$. Or la famille $\of{\frac{1}{2}(a_i+b_i)}_{i \in I}$ est sommable, car c'est une combinaison linéaire de familles sommables. Par comparaison, $\of{\sqrt{a_ib_i}}_{i \in I}$ l'est donc aussi.
+\end{corrige}
+
+\begin{corrige}{famdouble}
+Soient $p,q \in \N$. On a $\abs{u_{p,q}} \leq \frac{2}{\e^{p+q}}=2\e^{-p}\e^{-q}$. Or la série géométrique $\sum\e^{-n}$ converge donc la famille $\of{\e^{-p}\e^{-q}}_{(p;q) \in \N^2}$ est sommable, comme produit de deux familles sommables. Par comparaison, $(u_{p,q})$ est sommable.
+\end{corrige}
+
+\begin{corrige}{doubleun}
+Tous les termes sont positifs donc on peut échanger l'ordre des sommes : ni l'existence, ni la valeur ne dépendent de l'ordre choisi. Il est ici plus simple de commencer par sommer sur $p$. En effet, pour $q \geq 1$ fixé, on a
+$$\frac{1}{(p+q^2)(p+q^2+1)}=\frac{1}{p+q^2}-\frac{1}{p+1+q^2}$$
+et, par télescopage, $\sum_{p=0}^{+\infty}\frac{1}{(p+q^2)(p+q^2+1)}=\frac{1}{q^2}$. Or la série $\sum\frac{1}{q^2}$ converge donc la famille est sommable et
+$$\sum_{p=0}^{+\infty}\,\sum_{q=1}^{+\infty}\frac{1}{(p+q^2)(p+q^2+1)}=\sum_{q=1}^{+\infty}\frac{1}{q^2}=\frac{\pi^2}{6}.$$
+\end{corrige}
+
+\begin{corrige}{doubledeux}
+Tous les termes sont positifs. À cause du facteur $p+q+1$, on a envie de regrouper les couples $(p;q)$ selon la valeur de $n=p+q$ :
+$$\sum_{p+q=n}\frac{1}{p!\,q!\,(p+q+1)}=\frac{1}{n+1}\dsum{p=0}{n}\frac{1}{p!\,(n-p)!}=\frac{1}{(n+1)\,n!}\dsum{p=0}{n}\binom{n}{p}=\frac{2^n}{(n+1)!}.$$
+Or la série $\sum\frac{2^n}{(n+1)!}$ converge donc, d'après le théorème de sommation par paquets, la famille est sommable et
+$$S=\sum_{n=0}^{+\infty}\frac{2^n}{(n+1)!}=\frac{1}{2}\sum_{n=0}^{+\infty}\frac{2^{n+1}}{(n+1)!}=\frac{1}{2}\sum_{m=1}^{+\infty}\frac{2^m}{m!}=\frac{\e^2-1}{2}.$$
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Dénombrabilité}
+
+\begin{corrige}{finies}
+Pour tout $n \in \N$, notons $F_n$ l'ensemble des parties de $\set{0;1;\dots;n}$. C'est un ensemble fini, à $2^{n+1}$ éléments. Or toute partie finie de $\N$ est incluse dans un ensemble de la forme $\set{0;\dots;n}$ donc l'ensemble des parties finies de $\N$ est $\bigcup_{n \in \N}F_n$.
+
+C'est donc une réunion dénombrable d'ensembles finis, et par conséquent un ensemble fini ou dénombrable. Il est infini, car il contient tous les singletons $\set{n}$, donc il est dénombrable.
+\end{corrige}
+
+\begin{corrige}{cantor}
+Supposons par l'absurde qu'il existe une bijection $\f : \N \longrightarrow \mathscr{P}(\N)$. On suit l'indication, en posant $E=\set{n \in \N ~|~ n \notin \f(n)}$. C'est une partie de $\N$ donc il existe $m \in \N$ tel que $\f(m)=E$. L'entier $m$ appartient-il à $E$ ?
+\begin{itemize}
+\item Si $m \in E$, alors $m \notin \f(m)$ par définition de $E$, \cad $m \notin E$, ce qui est absurde.
+\item Si $m \notin E$, alors $m \notin \f(m)$ donc $m \in E$ par définition de $E$, ce qui est tout aussi absurde.
+\end{itemize}
+Une telle bijection n'existe donc pas, et $\mathscr{P}(\N)$ n'est pas dénombrable.
+\end{corrige}
+
+\begin{corrige}{algebriques}
+On note $\mathscr{A}$ l'ensemble des nombres algébriques.
+
+\underline{L'ensemble $\Q[X]$ est dénombrable} : pour tout $n \in \N$, l'application $(a_0;\dots;a_n) \longmapsto a_0+a_1X+\dots+a_nX^n$ est une bijection de $\Q^{n+1}$ sur $\Q_n[X]$. Or $\Q^{n+1}$ est un produit fini d'ensembles dénombrables donc $\Q_n[X]$ est dénombrable. Ainsi, $\Q[X]=\bigcup_{n \in \N}\Q_n[X]$ est une réunion dénombrable d'ensembles dénombrables, donc il est dénombrable.
+
+\underline{Conclusion} : pour tout polynôme $P$ non nul, notons $Z(P)$ l'ensemble de ses racines réelles, qui est fini. On a $\mathscr{A}=\bigcup_{P \in \Q[X] \setminus \set{0}}Z(P)$ donc $\mathscr{A}$ est une réunion dénombrable d'ensembles finis, \cad un ensemble fini ou dénombrable. Or tout $r \in \Q$ est racine de $X-r$ donc $\mathscr{A}$ contient $\Q$, et par conséquent il est infini. On en conclut que $\mathscr{A}$ est dénombrable.
+\end{corrige}
+
+\begin{corrige}{decimales}
+\begin{enumerate}
+\item Remarquons d'abord qu'une suite décroissante d'entiers naturels est constante à partir d'un certain rang. Pour tout $N \in \N^*$, on note $E_N$ l'ensemble des réels de $E$ ayant une écriture décroissante dont les décimales sont constantes à partir du rang $N$. Un tel réel est déterminé par $a_1,\dots,a_N$ donc $E_N$ a au plus $10^N$ éléments.
+
+Ainsi, $E=\bigcup_{N \in \N^*}E_N$ est une réunion dénombrable d'ensembles finis, donc un ensemble fini ou dénombrable. Or il contient les nombres $0{,}1$ ; $0{,}11$ ; $0{,}111$, etc. donc il est infini, et par conséquent dénombrable.
+\item La réponse est non. En effet, les nombres de la liste précédente sont une infinité d'éléments de $E$ supérieurs ou égaux à $0{,}1$. La somme de $n$ d'entre eux est supérieure ou égale à $\frac{n}{10}$ donc les sommes finies ne sont pas majorées, et la famille n'est pas sommable.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{echange}
+Supposons par l'absurde qu'il existe une telle fonction $f$. L'idée est de comparer la taille des ensembles. Notons $I=\R \setminus \Q$ l'ensemble des irrationnels.
+
+L'ensemble $\Q$ est dénombrable donc $f(\Q)$ est fini ou dénombrable. De plus, $f(I)$ est inclus dans $\Q$ donc il est lui aussi fini ou dénombrable. Ainsi, $f(\R)=f(\Q) \cup f(I)$ est fini ou dénombrable.
+
+Or $f$ est continue donc $f(\R)$ est un intervalle, et un intervalle qui contient au moins deux points n'est pas dénombrable. On en déduit que $f(\R)$ est réduit à un point, \cad que $f$ est constante, ce qui est absurde car $f(0)$ est irrationnel alors que $f(\sqrt{2})$ est rationnel. Une telle fonction n'existe donc pas.
+\end{corrige}
+
+\end{document}

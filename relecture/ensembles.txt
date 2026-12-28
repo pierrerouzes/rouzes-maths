@@ -1,0 +1,246 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Ensembles et applications}}\\[0.4em]
+{\large MPSI}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Ensembles et parties}
+
+\begin{exo}{partiesparties}{Parties de l'ensemble des parties}{\etoile}
+Écrire en extension $\mathcal{P}\of{\mathcal{P}(\emptyset)}$ et $\mathcal{P}\of{\mathcal{P}(\set{0})}$.
+\end{exo}
+
+\begin{exo}{partiesunion}{Parties d'une intersection, d'une union}{\etoile}
+Soient $A$ et $B$ deux parties d'un ensemble $E$. Comparer (pour l'inclusion) :
+\begin{enumerate}
+\item $\mathcal{P}(A \cap B)$ et $\mathcal{P}(A) \cap \mathcal{P}(B)$
+\item $\mathcal{P}(A \cup B)$ et $\mathcal{P}(A) \cup \mathcal{P}(B)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{unionsinter}{Unions et intersections d'intervalles}{\etoiles}
+Donner une expression plus simple des ensembles suivants :
+
+\smallskip
+\begin{minipage}[t]{0.4\textwidth}
+\begin{enumerate}
+\item $E_1= \bigcap_{n \in \N^*} \left] -\frac{1}{n} ; \frac{1}{n }\right[$
+\item $E_2= \bigcup_{a \in ]0;1[} [-a;a]$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.6\textwidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $E_3= \bigcap_{p \in \N^*} \of{\bigcup_{n \in \N^*}\left]\frac{1}{2^p};n+1\right[}$
+\item $E_4= \bigcup_{p \in \N^*} \of{\bigcap_{n \in \N^*}\left]\frac{1}{2^p};n+1\right[}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{ordrefonctions}{Une relation d'ordre sur les fonctions}{\etoiless}
+Soit $J$ une partie non vide de $\R$. On note $\mathcal{F}(\R;J)$ l'ensemble des fonctions de $\R$ dans $J$. Pour $f, g \in \mathcal{F}(\R;J)$, on pose
+$$f \preccurlyeq g \Longleftrightarrow \forall x \in \R, ~ f(x) \leq g(x).$$
+\begin{enumerate}
+\item Montrer que $\preccurlyeq$ est une relation d'ordre sur $\mathcal{F}(\R;J)$.
+\item Donner une condition nécessaire et suffisante sur $J$ pour que cet ordre soit total.
+\item Donner une condition nécessaire et suffisante sur $J$ pour que $\mathcal{F}(\R;J)$ admette un plus grand élément.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Injections, surjections, bijections}
+
+\begin{exo}{sanspointfixe}{Une bijection sans point fixe}{\etoile}
+Donner un exemple de bijection de $\N$ dans $\N$ n'ayant aucun point fixe.
+\end{exo}
+
+\begin{exo}{composees}{Composées}{\etoile}
+Soient $E, F, G$ des ensembles, $f : E \longrightarrow F$ et $g : F \longrightarrow G$ deux applications.
+\begin{enumerate}
+\item Montrer que si $g \circ f$ est injective, alors $f$ est injective.
+\item Montrer que si $g \circ f$ est surjective, alors $g$ est surjective.
+\item Montrer que $g \circ f$ peut être bijective sans que ni $f$ ni $g$ ne le soient.
+\item Peut-on avoir $g \circ f$ injective et $g$ non injective ? $g \circ f$ surjective et $f$ non surjective ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{indicatrice}{Fonctions indicatrices}{\etoiles}
+Soit $E$ un ensemble. À toute partie $A$ de $E$, on associe sa fonction indicatrice $\chi_A : E \longrightarrow \set{0;1}$, définie par $\chi_A(x)=1$ si $x \in A$ et $\chi_A(x)=0$ si $x \notin A$. Démontrer que l'application $A \longmapsto \chi_A$ est une bijection de $\mathcal{P}(E)$ dans $\mathcal{F}(E;\set{0;1})$.
+\end{exo}
+
+\begin{exo}{imagesegment}{Image d'un segment}{\etoiles}
+Soient $f : \R_+ \longrightarrow \R_+$ et $F : \R_+ \longrightarrow \mathcal{P}(\R_+)$ définie par $F(x)=f([0;x])$. Montrer que si $f$ est injective, alors $F$ est injective.
+\end{exo}
+
+\begin{exo}{cantor}{Théorème de Cantor}{\etoiless}
+Soit $E$ un ensemble.
+\begin{enumerate}
+\item Montrer qu'il existe une injection de $E$ dans $\mathcal{P}(E)$.
+\item Soit $f : E \longrightarrow \mathcal{P}(E)$. En considérant $A= \set{x \in E ~ \vert ~ x \notin f(x)}$, montrer que $f$ n'est pas surjective. Conclure.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Images directes, images réciproques}
+
+\begin{exo}{imagesdirectes}{Trois relations}{\etoiles}
+Soient $f : E \longrightarrow F$, $A \subset E$ et $B \subset F$. Montrer que :
+\begin{enumerate}
+\item $A \subset f^{-1}(f(A))$
+\item $f\of{A \cap f^{-1}(B)}=f(A) \cap B$
+\item $f\of{f^{-1}(B)}=B \cap f(E)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{caracterisations}{Caractérisations de l'injectivité et de la surjectivité}{\etoiless}
+Soit $f : E \longrightarrow F$. Démontrer les équivalences suivantes :
+\begin{enumerate}
+\item $f$ est injective $\Longleftrightarrow \forall X \in \mathcal{P}(E), ~ f^{-1}(f(X))=X$
+\item $f$ est injective $\Longleftrightarrow \forall (X;Y) \in \mathcal{P}(E)^2, ~ f(X \cap Y)=f(X) \cap f(Y)$
+\item $f$ est surjective $\Longleftrightarrow \forall Y \in \mathcal{P}(F), ~ f(f^{-1}(Y))=Y$
+\end{enumerate}
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Ensembles et parties}
+
+\begin{corrige}{partiesparties}
+On a $\mathcal{P}(\emptyset)=\set{\emptyset}$, qui possède un élément (il n'est donc pas vide !), d'où $\mathcal{P}\of{\mathcal{P}(\emptyset)}=\set{\emptyset;\set{\emptyset}}$.
+
+De la même façon, $\mathcal{P}(\set{0})=\set{\emptyset;\set{0}}$ possède deux éléments. Il a donc quatre parties et
+$$\mathcal{P}\of{\mathcal{P}(\set{0})}=\big\{\emptyset ~ ; ~ \set{\emptyset} ~ ; ~ \set{\set{0}} ~ ; ~ \set{\emptyset;\set{0}}\big\}.$$
+\end{corrige}
+
+\begin{corrige}{partiesunion}
+\begin{enumerate}
+\item Soit $X$ une partie de $E$. On a $X \subset A \cap B$ si, et seulement si $X \subset A$ et $X \subset B$, ce qui signifie exactement que $\mathcal{P}(A \cap B)=\mathcal{P}(A) \cap \mathcal{P}(B)$.
+\item Si $X \subset A$ ou $X \subset B$, alors $X \subset A \cup B$. Ainsi, $\mathcal{P}(A) \cup \mathcal{P}(B) \subset \mathcal{P}(A \cup B)$.
+
+En revanche, l'inclusion réciproque est fausse en général. Par exemple, si $A=\set{0}$ et $B=\set{1}$, alors $\set{0;1}$ est une partie de $A \cup B$ qui n'est incluse ni dans $A$ ni dans $B$.
+
+On peut même préciser le cas d'égalité : il y a égalité si, et seulement si $A \subset B$ ou $B \subset A$. En effet, s'il y a égalité, on a $A \cup B \in \mathcal{P}(A \cup B)=\mathcal{P}(A) \cup \mathcal{P}(B)$ donc $A \cup B \subset A$ ou $A \cup B \subset B$, \cad $B \subset A$ ou $A \subset B$. Réciproquement, si $A \subset B$, les deux ensembles sont égaux à $\mathcal{P}(B)$, et de même en échangeant $A$ et $B$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{unionsinter}
+\begin{enumerate}
+\item Montrons que $E_1=\set{0}$. Il est clair que $0$ appartient à tous ces intervalles. Soit à présent $x \neq 0$, alors il existe $n \in \N^*$ tel que $\frac{1}{n} \leq \abs{x}$, donc $x \notin \left] -\frac{1}{n} ; \frac{1}{n }\right[$ et $x \notin E_1$.
+\item Montrons que $E_2=\left]-1;1\right[$. Pour tout $a \in ]0;1[$, on a $[-a;a] \subset \left]-1;1\right[$ d'où une première inclusion. Réciproquement, soit $x$ tel que $\abs{x}<1$. Le milieu $a=\frac{1+\abs{x}}{2}$ de $\abs{x}$ et $1$ appartient à $]0;1[$ et vérifie $\abs{x} \leq a$, donc $x \in [-a;a]$.
+\item Soit $p \in \N^*$ fixé. On a $\bigcup_{n \in \N^*}\left]\frac{1}{2^p};n+1\right[=\left]\frac{1}{2^p};+\infty\right[$. Il reste à prendre l'intersection de ces intervalles : le plus grand des nombres $\frac{1}{2^p}$ est $\frac{1}{2}$, obtenu pour $p=1$, donc $E_3=\left]\frac{1}{2};+\infty\right[$.
+\item Là encore, on fixe $p \in \N^*$. Le plus petit des nombres $n+1$ est $2$ donc $\bigcap_{n \in \N^*}\left]\frac{1}{2^p};n+1\right[=\left]\frac{1}{2^p};2\right[$. Or $\frac{1}{2^p}$ tend vers $0$ lorsque $p$ tend vers $+\infty$, donc la réunion de ces intervalles est $E_4=\left]0;2\right[$.
+\end{enumerate}
+
+\begin{rem}
+On constate que $E_3 \neq E_4$ : on ne peut donc pas échanger une union et une intersection.
+\end{rem}
+\end{corrige}
+
+\begin{corrige}{ordrefonctions}
+\begin{enumerate}
+\item Soient $f,g,h \in \mathcal{F}(\R;J)$.
+
+\underline{Réflexivité} : pour tout $x \in \R$, $f(x) \leq f(x)$ donc $f \preccurlyeq f$.
+
+\underline{Antisymétrie} : si $f \preccurlyeq g$ et $g \preccurlyeq f$, alors pour tout $x \in \R$ on a $f(x) \leq g(x)$ et $g(x) \leq f(x)$ d'où $f(x)=g(x)$, et donc $f=g$.
+
+\underline{Transitivité} : si $f \preccurlyeq g$ et $g \preccurlyeq h$, alors pour tout $x \in \R$ on a $f(x) \leq g(x) \leq h(x)$ donc $f \preccurlyeq h$.
+\item Montrons que l'ordre est total si, et seulement si $J$ est un singleton.
+
+$\retour$ Si $J$ est un singleton, alors $\mathcal{F}(\R;J)$ ne contient qu'une seule fonction et l'ordre est évidemment total.
+
+$\aller$ On raisonne par contraposée. Si $J$ n'est pas un singleton, il existe $a,b \in J$ tels que $a<b$. Il suffit de construire deux fonctions qui se croisent : posons $f(0)=a$, $g(0)=b$ et, pour tout $x \neq 0$, $f(x)=b$ et $g(x)=a$. Alors $f(0)<g(0)$ et $f(1)>g(1)$ donc on n'a ni $f \preccurlyeq g$ ni $g \preccurlyeq f$, et l'ordre n'est pas total.
+\item Montrons que $\mathcal{F}(\R;J)$ admet un plus grand élément si, et seulement si $J$ en admet un.
+
+$\retour$ Si $J$ admet un plus grand élément $M$, alors la fonction constante égale à $M$ est clairement le plus grand élément de $\mathcal{F}(\R;J)$.
+
+$\aller$ Soit $g$ le plus grand élément de $\mathcal{F}(\R;J)$ et soit $y \in J$. La fonction constante égale à $y$ appartient à $\mathcal{F}(\R;J)$ donc elle est inférieure à $g$, et en particulier $y \leq g(0)$. Or $g(0) \in J$, donc c'est le plus grand élément de $J$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Injections, surjections, bijections}
+
+\begin{corrige}{sanspointfixe}
+Il suffit d'échanger chaque entier pair avec l'entier impair qui le suit. Pour tout $k \in \N$, on pose donc $f(2k)=2k+1$ et $f(2k+1)=2k$. On a $f \circ f=\mathrm{Id}_{\N}$ donc $f$ est bijective (et elle est sa propre réciproque). Par ailleurs, pour tout $n \in \N$, $f(n)=n \pm 1 \neq n$ donc $f$ n'a aucun point fixe.
+\end{corrige}
+
+\begin{corrige}{composees}
+\begin{enumerate}
+\item Supposons $g \circ f$ injective et soient $x,x' \in E$ tels que $f(x)=f(x')$. En appliquant $g$, il vient $g(f(x))=g(f(x'))$ d'où $x=x'$ par injectivité de $g \circ f$. Ainsi, $f$ est injective.
+\item Supposons $g \circ f$ surjective et soit $z \in G$. Il existe $x \in E$ tel que $g(f(x))=z$. Posons $y=f(x) \in F$, alors $g(y)=z$ et on a trouvé un antécédent de $z$ par $g$, qui est donc surjective.
+\item On peut prendre $E=F=G=\N$, $f(n)=n+1$ pour tout $n \in \N$, et $g$ définie par $g(0)=0$ et $g(n)=n-1$ pour $n \geq 1$. Pour tout $n \in \N$, on a $g(f(n))=n$ donc $g \circ f=\mathrm{Id}_{\N}$ est bijective. Pourtant, $f$ n'est pas surjective car $0$ n'a pas d'antécédent, et $g$ n'est pas injective car $g(0)=g(1)=0$.
+\item La réponse est oui dans les deux cas, et l'exemple de la question précédente convient.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{indicatrice}
+\underline{Injectivité} : soient $A,B \in \mathcal{P}(E)$ telles que $\chi_A=\chi_B$. Pour tout $x \in E$, on a
+$$x \in A \Longleftrightarrow \chi_A(x)=1 \Longleftrightarrow \chi_B(x)=1 \Longleftrightarrow x \in B$$
+d'où $A=B$.
+
+\underline{Surjectivité} : soit $\f : E \longrightarrow \set{0;1}$. On cherche une partie $A$ dont $\f$ est la fonction indicatrice, et il n'y a guère le choix : posons $A=\set{x \in E ~ \vert ~ \f(x)=1}$. Si $x \in A$, alors $\chi_A(x)=1=\f(x)$. Si $x \notin A$, alors $\f(x) \neq 1$ donc $\f(x)=0=\chi_A(x)$. On a bien $\f=\chi_A$.
+
+Ainsi, l'application $A \longmapsto \chi_A$ est bijective.
+
+\begin{rem}
+Si $E$ est un ensemble fini à $n$ éléments, il y a $2^n$ fonctions de $E$ dans $\set{0;1}$ et on retrouve que $\mathcal{P}(E)$ possède $2^n$ éléments.
+\end{rem}
+\end{corrige}
+
+\begin{corrige}{imagesegment}
+Soient $x,y \in \R_+$ tels que $x \neq y$, et montrons que $F(x) \neq F(y)$. Quitte à les échanger, on peut supposer $x<y$.
+
+On a $f(y) \in f([0;y])=F(y)$. Supposons par l'absurde que $f(y) \in F(x)$, alors il existe $t \in [0;x]$ tel que $f(y)=f(t)$. Or $f$ est injective donc $y=t \leq x$, ce qui est absurde. Ainsi $f(y) \notin F(x)$, d'où $F(x) \neq F(y)$ et l'application $F$ est injective.
+\end{corrige}
+
+\begin{corrige}{cantor}
+\begin{enumerate}
+\item L'application $x \longmapsto \set{x}$ convient : en effet, si $\set{x}=\set{y}$ alors $x=y$.
+\item Supposons par l'absurde que $f$ est surjective. On a $A \in \mathcal{P}(E)$ donc il existe $a \in E$ tel que $f(a)=A$. Demandons-nous alors si $a$ appartient à $A$.
+	\begin{itemize}
+	\item Si $a \in A$, alors $a \notin f(a)$ par définition de $A$. Or $f(a)=A$ donc $a \notin A$, ce qui est absurde.
+	\item Si $a \notin A$, \cad $a \notin f(a)$, alors $a \in A$ par définition de $A$, ce qui est également absurde.
+	\end{itemize}
+Ainsi, $f$ n'est pas surjective. On en conclut qu'il n'existe pas de bijection de $E$ dans $\mathcal{P}(E)$, alors qu'il existe une injection : en un certain sens, $\mathcal{P}(E)$ est toujours \og plus gros \fg{} que $E$, même si $E$ est infini.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Images directes, images réciproques}
+
+\begin{corrige}{imagesdirectes}
+\begin{enumerate}
+\item Soit $x \in A$. On a $f(x) \in f(A)$, ce qui signifie par définition que $x \in f^{-1}(f(A))$.
+\item On procède par double inclusion. Soit $y \in f\of{A \cap f^{-1}(B)}$, alors il existe $x \in A \cap f^{-1}(B)$ tel que $y=f(x)$. D'une part $x \in A$ donc $y \in f(A)$, et d'autre part $x \in f^{-1}(B)$ donc $y=f(x) \in B$. On a bien $y \in f(A) \cap B$.
+
+Réciproquement, soit $y \in f(A) \cap B$. Il existe $x \in A$ tel que $y=f(x)$. Or $f(x)=y \in B$ donc $x \in f^{-1}(B)$. Ainsi $x \in A \cap f^{-1}(B)$, d'où $y \in f\of{A \cap f^{-1}(B)}$.
+\item Il suffit d'appliquer la question 2 avec $A=E$, puisque $E \cap f^{-1}(B)=f^{-1}(B)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{caracterisations}
+\begin{enumerate}
+\item $\aller$ Supposons $f$ injective et soit $X \subset E$. On sait que l'inclusion $X \subset f^{-1}(f(X))$ est toujours vraie (exercice \ref{exo:imagesdirectes}). Soit donc $x \in f^{-1}(f(X))$. Alors $f(x) \in f(X)$ et il existe $x' \in X$ tel que $f(x)=f(x')$. Par injectivité, $x=x' \in X$ d'où l'égalité.
+
+$\retour$ Supposons que $f^{-1}(f(X))=X$ pour toute partie $X$ de $E$, et soient $x,x' \in E$ tels que $f(x)=f(x')$. En prenant $X=\set{x}$, on a $f(x') \in f(\set{x})$ donc $x' \in f^{-1}(f(\set{x}))=\set{x}$. Ainsi $x'=x$, et $f$ est injective.
+\item $\aller$ Supposons $f$ injective et soient $X,Y$ deux parties de $E$. Là encore, l'inclusion $f(X \cap Y) \subset f(X) \cap f(Y)$ est toujours vraie. Soit $y \in f(X) \cap f(Y)$, alors il existe $x \in X$ et $x' \in Y$ tels que $y=f(x)=f(x')$. Or $f$ est injective donc $x=x' \in X \cap Y$, et $y \in f(X \cap Y)$.
+
+$\retour$ On suppose la propriété vraie et on considère $x,x' \in E$ tels que $x \neq x'$. Avec $X=\set{x}$ et $Y=\set{x'}$, il vient $\set{f(x)} \cap \set{f(x')}=f(\emptyset)=\emptyset$ donc $f(x) \neq f(x')$, ce qui prouve que $f$ est injective.
+\item D'après l'exercice \ref{exo:imagesdirectes}, on a $f(f^{-1}(Y))=Y \cap f(E)$ pour toute partie $Y$ de $F$.
+
+$\aller$ Si $f$ est surjective, alors $f(E)=F$ et donc $f(f^{-1}(Y))=Y \cap F=Y$.
+
+$\retour$ Si la propriété est vraie, on l'applique à $Y=F$ : on obtient $F=F \cap f(E)=f(E)$ donc $f$ est surjective.
+\end{enumerate}
+\end{corrige}
+
+\end{document}

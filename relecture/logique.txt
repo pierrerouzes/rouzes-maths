@@ -1,0 +1,251 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Logique et raisonnement}}\\[0.4em]
+{\large MPSI}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Quantificateurs}
+
+\begin{exo}{quantif}{Écrire avec des quantificateurs}{\etoile}
+Soient $I$ un intervalle non vide de $\R$ et $f: I \longrightarrow \R$. Exprimer à l'aide de quantificateurs les propositions suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}
+\item La fonction $f$ s'annule sur $I$.
+\item La fonction $f$ est la fonction nulle.
+\item La fonction $f$ est constante.
+\item La fonction $f$ n'est pas constante.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}\setcounter{enumi}{4}
+\item $f$ ne prend jamais deux fois la même valeur.
+\item $f$ admet un minimum sur $I$.
+\item $f$ prend des valeurs arbitrairement grandes.
+\item $f$ s'annule exactement une fois sur $I$.
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{negation}{Nier une proposition}{\etoile}
+Soient $I$ un intervalle non vide de $\R$ et $f: I \longrightarrow \R$. Exprimer les négations des propositions suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.42\textwidth}
+\begin{enumerate}
+\item $\forall x \in I, ~ f(x) \neq 0$
+\item $\forall y \in \R, ~ \exists x \in I, ~ f(x)=y$
+\item $\exists M \in \R, ~ \forall x \in I, ~ \abs{f(x)}\leq M$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.58\textwidth}
+\begin{enumerate}\setcounter{enumi}{3}
+\item $\forall (x;y) \in I^2, ~ x \leq y\Longrightarrow f(x) \leq f(y)$
+\item $\forall (x;y) \in I^2, ~ f(x)=f(y) \Longrightarrow x=y$
+\item $\forall x \in I, ~ f(x)>0 \Longrightarrow x \leq 0$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{quantifneg}{Écrire puis nier}{\etoile}
+Soit $f: \R \longrightarrow \R$. Exprimer à l'aide de quantificateurs les propositions suivantes, puis donner leur négation.
+\begin{enumerate}
+\item L'équation $f(x)=0$ possède au moins une solution.
+\item L'équation $f(x)=0$ possède exactement une solution.
+\item La courbe représentative de $f$ coupe la droite d'équation $y=x$.
+\item $f$ est croissante sur $\R$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Raisonnements}
+
+\begin{exo}{racinedeux}{Irrationalité de $\sqrt{2}$}{\etoile}
+\begin{enumerate}
+\item Soit $n \in \N$. Montrer que si $n^2$ est pair, alors $n$ est pair.
+\item En déduire que $\sqrt{2}$ est irrationnel.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{racinessomme}{Le nombre $\sqrt{2}+\sqrt{3}$}{\etoiles}
+\begin{enumerate}
+\item Montrer que $\sqrt{2}+\sqrt{3}$ est irrationnel. On pourra utiliser l'irrationalité de $\sqrt{2}$.
+\item Montrer que $\sqrt{2}+\sqrt{3}$ est algébrique, c'est-à-dire racine d'un polynôme non nul à coefficients entiers.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{pairimpair}{Partie paire et partie impaire}{\etoiles}
+Montrer que toute fonction $f : \R \longrightarrow \R$ s'écrit de manière unique comme la somme d'une fonction paire et d'une fonction impaire. Préciser cette décomposition pour $f : x \longmapsto \frac{x+1}{x^2+x+1}$.
+\end{exo}
+
+\begin{exo}{prodsomme}{Une inégalité par récurrence}{\etoiles}
+Soit $(u_n)_{n \in \N^*}$ une suite à valeurs dans $[0;1]$. Montrer que pour tout $n \in \N^*$, $\dprod{k=1}{n} \of{1-u_k} \geq 1- \dsum{k=1}{n} u_k$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Nombres entiers et partie entière}
+
+On note $E(x)$ la partie entière du réel $x$.
+
+\begin{exo}{entiere}{Propriétés de la partie entière}{\etoiles}
+\begin{enumerate}
+\item Soit $x \in \R$. Exprimer $E(-x)$ en fonction de $E(x)$.
+\item Soient $x, y \in \R$. Comparer $E(x)+E(y)$ et $E(x+y)$.
+\item Soient $x \in \R$ et $n \in \N^*$.
+	\begin{enumerate}
+	\item Comparer $E(nx)$ et $n E(x)$.
+	\item Montrer que $E \of{\frac{E(nx)}{n}}=E(x)$.
+	\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{conjugue}{Puissances de $2+\sqrt{3}$}{\etoiles}
+Soit $n \in \N$. Montrer que $(2+\sqrt{3})^n+(2-\sqrt{3})^n$ est un entier naturel pair. En déduire que la partie entière de $(2+\sqrt{3})^n$ est un entier impair.
+\end{exo}
+
+\begin{exo}{racinecubique}{Un entier caché}{\etoiless}
+Montrer que $\sqrt[3]{45+29\sqrt{2}}+\sqrt[3]{45-29\sqrt{2}}$ est un entier.
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Quantificateurs}
+
+\begin{corrige}{quantif}
+\begin{enumerate}
+\item $\exists x \in I, ~ f(x)=0$.
+\item $\forall x \in I, ~ f(x)=0$.
+\item $\exists c \in \R, ~ \forall x \in I, ~ f(x)=c$. L'ordre des quantificateurs est important : la constante $c$ est la même pour tous les $x$. On peut aussi écrire $\forall (x;y) \in I^2, ~ f(x)=f(y)$.
+\item C'est la négation de la précédente : $\exists (x;y) \in I^2, ~ f(x) \neq f(y)$.
+\item $\forall (x;y) \in I^2, ~ x \neq y \Longrightarrow f(x) \neq f(y)$. Autrement dit, la fonction $f$ est injective.
+\item $\exists a \in I, ~ \forall x \in I, ~ f(x) \geq f(a)$.
+\item $\forall M \in \R, ~ \exists x \in I, ~ f(x) \geq M$ (la fonction $f$ n'est pas majorée).
+\item $\exists x \in I, ~ \of{f(x)=0 \text{ et } \of{\forall y \in I, ~ f(y)=0 \Longrightarrow y=x}}$, ce que l'on abrège souvent en $\exists ! \, x \in I, ~ f(x)=0$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{negation}
+Rappelons que pour nier une proposition, on échange les quantificateurs $\forall$ et $\exists$, et que la négation de $P \Longrightarrow Q$ est \og $P$ et non $Q$ \fg{} (ce n'est donc pas une implication !).
+\begin{enumerate}
+\item $\exists x \in I, ~ f(x)=0$.
+\item $\exists y \in \R, ~ \forall x \in I, ~ f(x) \neq y$.
+\item $\forall M \in \R, ~ \exists x \in I, ~ \abs{f(x)}>M$.
+\item $\exists (x;y) \in I^2, ~ x \leq y \text{ et } f(x)>f(y)$.
+\item $\exists (x;y) \in I^2, ~ f(x)=f(y) \text{ et } x \neq y$.
+\item $\exists x \in I, ~ f(x)>0 \text{ et } x>0$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{quantifneg}
+\begin{enumerate}
+\item La proposition s'écrit $\exists x \in \R, ~ f(x)=0$ et sa négation $\forall x \in \R, ~ f(x) \neq 0$.
+\item La proposition s'écrit $\exists x \in \R, ~ \of{f(x)=0 \text{ et } \of{\forall y \in \R, ~ f(y)=0 \Longrightarrow y=x}}$.
+
+Sa négation est donc $\forall x \in \R, ~ \of{f(x) \neq 0 \text{ ou } \of{\exists y \in \R, ~ f(y)=0 \text{ et } y \neq x}}$. Concrètement, cela signifie que l'équation n'a aucune solution ou bien qu'elle en a au moins deux.
+\item Un point de la courbe a pour coordonnées $(x;f(x))$ donc la proposition s'écrit $\exists x \in \R, ~ f(x)=x$, et sa négation $\forall x \in \R, ~ f(x) \neq x$.
+\item La proposition s'écrit $\forall (x;y) \in \R^2, ~ x \leq y \Longrightarrow f(x) \leq f(y)$ et sa négation $\exists (x;y) \in \R^2, ~ x \leq y \text{ et } f(x)>f(y)$.
+\end{enumerate}
+
+\begin{rem}
+Attention, la négation de \og $f$ est croissante \fg{} n'est pas \og $f$ est décroissante \fg{} : par exemple, la fonction $x \longmapsto x^2$ n'est ni croissante ni décroissante sur $\R$.
+\end{rem}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Raisonnements}
+
+\begin{corrige}{racinedeux}
+\begin{enumerate}
+\item On raisonne par contraposée. Supposons que $n$ est impair, alors il existe $k \in \N$ tel que $n=2k+1$ et on a $n^2=4k^2+4k+1=2(2k^2+2k)+1$, qui est impair. Par contraposée, si $n^2$ est pair, alors $n$ est pair.
+\item Supposons par l'absurde que $\sqrt{2}$ est rationnel. On peut alors écrire $\sqrt{2}=\frac{p}{q}$ avec $p,q \in \N^*$ et $\frac{p}{q}$ irréductible. En élevant au carré, il vient $p^2=2q^2$ donc $p^2$ est pair, et $p$ aussi d'après la question précédente.
+
+Écrivons $p=2p'$ avec $p' \in \N^*$. On a alors $4p'^2=2q^2$, soit $q^2=2p'^2$, donc $q^2$ est pair et par suite $q$ aussi. Ainsi, $2$ divise à la fois $p$ et $q$, ce qui est absurde car la fraction est irréductible. On en conclut que $\sqrt{2}$ est irrationnel.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{racinessomme}
+Notons $r=\sqrt{2}+\sqrt{3}$.
+\begin{enumerate}
+\item Supposons par l'absurde que $r \in \Q$. L'idée est d'isoler $\sqrt{3}$ pour le faire disparaître en élevant au carré : on a $\sqrt{3}=r-\sqrt{2}$ donc $3=r^2-2r\sqrt{2}+2$. Or $r>0$ d'où $\sqrt{2}=\frac{r^2-1}{2r}$, qui est un rationnel. Ceci est absurde puisque $\sqrt{2}$ est irrationnel, donc $r$ est irrationnel.
+\item On élève deux fois au carré : $r^2=5+2\sqrt{6}$ donc $(r^2-5)^2=24$, \cad $r^4-10r^2+1=0$. Ainsi, $r$ est racine de $X^4-10X^2+1$, qui est un polynôme non nul à coefficients entiers, ce qui prouve que $r$ est algébrique.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{pairimpair}
+On procède par analyse-synthèse.
+
+\underline{Analyse} : supposons que $f=g+h$ avec $g$ paire et $h$ impaire. Pour tout $x \in \R$, on a $f(x)=g(x)+h(x)$ et $f(-x)=g(x)-h(x)$ d'où, par somme et différence,
+$$g(x)=\frac{f(x)+f(-x)}{2} \qquad \text{et} \qquad h(x)=\frac{f(x)-f(-x)}{2}.$$
+Les fonctions $g$ et $h$ sont donc entièrement déterminées par $f$, ce qui prouve l'unicité.
+
+\underline{Synthèse} : définissons $g$ et $h$ par les formules ci-dessus. On vérifie immédiatement que pour tout $x \in \R$, $g(-x)=g(x)$, $h(-x)=-h(x)$ et $g(x)+h(x)=f(x)$, d'où l'existence.
+
+\underline{Exemple} : le trinôme $x^2+x+1$ a un discriminant strictement négatif donc $f$ est bien définie sur $\R$, et $f(-x)=\frac{1-x}{x^2-x+1}$. On réduit au même dénominateur en remarquant que $(x^2+x+1)(x^2-x+1)=x^4+x^2+1$. Par ailleurs, $(x+1)(x^2-x+1)=x^3+1$ et $(1-x)(x^2+x+1)=1-x^3$ donc finalement
+$$g(x)=\frac{1}{x^4+x^2+1} \qquad \text{et} \qquad h(x)=\frac{x^3}{x^4+x^2+1}.$$
+\end{corrige}
+
+\begin{corrige}{prodsomme}
+Montrons cette inégalité par récurrence.
+
+\underline{Initialisation} : pour $n=1$, les deux membres sont égaux à $1-u_1$ et le résultat est donc vérifié.
+
+\underline{Hérédité} : soit $n \in \N^*$ fixé. Supposons que $\dprod{k=1}{n} \of{1-u_k} \geq 1- \dsum{k=1}{n} u_k$. On a $u_{n+1} \in [0;1]$ donc $1-u_{n+1} \geq 0$ et on peut multiplier les deux membres par $1-u_{n+1}$ sans changer le sens de l'inégalité :
+$$\dprod{k=1}{n+1} \of{1-u_k} \geq \of{1- \dsum{k=1}{n} u_k}(1-u_{n+1})=1-\dsum{k=1}{n+1}u_k+\underbrace{u_{n+1}\dsum{k=1}{n}u_k}_{\geq 0} \geq 1-\dsum{k=1}{n+1}u_k.$$
+La propriété est donc vraie au rang $n+1$.
+
+\underline{Conclusion} : par récurrence, l'inégalité est vraie pour tout $n \in \N^*$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Nombres entiers et partie entière}
+
+\begin{corrige}{entiere}
+Dans tout l'exercice, on utilise le fait que $E(x)$ est l'unique entier $p$ tel que $p \leq x<p+1$. En particulier, $E(x)$ est le plus grand entier inférieur ou égal à $x$.
+\begin{enumerate}
+\item Si $x \in \Z$, on a tout simplement $E(-x)=-x=-E(x)$.
+
+Si $x \notin \Z$, alors $E(x)<x<E(x)+1$ et, en multipliant par $-1$, il vient $-E(x)-1<-x<-E(x)$. On a donc $E(-x)=-E(x)-1$.
+\item En additionnant les encadrements $E(x) \leq x<E(x)+1$ et $E(y) \leq y<E(y)+1$, on obtient
+$$E(x)+E(y) \leq x+y<E(x)+E(y)+2.$$
+Or $E(x)+E(y)$ est un entier inférieur ou égal à $x+y$, donc il est inférieur ou égal à $E(x+y)$. Par ailleurs, $E(x+y) \leq x+y<E(x)+E(y)+2$ et tous ces nombres (sauf $x+y$) sont des entiers, d'où
+$$E(x)+E(y) \leq E(x+y) \leq E(x)+E(y)+1.$$
+On ne peut pas faire mieux : on a égalité à gauche pour $x=y=0$ et à droite pour $x=y=0{,}5$.
+\item
+	\begin{enumerate}
+	\item On sait que $E(x) \leq x$ donc $nE(x) \leq nx$. Or $nE(x)$ est un entier, d'où $nE(x) \leq E(nx)$.
+	\item D'après la question précédente, on a $nE(x) \leq E(nx) \leq nx$ et, en divisant par $n>0$,
+	$$E(x) \leq \frac{E(nx)}{n} \leq x<E(x)+1$$
+	ce qui signifie exactement que $E \of{\frac{E(nx)}{n}}=E(x)$.
+	\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{conjugue}
+Posons $a=2+\sqrt{3}$, $b=2-\sqrt{3}$ et, pour tout $n \in \N$, $u_n=a^n+b^n$. On remarque que $a+b=4$ et $ab=1$, ce qui permet d'obtenir une relation de récurrence : pour tout $n \in \N$,
+$$u_{n+2}=(a+b)(a^{n+1}+b^{n+1})-ab(a^n+b^n)=4u_{n+1}-u_n.$$
+Montrons alors par récurrence double que $u_n$ est un entier pair pour tout $n \in \N$. C'est vrai aux rangs $0$ et $1$ car $u_0=2$ et $u_1=4$. Si $u_n$ et $u_{n+1}$ sont des entiers pairs pour un certain $n \in \N$, alors $u_{n+2}=4u_{n+1}-u_n$ l'est aussi, d'où le résultat par récurrence. De plus, $a>0$ et $b>0$ donc $u_n>0$, et $u_n$ est bien un entier naturel pair.
+
+Passons à la partie entière. On a $1<\sqrt{3}<2$ donc $0<b<1$, et par suite $0<b^n \leq 1$ pour tout $n \in \N$. Or $a^n=u_n-b^n$ d'où
+$$u_n-1 \leq a^n<u_n.$$
+Comme $u_n-1$ est un entier, cela signifie que $E\of{(2+\sqrt{3})^n}=u_n-1$, qui est impair puisque $u_n$ est pair.
+\end{corrige}
+
+\begin{corrige}{racinecubique}
+L'idée est de faire disparaître les racines cubiques, en écrivant $45+29\sqrt{2}$ sous la forme $(a+b\sqrt{2})^3$ avec $a$ et $b$ entiers. En développant, on a
+$$(a+b\sqrt{2})^3=(a^3+6ab^2)+(3a^2b+2b^3)\sqrt{2}$$
+donc il suffit que $a(a^2+6b^2)=45$ et $b(3a^2+2b^2)=29$. Essayons $b=1$ : la seconde condition donne $a^2=9$, et $a=3$ vérifie aussi la première puisque $3 \times 15=45$. On a donc
+$$(3+\sqrt{2})^3=45+29\sqrt{2} \qquad \text{et de même} \qquad (3-\sqrt{2})^3=45-29\sqrt{2}.$$
+Or la fonction cube est une bijection de $\R$ dans $\R$ donc les deux racines cubiques valent respectivement $3+\sqrt{2}$ et $3-\sqrt{2}$. Leur somme est égale à $6$, qui est bien un entier !
+\end{corrige}
+
+\end{document}

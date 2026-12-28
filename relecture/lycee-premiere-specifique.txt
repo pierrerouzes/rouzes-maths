@@ -1,0 +1,279 @@
+Maths première spécifique : cours et exercices corrigés
+
+=== Statistique à deux variables ===
+
+[Essentiel] Tableau croisé
+Pour croiser deux caractères qualitatifs, on range les effectifs dans un tableau à double entrée. On peut alors calculer deux sortes de fréquences :
+- une fréquence marginale, lorsque l’on divise le total d’une ligne ou d’une colonne par l’effectif total ;
+- une fréquence conditionnelle, lorsque l’on divise une case par le total de sa ligne ou de sa colonne.
+
+Toute la difficulté est donc de savoir par quel total il faut diviser !
+
+[Essentiel] Nuage de points
+Soient $x$ et $y$ deux caractères quantitatifs, mesurés sur les mêmes individus. On place les points de coordonnées $(x_i\,;y_i)$ dans un repère et on obtient un nuage de points. Le point moyen $G$ est le point dont les coordonnées sont les moyennes $\bar x$ et $\bar y$.
+
+[Essentiel] Ajustement affine
+Lorsque les points du nuage sont presque alignés, on peut tracer une droite d’équation $y=ax+b$ qui passe au plus près de ces points. Cette droite permet ensuite d’estimer une valeur de $y$ lorsque l’on connaît la valeur de $x$.
+
+[Essentiel] Interpolation, extrapolation
+Si la valeur de $x$ est comprise entre la plus petite et la plus grande valeur observée, on dit que l’on fait une interpolation. Sinon, on dit que l’on fait une extrapolation. Dans ce second cas, on suppose que la tendance va continuer en dehors des valeurs observées (ce que rien ne garantit), et l’estimation est donc moins sûre.
+
+[Exercice 1] Lire un tableau croisé
+ÉNONCÉ : Dans un lycée, on demande à 200 élèves s’ils déjeunent à la cantine.
+ | Cantine | Pas de cantine | Total
+Première | 72 | 48 | 120
+Terminale | 36 | 44 | 80
+Total | 108 | 92 | 200
+
+- Quelle est la fréquence des élèves qui déjeunent à la cantine ?
+- Parmi les élèves de première, quelle est la fréquence de ceux qui y déjeunent ? Et parmi les élèves de terminale ?
+- Parmi les élèves qui déjeunent à la cantine, quelle est la part des élèves de terminale ?
+
+CORRIGÉ : - Il y a 108 élèves qui déjeunent à la cantine sur un total de 200 élèves, donc la fréquence cherchée est $\dfrac{108}{200}=0{,}54$, soit 54 %.
+- On ne regarde ici que les 120 élèves de première. Parmi eux, 72 déjeunent à la cantine, d’où une fréquence de $\dfrac{72}{120}=0{,}6$, soit 60 %. De même, en terminale, on trouve $\dfrac{36}{80}=0{,}45$, soit 45 %. On remarque donc que la part des élèves qui déjeunent à la cantine est plus grande en première.
+- Attention, le total de référence a changé : nous regardons maintenant les 108 élèves qui déjeunent à la cantine. Parmi eux, 36 sont en terminale, donc la part cherchée est $\dfrac{36}{108}=\dfrac13$, soit environ 33,3 %.
+
+[Exercice 2] Point moyen et droite d’ajustement
+ÉNONCÉ : On relève la durée $x$ d’un trajet en taxi, en minutes, et son prix $y$, en euros.
+$x$ | 5 | 10 | 15 | 20 | 25
+$y$ | 11 | 17 | 24 | 31 | 37
+
+- Calculer les coordonnées du point moyen $G$.
+- On choisit la droite d’équation $y=1{,}3x+4{,}5$. Vérifier que $G$ appartient à cette droite.
+- Estimer le prix d’un trajet de 18 minutes, puis de 60 minutes. Laquelle des deux estimations est la plus fiable ?
+
+CORRIGÉ : - Calculons les deux moyennes : $\bar x=\dfrac{5+10+15+20+25}{5}=15$ et $\bar y=\dfrac{11+17+24+31+37}{5}=\dfrac{120}{5}=24$. Ainsi, le point moyen est $G(15\,;24)$.
+- On remplace $x$ par $15$ dans l’équation de la droite, et il vient $1{,}3\times15+4{,}5=19{,}5+4{,}5=24$. On retrouve l’ordonnée de $G$, ce qui prouve que $G$ appartient à la droite.
+- Pour un trajet de 18 minutes, on obtient $1{,}3\times18+4{,}5=27{,}9$ €. Pour un trajet de 60 minutes, on obtient $1{,}3\times60+4{,}5=82{,}5$ €. Or $5\leqslant18\leqslant25$ donc la première estimation est une interpolation, alors que la seconde est une extrapolation, et même assez loin des valeurs observées. C’est donc la première estimation qui est la plus fiable.
+
+[Exercice 3] Trouver l’équation d’une droite d’ajustement
+ÉNONCÉ : Le nombre d’abonnés d’une médiathèque est relevé chaque année. On ajuste le nuage par la droite qui passe par $A(1\,;420)$ et $B(6\,;570)$, où l’abscisse est le rang de l’année ($1$ pour 2020).
+- Déterminer l’équation réduite de la droite $(AB)$.
+- Quel nombre d’abonnés cet ajustement prévoit-il pour 2028 ?
+- À partir de quelle année prévoit-il plus de 700 abonnés ?
+
+CORRIGÉ : - Le coefficient directeur de la droite $(AB)$ est $a=\dfrac{570-420}{6-1}=30$. L’équation est donc de la forme $y=30x+b$. Or le point $A$ appartient à la droite, donc $420=30\times1+b$, d’où $b=390$. Finalement, la droite $(AB)$ a pour équation $y=30x+390$.
+- Le rang $1$ correspond à l’année 2020 donc l’année 2028 a pour rang $9$. On calcule alors $30\times9+390=660$ : l’ajustement prévoit 660 abonnés en 2028.
+- Nous devons résoudre l’inéquation $30x+390>700$. Elle équivaut à $30x>310$, c’est-à-dire à $x>\dfrac{310}{30}\approx10{,}3$. Le rang est un nombre entier, donc le premier rang qui convient est $11$, ce qui correspond à l’année 2030.
+
+=== Probabilités conditionnelles ===
+
+[Essentiel] Probabilité conditionnelle
+Soient $A$ et $B$ deux événements avec $P(A)\neq0$. La probabilité de $B$ sachant que $A$ est réalisé est
+$$P_A(B)=\dfrac{P(A\cap B)}{P(A)}.$$On utilise aussi très souvent cette formule dans l’autre sens : $P(A\cap B)=P(A)\times P_A(B)$.
+
+[Essentiel] Arbre pondéré
+Pour calculer avec un arbre pondéré, on utilise trois règles :
+- la somme des probabilités des branches issues d’un même nœud est égale à 1 ;
+- la probabilité d’un chemin est le produit des probabilités de ses branches ;
+- la probabilité d’un événement est la somme des probabilités des chemins qui mènent à cet événement.
+
+[Essentiel] Indépendance
+On dit que deux événements $A$ et $B$ sont indépendants si $P(A\cap B)=P(A)\times P(B)$. Lorsque $P(A)\neq0$, cela revient à dire que $P_A(B)=P(B)$. Autrement dit, savoir que $A$ est réalisé ne change pas la probabilité de $B$.
+
+[Essentiel] À ne pas confondre
+Il ne faut pas confondre $P(A\cap B)$, $P_A(B)$ et $P_B(A)$, et c’est l’énoncé qui permet de savoir de laquelle il s’agit. Par exemple, « parmi les abonnés, 30 % sont mineurs » donne une probabilité conditionnelle, car on ne regarde que les abonnés. En revanche, « 30 % des clients sont des abonnés mineurs » donne la probabilité d’une intersection, car on regarde tous les clients.
+
+[Exercice 1] Du tableau aux probabilités
+ÉNONCÉ : Un club compte 150 membres : 90 adultes et 60 jeunes. Parmi eux, 54 adultes et 24 jeunes participent aux compétitions. On choisit un membre au hasard. On note $J$ l’événement « le membre est un jeune » et $C$ « il participe aux compétitions ».
+- Calculer $P(J)$, $P(C)$ et $P(J\cap C)$.
+- Calculer $P_J(C)$ et $P_C(J)$, et traduire chaque résultat par une phrase.
+
+CORRIGÉ : - On choisit un membre au hasard parmi les 150 membres du club. Il y a 60 jeunes donc $P(J)=\dfrac{60}{150}=0{,}4$. Par ailleurs, $54+24=78$ membres participent aux compétitions, donc $P(C)=\dfrac{78}{150}=0{,}52$. Enfin, 24 jeunes participent aux compétitions, d’où $P(J\cap C)=\dfrac{24}{150}=0{,}16$.
+- Parmi les 60 jeunes, 24 participent aux compétitions, donc $P_J(C)=\dfrac{24}{60}=0{,}4$. Cela signifie que 40 % des jeunes participent aux compétitions. De même, parmi les 78 compétiteurs, 24 sont des jeunes, d’où $P_C(J)=\dfrac{24}{78}\approx0{,}31$. Autrement dit, environ 31 % des compétiteurs sont des jeunes.
+
+[Exercice 2] Un arbre à compléter
+ÉNONCÉ : Un site marchand reçoit 65 % de ses commandes depuis un téléphone, les autres depuis un ordinateur. 8 % des commandes passées par téléphone sont annulées, contre 3 % de celles passées par ordinateur. On choisit une commande au hasard. On note $T$ « elle vient d’un téléphone » et $A$ « elle est annulée ».
+- Représenter la situation par un arbre pondéré.
+- Calculer $P(T\cap A)$.
+- Montrer que $P(A)=0{,}0625$.
+- La commande choisie est annulée. Quelle est la probabilité qu’elle vienne d’un téléphone ?
+
+CORRIGÉ : - On commence l’arbre par $T$ et $\overline T$ car l’énoncé nous donne les probabilités des annulations selon l’appareil utilisé. Les probabilités du second niveau sont donc des probabilités conditionnelles.[arbre]
+- D’après l’arbre, $P(T\cap A)=P(T)\times P_T(A)=0{,}65\times0{,}08=0{,}052$.
+- Il y a deux chemins qui mènent à $A$, donc $P(A)=P(T\cap A)+P(\overline T\cap A)=0{,}052+0{,}35\times0{,}03=0{,}052+0{,}0105=0{,}0625$.
+- On cherche la probabilité que la commande vienne d’un téléphone, sachant qu’elle est annulée. On calcule donc $P_A(T)=\dfrac{P(T\cap A)}{P(A)}=\dfrac{0{,}052}{0{,}0625}=0{,}832$.
+
+[Exercice 3] Indépendants ou non ?
+ÉNONCÉ : Dans une entreprise, 40 % des salariés viennent à vélo, 25 % déjeunent sur place et 10 % font les deux. On choisit un salarié au hasard. On note $V$ « il vient à vélo » et $D$ « il déjeune sur place ».
+- Les événements $V$ et $D$ sont-ils indépendants ?
+- Calculer la probabilité que le salarié ne vienne pas à vélo et ne déjeune pas sur place.
+- Les événements $\overline V$ et $\overline D$ sont-ils indépendants ?
+
+CORRIGÉ : - D’après l’énoncé, $P(V)=0{,}4$, $P(D)=0{,}25$ et $P(V\cap D)=0{,}1$. Or $P(V)\times P(D)=0{,}4\times0{,}25=0{,}1=P(V\cap D)$, ce qui prouve que les événements $V$ et $D$ sont indépendants.
+- L’idée est de passer par l’événement contraire, qui est « le salarié vient à vélo ou déjeune sur place », c’est-à-dire $V\cup D$. On a $P(V\cup D)=P(V)+P(D)-P(V\cap D)=0{,}4+0{,}25-0{,}1=0{,}55$, d’où $P(\overline V\cap\overline D)=1-0{,}55=0{,}45$.
+- On remarque que $P(\overline V)\times P(\overline D)=0{,}6\times0{,}75=0{,}45=P(\overline V\cap\overline D)$. Les événements $\overline V$ et $\overline D$ sont donc aussi indépendants.
+
+=== Répétition d’épreuves de Bernoulli ===
+
+[Essentiel] Épreuve de Bernoulli
+On appelle épreuve de Bernoulli une expérience aléatoire qui n’a que deux issues : le succès, de probabilité $p$, et l’échec, de probabilité $1-p$.
+
+[Essentiel] Répéter l’épreuve
+On répète plusieurs fois la même épreuve de Bernoulli, de façon indépendante, c’est-à-dire que le résultat d’une épreuve n’a pas d’influence sur les autres. On représente la situation par un arbre dans lequel on retrouve les mêmes probabilités $p$ et $1-p$ à chaque nœud. En première, on se limite à quatre répétitions (au-delà, l’arbre devient vite très grand !).
+
+[Essentiel] Calculer avec l’arbre
+La probabilité d’un chemin est le produit des probabilités de ses branches. Par exemple, le chemin « succès, succès, échec » a pour probabilité $p\times p\times(1-p)$. Pour calculer la probabilité d’obtenir exactement deux succès, on cherche tous les chemins qui contiennent deux succès, puis on additionne leurs probabilités.
+
+[Essentiel] Au moins un succès
+Pour calculer la probabilité d’obtenir au moins un succès, on passe presque toujours par l’événement contraire, qui est « n’obtenir aucun succès ». Pour $n$ répétitions, on a donc :
+$$P(\text{au moins un succès})=1-(1-p)^n.$$
+
+[Exercice 1] Trois lancers francs
+ÉNONCÉ : Une joueuse réussit un lancer franc avec la probabilité $0{,}7$. Elle en tire trois, et on suppose les tirs indépendants.
+- Représenter la situation par un arbre.
+- Calculer la probabilité qu’elle réussisse les trois tirs.
+- Calculer la probabilité qu’elle en réussisse exactement deux.
+
+CORRIGÉ : - Notons $R$ l’événement « la joueuse réussit le tir ». L’arbre a trois niveaux et, à chaque nœud, on retrouve une branche $R$ de probabilité 0,7 et une branche $\overline R$ de probabilité 0,3. On obtient donc $2\times2\times2=8$ chemins.[arbre]
+- Un seul chemin correspond à trois tirs réussis. La probabilité cherchée est donc $0{,}7^3=0{,}343$.
+- Il y a trois chemins qui donnent exactement deux tirs réussis, car l’échec peut avoir lieu au premier, au deuxième ou au troisième tir. Chacun de ces chemins a pour probabilité $0{,}7^2\times0{,}3=0{,}147$, donc la probabilité cherchée est $3\times0{,}147=0{,}441$.
+
+[Exercice 2] Au moins une panne
+ÉNONCÉ : Un atelier possède quatre machines identiques. Chaque jour, chacune tombe en panne avec la probabilité $0{,}05$, indépendamment des autres.
+- Calculer la probabilité qu’aucune machine ne tombe en panne un jour donné.
+- En déduire la probabilité qu’au moins une machine tombe en panne.
+- Calculer la probabilité qu’exactement une machine tombe en panne.
+
+CORRIGÉ : - Chaque machine fonctionne avec la probabilité $1-0{,}05=0{,}95$. Or les pannes sont indépendantes, donc la probabilité qu’aucune des quatre machines ne tombe en panne est $0{,}95^4\approx0{,}8145$.
+- « Au moins une machine tombe en panne » est l’événement contraire du précédent. Sa probabilité est donc $1-0{,}95^4\approx0{,}1855$.
+- Il y a quatre chemins qui conviennent, puisque la machine en panne peut être n’importe laquelle des quatre. On remarque que chacun de ces chemins a la même probabilité $0{,}05\times0{,}95^3$, d’où une probabilité de $4\times0{,}05\times0{,}95^3\approx0{,}1715$.
+
+[Exercice 3] Plus d’une chance sur deux ?
+ÉNONCÉ : On lance trois fois un dé équilibré, les lancers étant indépendants. On gagne si l’on obtient au moins un six.
+- Calculer la probabilité de gagner. Est-elle supérieure à $0{,}5$ ?
+- Et si l’on lance le dé quatre fois ?
+
+CORRIGÉ : - L’événement contraire de « obtenir au moins un six » est « n’obtenir aucun six ». Les lancers étant indépendants, la probabilité de n’obtenir aucun six est $\left(\dfrac56\right)^3=\dfrac{125}{216}$. On gagne donc avec la probabilité $1-\dfrac{125}{216}=\dfrac{91}{216}\approx0{,}421$, qui est inférieure à $0{,}5$.
+- Le raisonnement est le même avec quatre lancers, et on trouve $1-\left(\dfrac56\right)^4=1-\dfrac{625}{1296}=\dfrac{671}{1296}\approx0{,}518$. Cette fois, on a un peu plus d’une chance sur deux de gagner !
+
+=== Suites arithmétiques et fonctions affines ===
+
+[Essentiel] Suite arithmétique
+On dit qu’une suite $u$ est arithmétique si l’on passe d’un terme au terme suivant en ajoutant toujours le même nombre $r$. Ce nombre $r$ s’appelle la raison de la suite :
+$$u(n+1)=u(n)+r.$$
+
+[Essentiel] Terme de rang $n$
+Pour aller du rang $0$ au rang $n$, on ajoute $n$ fois la raison, donc $u(n)=u(0)+n\,r$. Attention, si la suite commence au rang 1, on n’ajoute la raison que $n-1$ fois et la formule devient $u(n)=u(1)+(n-1)\,r$.
+
+[Essentiel] Sens de variation
+La suite est croissante si $r>0$, décroissante si $r<0$ et constante si $r=0$. De plus, les points de coordonnées $(n\,;u(n))$ sont alignés : c’est pour cela que l’on parle de croissance linéaire.
+
+[Essentiel] Fonction affine
+Lorsqu’une grandeur varie de façon continue avec un taux de variation constant, on la modélise par une fonction affine $f(x)=mx+p$. Pour tous réels $a$ et $b$ distincts, on a :
+$$m=\dfrac{f(b)-f(a)}{b-a}.$$
+
+[Exercice 1] Une tirelire
+ÉNONCÉ : Inès a 45 € et met 12 € de côté chaque mois. On note $u(n)$ la somme dont elle dispose, en euros, au bout de $n$ mois.
+- Donner $u(0)$, $u(1)$ et $u(2)$.
+- Quelle est la nature de la suite $u$ ? Exprimer $u(n)$ en fonction de $n$.
+- De quelle somme dispose-t-elle au bout d’un an ?
+
+CORRIGÉ : - Au départ, Inès a 45 €, donc $u(0)=45$. On ajoute ensuite 12 € par mois, d’où $u(1)=45+12=57$ et $u(2)=57+12=69$.
+- Pour passer d’un mois au suivant, on ajoute toujours 12, donc $u$ est une suite arithmétique de raison $12$ et de premier terme $u(0)=45$. Ainsi, pour tout entier naturel $n$, on a $u(n)=45+12n$.
+- Un an correspond à 12 mois. On calcule donc $u(12)=45+12\times12=189$, et Inès dispose de 189 € au bout d’un an.
+
+[Exercice 2] Retrouver la raison
+ÉNONCÉ : Une suite arithmétique $u$ vérifie $u(3)=50$ et $u(8)=32$.
+- Calculer sa raison.
+- Calculer $u(0)$ et donner l’expression de $u(n)$.
+- À partir de quel rang les termes sont-ils négatifs ?
+
+CORRIGÉ : - Notons $r$ la raison de la suite. Pour passer du rang 3 au rang 8, on ajoute 5 fois la raison, donc $u(8)=u(3)+5r$. Il vient $5r=32-50=-18$, d’où $r=-3{,}6$.
+- De même, on a $u(3)=u(0)+3r$ donc $u(0)=u(3)-3r=50+10{,}8=60{,}8$. On en déduit que, pour tout entier naturel $n$, $u(n)=60{,}8-3{,}6n$.
+- On résout l’inéquation $60{,}8-3{,}6n<0$. Elle équivaut à $3{,}6n>60{,}8$, c’est-à-dire à $n>\dfrac{60{,}8}{3{,}6}\approx16{,}9$. Or $n$ est un entier, donc les termes sont négatifs à partir du rang 17.
+
+[Exercice 3] Deux abonnements
+ÉNONCÉ : Une salle d’escalade propose deux formules. Formule A : 9 € par séance. Formule B : une carte à 60 €, puis 5 € par séance.
+- Exprimer le prix $a(n)$ et $b(n)$ de $n$ séances avec chaque formule.
+- À partir de combien de séances la formule B est-elle strictement moins chère ?
+- Avec un budget de 150 €, quelle formule permet le plus de séances ?
+
+CORRIGÉ : - Avec la formule A, on paie seulement les séances donc $a(n)=9n$. Avec la formule B, on paie d’abord la carte puis les séances, d’où $b(n)=60+5n$.
+- On cherche les entiers $n$ tels que $b(n)15$. La formule B est donc strictement moins chère à partir de 16 séances (pour 15 séances, les deux formules coûtent 135 €).
+- Avec la formule A, on a $\dfrac{150}{9}\approx16{,}7$ donc on peut faire 16 séances. Avec la formule B, il reste $150-60=90$ € après l’achat de la carte, ce qui permet de faire $\dfrac{90}{5}=18$ séances. C’est donc la formule B qui permet de faire le plus de séances.
+
+=== Fonctions du second degré ===
+
+[Essentiel] La parabole
+La courbe représentative d’une fonction polynôme du second degré est une parabole. Notons $a$ le coefficient de $x^2$. Si $a$ est positif, la parabole est tournée vers le haut. Si $a$ est négatif, elle est tournée vers le bas.
+
+[Essentiel] Forme factorisée
+Lorsque $f(x)=a(x-x_1)(x-x_2)$, on dit que $f$ est écrite sous forme factorisée. Les réels $x_1$ et $x_2$ sont alors les racines de $f$, c’est-à-dire les solutions de l’équation $f(x)=0$. Concrètement, ce sont les abscisses des points où la parabole rencontre l’axe des abscisses.
+
+[Essentiel] Axe de symétrie et sommet
+Si $f$ a pour racines $x_1$ et $x_2$ (éventuellement égales), l’axe de symétrie de la parabole passe exactement au milieu des deux racines. Le sommet $S$ de la parabole a donc pour abscisse
+$$x_S=\dfrac{x_1+x_2}{2},$$et pour ordonnée $f(x_S)$. Cette ordonnée est le minimum de $f$ si $a>0$, et son maximum si $a<0$.
+
+[Essentiel] Signe
+Le nombre $f(x)$ est nul lorsque $x$ est une racine, il est du signe de $a$ à l’extérieur des racines et du signe contraire strictement entre les racines. Si $x_1=x_2$, alors $f(x)$ est du signe de $a$ pour tout $x$ différent de $x_1$.
+
+[Exercice 1] Lire une forme factorisée
+ÉNONCÉ : Soit $f(x)=2(x-1)(x-5)$.
+- Donner les racines de $f$.
+- Déterminer l’axe de symétrie et le sommet de la parabole.
+- Étudier les variations de $f$.
+- Résoudre $f(x)\leqslant0$.
+
+CORRIGÉ : - La fonction $f$ est donnée sous forme factorisée, donc on lit directement ses racines, qui sont $1$ et $5$.
+- L’axe de symétrie passe par le milieu des racines. Or $\dfrac{1+5}{2}=3$ donc l’axe de symétrie est la droite d’équation $x=3$. De plus, $f(3)=2\times(3-1)\times(3-5)=2\times2\times(-2)=-8$ donc le sommet de la parabole est $S(3\,;-8)$.
+- Ici, $a=2>0$ donc la parabole est tournée vers le haut. Ainsi, $f$ est décroissante sur $\left]-\infty\,;3\right]$ puis croissante sur $\left[3\,;+\infty\right[$, et elle admet un minimum en $3$ qui vaut $-8$.
+- Puisque $a>0$, $f(x)$ est négatif ou nul entre les racines. L’ensemble des solutions est donc l’intervalle $[1\,;5]$.
+
+[Exercice 2] La trajectoire d’un ballon
+ÉNONCÉ : La hauteur d’un ballon, en mètres, à $x$ mètres du point de tir est $h(x)=-0{,}05\,x(x-32)$ pour $0\leqslant x\leqslant32$.
+- À quelle distance du tireur le ballon retombe-t-il au sol ?
+- Quelle hauteur maximale atteint-il, et à quelle distance ?
+- Un mur de 2,20 m est placé à 9 m du tireur. Le ballon passe-t-il au-dessus ?
+
+CORRIGÉ : - Le ballon est au sol lorsque $h(x)=0$. Or un produit est nul si et seulement si l’un des facteurs est nul, donc $h(x)=0$ équivaut à $x=0$ ou $x=32$. La valeur $x=0$ correspond au point de tir, et le ballon retombe donc à 32 m du tireur.
+- Les racines de $h$ sont $0$ et $32$ donc le sommet de la parabole a pour abscisse $\dfrac{0+32}{2}=16$. On calcule alors $h(16)=-0{,}05\times16\times(16-32)=-0{,}05\times16\times(-16)=12{,}8$. Or le coefficient de $x^2$ est négatif, donc il s’agit bien d’un maximum. Finalement, le ballon atteint une hauteur maximale de 12,8 m, à 16 m du tireur.
+- On calcule la hauteur du ballon à 9 m du tireur : $h(9)=-0{,}05\times9\times(-23)=10{,}35$. Le ballon est donc à 10,35 m de hauteur, et il passe largement au-dessus du mur.
+
+[Exercice 3] Un bénéfice maximal
+ÉNONCÉ : Une artisane vend $x$ centaines de savons par mois, avec $0\leqslant x\leqslant12$. Son bénéfice, en centaines d’euros, est $B(x)=-x^2+12x-20$.
+- Vérifier que $B(x)=-(x-2)(x-10)$.
+- Pour quelles quantités le bénéfice est-il strictement positif ?
+- Combien de savons doit-elle vendre pour que le bénéfice soit maximal ? Quel est ce bénéfice ?
+
+CORRIGÉ : - On développe : $-(x-2)(x-10)=-(x^2-10x-2x+20)=-(x^2-12x+20)=-x^2+12x-20=B(x)$.
+- D’après la question précédente, les racines de $B$ sont $2$ et $10$. Le coefficient de $x^2$ est négatif donc $B(x)$ est strictement positif entre les racines, c’est-à-dire pour $2On dit qu’une suite $u$ à termes strictement positifs est géométrique si l’on passe d’un terme au terme suivant en multipliant toujours par le même nombre $q>0$. Ce nombre $q$ s’appelle la raison de la suite :
+$$u(n+1)=q\times u(n).$$
+
+[Essentiel] Terme de rang $n$
+Pour aller du rang $0$ au rang $n$, on multiplie $n$ fois par la raison, donc $u(n)=u(0)\times q^n$. Si la suite commence au rang 1, la formule devient $u(n)=u(1)\times q^{\,n-1}$.
+
+[Essentiel] Sens de variation
+Supposons $u(0)>0$. La suite est croissante si $q>1$, décroissante si $0Soit $a>0$. La fonction $x\mapsto a^x$ prolonge la suite des puissances de $a$ : on peut maintenant calculer $a^x$ pour tout réel $x\geqslant0$, et plus seulement pour les entiers. Cette fonction est croissante si $a>1$, décroissante si $0Supposons qu’une grandeur soit multipliée par $C>0$ en $n$ périodes, avec $n\geqslant1$. Le taux moyen $t$ par période (écrit sous forme décimale) est le taux qui, répété $n$ fois, donnerait la même évolution. On a donc $(1+t)^n=C$, d’où
+$$t=C^{\frac1n}-1.$$
+
+[Exercice 1] Une population qui augmente
+ÉNONCÉ : Une commune compte 8 000 habitants. Sa population augmente de 3 % par an. On note $u(n)$ le nombre d’habitants au bout de $n$ années.
+- Justifier que la suite $u$ est géométrique et donner sa raison.
+- Exprimer $u(n)$ en fonction de $n$.
+- Estimer la population dans 5 ans.
+
+CORRIGÉ : - Augmenter de 3 % revient à multiplier par $1+\dfrac{3}{100}=1{,}03$. Ainsi, pour tout entier naturel $n$, on a $u(n+1)=1{,}03\,u(n)$, ce qui prouve que la suite $u$ est géométrique de raison $1{,}03$.
+- Le premier terme est $u(0)=8\,000$, d’où $u(n)=8\,000\times1{,}03^n$ pour tout entier naturel $n$.
+- On calcule $u(5)=8\,000\times1{,}03^5\approx9\,274$. Dans 5 ans, la commune comptera donc environ 9 274 habitants, si l’augmentation reste la même.
+
+[Exercice 2] Un médicament dans le sang
+ÉNONCÉ : Après une injection, la quantité de médicament dans le sang, en milligrammes, est $f(t)=120\times0{,}8^t$, où $t$ est le temps en heures.
+- Quelle quantité est présente dans le sang au départ ? De quel pourcentage diminue-t-elle chaque heure ?
+- Calculer la quantité présente au bout de 2 h 30 min, à 0,1 mg près.
+- Avec la calculatrice, déterminer au bout de combien d’heures entières la quantité passe sous 20 mg.
+
+CORRIGÉ : - Au départ, $t=0$ et $f(0)=120\times0{,}8^0=120$, donc il y a 120 mg de médicament dans le sang. Chaque heure, on multiplie la quantité par $0{,}8=1-\dfrac{20}{100}$ donc elle diminue de 20 %.
+- Attention, 2 h 30 min correspond à $t=2{,}5$ et non à $t=2{,}3$ ! On obtient $f(2{,}5)=120\times0{,}8^{2{,}5}\approx68{,}7$ mg.
+- La calculatrice donne $f(8)\approx20{,}1$ et $f(9)\approx16{,}1$. Or $0<0{,}8<1$ et $120>0$, donc la fonction $f$ est décroissante. On en déduit que la quantité est inférieure à 20 mg pour la première fois, en heures entières, au bout de 9 heures.
+
+[Exercice 3] Taux moyen
+ÉNONCÉ : Le prix d’un produit augmente de 10 % la première année, de 4 % la deuxième, puis baisse de 5 % la troisième.
+- Calculer le coefficient multiplicateur global sur les trois ans.
+- En déduire le taux d’évolution annuel moyen, à 0,01 % près.
+- Pourquoi ne trouve-t-on pas la moyenne des trois taux ?
+
+CORRIGÉ : - Les trois évolutions sont successives, donc on multiplie les coefficients multiplicateurs : $1{,}10\times1{,}04\times0{,}95=1{,}0868$. Le prix a donc augmenté de 8,68 % en trois ans.
+- Notons $t$ le taux annuel moyen. On a $(1+t)^3=1{,}0868$, d’où $t=1{,}0868^{\frac13}-1\approx0{,}0281$, soit une augmentation d’environ 2,81 % par an.
+- La moyenne des trois taux est $\dfrac{10+4-5}{3}=3$ %. Or trois hausses successives de 3 % donneraient un coefficient multiplicateur de $1{,}03^3\approx1{,}0927$, et non de $1{,}0868$. En effet, lorsque des évolutions se suivent, ce sont les coefficients multiplicateurs que l’on multiplie, et non les taux que l’on additionne.
+

@@ -1,0 +1,446 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Réduction des endomorphismes}}\\[0.4em]
+{\large MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Id}{\mathrm{Id}}
+\needspace{14\baselineskip}
+\section{Réduire une matrice}
+
+\begin{exo}{diagos}{Diagonaliser une matrice}{\etoile}
+Montrer que les matrices suivantes sont diagonalisables et les diagonaliser.
+$$A=\begin{pmatrix} 5&0&-1 \\ 1&4&-1 \\ -1&0&5 \end{pmatrix} \qquad \qquad B=\begin{pmatrix} 1&2&-2 \\ 2&1&2 \\ -2&2&1 \end{pmatrix}$$
+\end{exo}
+
+\begin{exo}{puissances}{Puissances d'une matrice}{\etoile}
+Soit $A=\begin{pmatrix} 5&-3 \\ 2&0 \end{pmatrix}$. Calculer $A^n$ pour tout $n \in \N^*$.
+\end{exo}
+
+\begin{exo}{systeme}{Réduction et système différentiel}{\etoile}
+\begin{enumerate}
+\item On considère la matrice $A=\begin{pmatrix} 1&0&2 \\ 0&1&0 \\ 2&0&1 \end{pmatrix}$.
+\begin{enumerate}
+\item Justifier sans calcul que $A$ est diagonalisable.
+\item Déterminer les valeurs propres de $A$, puis une base de vecteurs propres.
+\end{enumerate}
+\item Résoudre le système différentiel $\left\{\begin{aligned} x'&=x+2z \\ y'&=y \\ z'&=2x+z \end{aligned}\right.$, où $x,y,z$ sont trois fonctions de la variable $t$, dérivables sur $\R$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{unevp}{Une seule valeur propre}{\etoiles}
+On considère la matrice $A=\begin{pmatrix} 0&2&-1 \\ -1&3&-1 \\ -1&2&0 \end{pmatrix} \in \M_3(\R)$.
+\begin{enumerate}
+\item Déterminer les valeurs propres de $A$ et constater qu'il n'y en a qu'une.
+\item $A$ est-elle inversible ? diagonalisable ?
+\item Déterminer le polynôme minimal de $A$.
+\item Soit $n \in \N$. Déterminer le reste de la division euclidienne de $X^n$ par $(X-1)^2$ et en déduire $A^n$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{stables}{Sous-espaces stables}{\etoiles}
+Soit $u$ l'endomorphisme de $\R^3$ dont la matrice dans la base canonique est $A=\begin{pmatrix} 1&1&-1 \\ 1&1&1 \\ 1&1&1 \end{pmatrix}$. Déterminer les sous-espaces vectoriels de $\R^3$ stables par $u$.
+\end{exo}
+
+\begin{exo}{elementaires}{Matrices élémentaires}{\etoile}
+Parmi les matrices $E_{ij}$ de la base canonique de $\M_n(\K)$, lesquelles sont diagonalisables ?
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Valeurs propres et vecteurs propres}
+
+\begin{exo}{derivation}{Dérivation}{\etoile}
+\begin{enumerate}
+\item Déterminer les valeurs propres et les sous-espaces propres de l'endomorphisme $D : f \longmapsto f'$ de $\mathscr{C}^\infty(\R;\R)$.
+\item En déduire ceux de l'endomorphisme $d : P \longmapsto P'$ de $\R[X]$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{decalage}{Décaler une suite}{\etoile}
+Soit $E=\R^\N$ l'espace vectoriel des suites réelles. Soit $T \in \lin(E)$ défini par $T(u)=v$, où $v_0=0$ et $v_n=u_{n-1}$ pour tout $n \geq 1$. Déterminer les valeurs propres de $T$.
+\end{exo}
+
+\begin{exo}{conjugue}{Endomorphismes conjugués}{\etoile}
+Soient $E$ un $\K$-espace vectoriel, $u \in \lin(E)$, $a \in \GL(E)$ et $v=a \circ u \circ a^{-1}$. Comparer les valeurs propres de $u$ et de $v$, puis leurs sous-espaces propres.
+\end{exo}
+
+\begin{exo}{stochastique}{Matrices stochastiques}{\etoiles}
+Soit $A=(a_{ij}) \in \M_n(\R)$ une matrice stochastique : tous ses coefficients appartiennent à $[0;1]$ et, pour tout $i \in \set{1;\dots;n}$, $\dsum{j=1}{n}a_{ij}=1$.
+\begin{enumerate}
+\item Montrer que $1$ est une valeur propre de $A$.
+\item Soit $\lambda \in \C$ une valeur propre de $A$. Démontrer que $\abs{\lambda} \leq 1$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{commun}{Un vecteur propre commun}{\etoiles}
+Soient $E$ un $\C$-espace vectoriel de dimension finie non nulle et $u,v \in \lin(E)$ tels que $u \circ v=v \circ u$. Montrer que $u$ et $v$ ont au moins un vecteur propre commun.
+\end{exo}
+
+\begin{exo}{codiag}{Diagonalisation simultanée}{\etoiles}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $f,g \in \lin(E)$ deux endomorphismes diagonalisables tels que $f \circ g=g \circ f$. Montrer qu'il existe une base de $E$ formée de vecteurs propres à la fois pour $f$ et pour $g$.
+\end{exo}
+
+\begin{exo}{spectres}{Spectres disjoints}{\etoiles}
+\begin{enumerate}
+\item Soit $A \in \GL_n(\C)$. Exprimer le polynôme caractéristique $\chi_{A^{-1}}$ en fonction de $\chi_A$.
+\item Soient $A,B \in \M_n(\C)$. Montrer que la matrice $\chi_A(B)$ est inversible si, et seulement si $\spec(A) \cap \spec(B)=\emptyset$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Polynômes annulateurs}
+
+\begin{exo}{permut}{Matrices de permutation}{\etoile}
+Soit $\sigma \in \mathfrak{S}_n$. On note $P_\sigma \in \M_n(\C)$ la matrice dont le coefficient d'indice $(i;j)$ vaut $1$ si $i=\sigma(j)$ et $0$ sinon. Montrer que $P_\sigma$ est diagonalisable.
+\end{exo}
+
+\begin{exo}{racinesix}{Quand $A^6=I_n$}{\etoile}
+Soit $A \in \M_n(\R)$ telle que $A^6=I_n$. Montrer que si $A$ est diagonalisable dans $\M_n(\R)$, alors $A$ est la matrice d'une symétrie.
+\end{exo}
+
+\begin{exo}{tracephi}{L'endomorphisme $f \longmapsto f+\tr(f)\Id_E$}{\etoiles}
+Soit $E$ un $\K$-espace vectoriel de dimension $n \geq 2$, avec $\K=\R$ ou $\C$. On considère l'endomorphisme $\f$ de $\lin(E)$ défini par $\f(f)=f+\tr(f)\Id_E$. Déterminer le polynôme minimal de $\f$. L'endomorphisme $\f$ est-il diagonalisable ?
+\end{exo}
+
+\begin{exo}{racinesimple}{Quand $0$ est racine simple}{\etoiles}
+Soient $E$ un $\K$-espace vectoriel et $u \in \lin(E)$. On suppose que $u$ possède un polynôme annulateur $P$ tel que $P(0)=0$ et $P'(0) \neq 0$. Montrer que $E=\Ker(u) \oplus \im(u)$.
+\end{exo}
+
+\begin{exo}{rangpair}{Un rang pair}{\etoiles}
+Soient $E$ un $\R$-espace vectoriel de dimension finie et $u \in \lin(E)$ tel que $u^3+u=0$.
+\begin{enumerate}
+\item Montrer que $\im(u)$ est stable par $u$.
+\item Pour $x \in \im(u)$, calculer $u^2(x)$.
+\item On note $v$ l'endomorphisme de $\im(u)$ induit par $u$. Montrer que $v$ est un automorphisme.
+\item En déduire que le rang de $u$ est pair.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{minimal}{Être un polynôme minimal}{\etoiles}
+\begin{enumerate}
+\item Le polynôme $X^2+1$ peut-il être le polynôme minimal d'une matrice de $\M_2(\C)$ ? de $\M_2(\R)$ ? de $\M_3(\C)$ ? de $\M_3(\R)$ ?
+\item Montrer que $(X^2+1)^2$ ne peut pas être le polynôme minimal d'une matrice de $\M_5(\R)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{carre}{Diagonaliser $A$ ou $A^2$}{\etoiles}
+Soit $A \in \GL_n(\C)$. Montrer que $A$ est diagonalisable si, et seulement si $A^2$ est diagonalisable.
+\end{exo}
+
+\begin{exo}{blocs}{Polynôme d'une matrice par blocs}{\etoiles}
+Soient $A \in \M_n(\C)$ et $B=\begin{pmatrix} A&A \\ 0&A \end{pmatrix} \in \M_{2n}(\C)$. Pour tout $P \in \C[X]$, exprimer $P(B)$ en fonction de $A$. À quelle condition $B$ est-elle diagonalisable ?
+\end{exo}
+
+\begin{exo}{comatrice}{Une condition sur la comatrice}{\etoiless}
+Soient $n \geq 3$ et $A \in \M_n(\C)$ telle que $\transp{\com(A)}=I_n-A$. La matrice $A$ est-elle diagonalisable ?
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Nilpotence}
+
+\begin{exo}{detnilp}{Ajouter une matrice nilpotente}{\etoiles}
+Soient $A \in \GL_n(\C)$ et $N \in \M_n(\C)$ une matrice nilpotente telle que $AN=NA$. Montrer que $\det(A+N)=\det(A)$.
+\end{exo}
+
+\begin{exo}{crochet}{Quand $f \circ g-g \circ f=f$}{\etoiles}
+Soient $E$ un espace vectoriel de dimension finie sur $\R$ ou $\C$ et $f,g \in \lin(E)$ tels que $f \circ g-g \circ f=f$. Montrer que $f$ est nilpotent.
+\end{exo}
+
+\begin{exo}{traces}{Des traces nulles}{\etoiless}
+Soit $A \in \M_n(\C)$ telle que, pour tout $k \in \N^*$, $\tr(A^k)=0$. Montrer que $A$ est nilpotente.
+\end{exo}
+
+\begin{exo}{fitting}{Noyaux et images itérés}{\etoiless}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u \in \lin(E)$. On pose
+$$N=\bigcup_{p \in \N}\Ker(u^p) \quad \text{ et } \quad I=\bigcap_{p \in \N}\im(u^p)$$
+\begin{enumerate}
+\item Montrer qu'il existe $n \in \N$ tel que $N=\Ker(u^n)$ et $I=\im(u^n)$.
+\item Montrer que $N$ et $I$ sont des sous-espaces vectoriels supplémentaires, stables par $u$, et que les endomorphismes induits par $u$ sur $N$ et sur $I$ sont respectivement nilpotent et bijectif.
+\item Réciproquement, on suppose que $E=F \oplus G$, où $F$ et $G$ sont stables par $u$, et que les endomorphismes induits par $u$ sur $F$ et sur $G$ sont respectivement nilpotent et bijectif. Montrer que $F=N$ et $G=I$.
+\end{enumerate}
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Réduire une matrice}
+
+\begin{corrige}{diagos}
+\underline{Matrice $A$} : en développant $\det(XI_3-A)$ selon la deuxième colonne, on obtient
+$$\chi_A(X)=(X-4)\of{(X-5)^2-1}=(X-4)^2(X-6).$$
+Le système $AX=4X$ se réduit à l'équation $x=z$ donc $E_4(A)$ est le plan de base $\of{(0;1;0);(1;0;1)}$. De même, $AX=6X$ donne $z=-x$ et $x-2y-z=0$, d'où $y=x$ et $E_6(A)=\Vect\of{(1;1;-1)}$.
+
+La somme des dimensions des sous-espaces propres est égale à $3$ donc $A$ est diagonalisable et $A=PDP^{-1}$ avec
+$$P=\begin{pmatrix} 0&1&1 \\ 1&0&1 \\ 0&1&-1 \end{pmatrix} \quad \text{ et } \quad D=\begin{pmatrix} 4&0&0 \\ 0&4&0 \\ 0&0&6 \end{pmatrix}.$$
+
+\underline{Matrice $B$} : elle est symétrique réelle donc on sait d'avance qu'elle est diagonalisable. Le calcul donne $\chi_B(X)=(X-3)^2(X+3)$.
+
+Le système $BX=3X$ se réduit à $x-y+z=0$ donc $E_3(B)$ est le plan de base $\of{(1;1;0);(-1;0;1)}$. Par ailleurs, le vecteur $(1;-1;1)$ vérifie $BX=-3X$ donc $E_{-3}(B)=\Vect\of{(1;-1;1)}$. On a donc $B=QD'Q^{-1}$ avec
+$$Q=\begin{pmatrix} 1&-1&1 \\ 1&0&-1 \\ 0&1&1 \end{pmatrix} \quad \text{ et } \quad D'=\begin{pmatrix} 3&0&0 \\ 0&3&0 \\ 0&0&-3 \end{pmatrix}.$$
+\end{corrige}
+
+\begin{corrige}{puissances}
+On a $\chi_A(X)=X^2-\tr(A)X+\det(A)=X^2-5X+6=(X-2)(X-3)$ et, d'après le théorème de Cayley-Hamilton, $\chi_A(A)=0$.
+
+Soit $n \in \N^*$. L'idée est d'effectuer la division euclidienne de $X^n$ par $\chi_A$ : il existe $a,b \in \R$ tels que $X^n=\chi_AQ+aX+b$. En évaluant en $2$ et en $3$, il vient $2a+b=2^n$ et $3a+b=3^n$, d'où $a=3^n-2^n$ et $b=3 \times 2^n-2 \times 3^n$. En remplaçant $X$ par $A$, le premier terme disparaît et $A^n=aA+bI_2$, \cad
+$$A^n=\begin{pmatrix} 3 \times 3^n-2 \times 2^n&-3 \times 3^n+3 \times 2^n \\ 2 \times 3^n-2 \times 2^n&-2 \times 3^n+3 \times 2^n \end{pmatrix}.$$
+\end{corrige}
+
+\begin{corrige}{systeme}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item La matrice $A$ est symétrique réelle donc elle est diagonalisable d'après le théorème spectral.
+\item On développe $\det(XI_3-A)$ selon la deuxième ligne : $\chi_A(X)=(X-1)\of{(X-1)^2-4}=(X-1)(X+1)(X-3)$. Les valeurs propres sont donc $1$, $-1$ et $3$. En résolvant les trois systèmes, on trouve
+$$E_1(A)=\Vect\of{(0;1;0)} \qquad E_{-1}(A)=\Vect\of{(1;0;-1)} \qquad E_3(A)=\Vect\of{(1;0;1)}$$
+et ces trois vecteurs forment une base de vecteurs propres.
+\end{enumerate}
+\item Notons $U(t)$ la colonne de coordonnées $x(t),y(t),z(t)$. Le système s'écrit $U'=AU$. Or $A=PDP^{-1}$ avec
+$$P=\begin{pmatrix} 0&1&1 \\ 1&0&0 \\ 0&-1&1 \end{pmatrix} \quad \text{ et } \quad D=\begin{pmatrix} 1&0&0 \\ 0&-1&0 \\ 0&0&3 \end{pmatrix}.$$
+Posons donc $V=P^{-1}U$. La matrice $P^{-1}$ est constante donc $V'=P^{-1}U'=DP^{-1}U=DV$. L'intérêt est que les équations sont maintenant indépendantes : on a $v_1'=v_1$, $v_2'=-v_2$ et $v_3'=3v_3$ d'où $v_1(t)=a\e^t$, $v_2(t)=b\e^{-t}$ et $v_3(t)=c\e^{3t}$ avec $a,b,c \in \R$. Il ne reste plus qu'à calculer $U=PV$ (on remarque que l'on n'a pas besoin de $P^{-1}$) :
+$$\left\{\begin{aligned} x(t)&=b\e^{-t}+c\e^{3t} \\ y(t)&=a\e^t \\ z(t)&=-b\e^{-t}+c\e^{3t} \end{aligned}\right. \qquad (a;b;c) \in \R^3.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{unevp}
+\begin{enumerate}
+\item Le calcul donne $\chi_A(X)=X^3-3X^2+3X-1=(X-1)^3$ donc $1$ est la seule valeur propre de $A$.
+\item On constate que $0$ n'est pas valeur propre, donc $A$ est inversible. En revanche, si $A$ était diagonalisable, elle serait semblable à $I_3$ et donc égale à $I_3$, ce qui est faux. Ainsi, $A$ n'est pas diagonalisable.
+\item Le polynôme minimal divise $\chi_A=(X-1)^3$ d'après le théorème de Cayley-Hamilton. Or $A-I_3 \neq 0$ et
+$$(A-I_3)^2=\begin{pmatrix} -1&2&-1 \\ -1&2&-1 \\ -1&2&-1 \end{pmatrix}^2=0$$
+donc le polynôme minimal de $A$ est $(X-1)^2$.
+\item On écrit $X^n=(X-1)^2Q+aX+b$. En évaluant en $1$, on obtient $a+b=1$. Il manque une équation, et pour cela on dérive avant d'évaluer à nouveau en $1$, ce qui donne $n=a$. Le reste est donc $nX+1-n$. Or $(A-I_3)^2=0$, d'où
+$$A^n=nA+(1-n)I_3.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{stables}
+On calcule $\chi_A(X)=X(X-1)(X-2)$. L'endomorphisme $u$ a donc trois valeurs propres distinctes : il est diagonalisable et ses sous-espaces propres sont les droites
+$$D_0=\Vect\of{(1;-1;0)} \qquad D_1=\Vect\of{(-1;1;1)} \qquad D_2=\Vect\of{(0;1;1)}.$$
+
+Soit $F$ un sous-espace stable par $u$. On sait que l'endomorphisme induit par $u$ sur $F$ est lui aussi diagonalisable, donc $F$ possède une base formée de vecteurs propres de $u$. Or chacun de ces vecteurs appartient à l'une des trois droites, donc $F$ est la somme de certaines de ces droites. Réciproquement, il est clair qu'une telle somme est stable par $u$.
+
+Il y a donc exactement huit sous-espaces stables :
+$$\set{0} \qquad D_0 \qquad D_1 \qquad D_2 \qquad D_0 \oplus D_1 \qquad D_0 \oplus D_2 \qquad D_1 \oplus D_2 \qquad \R^3.$$
+\end{corrige}
+
+\begin{corrige}{elementaires}
+Si $i=j$, la matrice $E_{ii}$ est diagonale donc elle est évidemment diagonalisable.
+
+Supposons $i \neq j$. On a alors $E_{ij}^2=0$ donc $0$ est la seule valeur propre de $E_{ij}$. Si $E_{ij}$ était diagonalisable, elle serait semblable à la matrice nulle, et donc nulle, ce qui est absurde.
+
+Finalement, $E_{ij}$ est diagonalisable si, et seulement si $i=j$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Valeurs propres et vecteurs propres}
+
+\begin{corrige}{derivation}
+\begin{enumerate}
+\item Soit $\lambda \in \R$. Les solutions de l'équation différentielle $f'=\lambda f$ sont les fonctions $x \longmapsto C\e^{\lambda x}$ avec $C \in \R$. Elles sont de classe $\mathscr{C}^\infty$ et elles ne sont pas toutes nulles, donc tout réel $\lambda$ est valeur propre de $D$. Le sous-espace propre associé est la droite engendrée par $x \longmapsto \e^{\lambda x}$.
+\item On identifie $\R[X]$ à l'espace des fonctions polynomiales. Si $P$ est un vecteur propre de $d$ associé à $\lambda$, alors d'après la question précédente $P$ est de la forme $x \longmapsto C\e^{\lambda x}$ avec $C \neq 0$. Or une telle fonction n'est polynomiale que si $\lambda=0$. Ainsi, $0$ est la seule valeur propre de $d$ et le sous-espace propre associé est l'ensemble des polynômes constants.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{decalage}
+Soient $\lambda \in \R$ et $u \in E$ tels que $T(u)=\lambda u$. On a $\lambda u_0=0$ et, pour tout $n \geq 1$, $\lambda u_n=u_{n-1}$. De deux choses l'une :
+\begin{itemize}
+\item si $\lambda=0$, alors $u_{n-1}=0$ pour tout $n \geq 1$ donc $u=0$ ;
+\item si $\lambda \neq 0$, alors $u_0=0$ et $u_n=\frac{u_{n-1}}{\lambda}$ pour tout $n \geq 1$, donc $u=0$ par une récurrence immédiate.
+\end{itemize}
+Dans tous les cas $u=0$, donc $T$ n'a aucune valeur propre. Cela peut surprendre, mais il n'y a pas de contradiction avec le cours (même en remplaçant $\R$ par $\C$) car $E$ n'est pas de dimension finie.
+\end{corrige}
+
+\begin{corrige}{conjugue}
+Soient $\lambda \in \K$ et $x \in E$. L'application $a$ est linéaire et injective donc $u(x)=\lambda x$ si, et seulement si $a\of{u(x)}=\lambda a(x)$. Or $a\of{u(x)}=v\of{a(x)}$ par définition de $v$, d'où
+$$x \in E_\lambda(u) \Longleftrightarrow a(x) \in E_\lambda(v).$$
+Comme $a$ est bijective, on en déduit que $E_\lambda(v)=a\of{E_\lambda(u)}$. En particulier, $E_\lambda(u) \neq \set{0}$ si, et seulement si $E_\lambda(v) \neq \set{0}$, donc $u$ et $v$ ont les mêmes valeurs propres.
+\end{corrige}
+
+\begin{corrige}{stochastique}
+\begin{enumerate}
+\item On note $U$ la colonne dont tous les coefficients valent $1$. Le $i$-ième coefficient de $AU$ est $\dsum{j=1}{n}a_{ij}=1$ donc $AU=U$. Or $U \neq 0$, donc $1$ est une valeur propre de $A$.
+\item Soit $X \in \M_{n,1}(\C)$ une colonne non nulle, de coefficients $x_1,\dots,x_n$, telle que $AX=\lambda X$. L'idée est de regarder la ligne correspondant au plus grand coefficient de $X$ (en module). Soit donc $i$ tel que $\abs{x_i}=\max_j\abs{x_j}$, et on a $\abs{x_i}>0$ car $X \neq 0$. La $i$-ième ligne de l'égalité $AX=\lambda X$ donne $\lambda x_i=\dsum{j=1}{n}a_{ij}x_j$ d'où, par l'inégalité triangulaire,
+$$\abs{\lambda}\abs{x_i} \leq \dsum{j=1}{n}a_{ij}\abs{x_j} \leq \abs{x_i}\dsum{j=1}{n}a_{ij}=\abs{x_i}.$$
+Il suffit alors de diviser par $\abs{x_i}>0$ pour obtenir $\abs{\lambda} \leq 1$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{commun}
+On sait que $E$ est un $\C$-espace vectoriel de dimension finie non nulle, donc $u$ possède une valeur propre $\lambda$. Notons $F=\Ker(u-\lambda\Id_E) \neq \set{0}$ le sous-espace propre associé.
+
+Montrons que $F$ est stable par $v$. Si $x \in F$, alors $u\of{v(x)}=v\of{u(x)}=\lambda v(x)$ donc $v(x) \in F$.
+
+On peut donc considérer l'endomorphisme de $F$ induit par $v$ et, pour la même raison que $u$, il possède une valeur propre $\mu \in \C$. Il existe ainsi $x \in F$ non nul tel que $v(x)=\mu x$. Or $x \in F$ donc $u(x)=\lambda x$, et $x$ est un vecteur propre commun à $u$ et $v$.
+\end{corrige}
+
+\begin{corrige}{codiag}
+On note $\lambda_1,\dots,\lambda_r$ les valeurs propres de $f$ et $E_i=\Ker(f-\lambda_i\Id_E)$. L'endomorphisme $f$ est diagonalisable donc $E=E_1 \oplus \dots \oplus E_r$. L'idée est de diagonaliser $g$ sur chacun des $E_i$.
+
+Pour cela, vérifions que chaque $E_i$ est stable par $g$ : si $f(x)=\lambda_ix$, alors $f\of{g(x)}=g\of{f(x)}=\lambda_ig(x)$ donc $g(x) \in E_i$. On peut donc noter $g_i$ l'endomorphisme de $E_i$ induit par $g$.
+
+Or $g$ est diagonalisable donc il est annulé par un polynôme scindé à racines simples. Ce polynôme annule aussi $g_i$, donc $g_i$ est diagonalisable et il existe une base $\mathscr{B}_i$ de $E_i$ formée de vecteurs propres de $g$. De plus, ces vecteurs appartiennent à $E_i$ donc ce sont aussi des vecteurs propres de $f$.
+
+En réunissant les bases $\mathscr{B}_1,\dots,\mathscr{B}_r$, on obtient finalement une base de $E$ qui convient.
+\end{corrige}
+
+\begin{corrige}{spectres}
+\begin{enumerate}
+\item On note $\chi_A(X)=\det(XI_n-A)$. Soit $x \in \C^*$. On met $-xA^{-1}$ en facteur, ce qui donne
+$$\chi_{A^{-1}}(x)=\det\of{xI_n-A^{-1}}=\det\of{-xA^{-1}\of{\tfrac{1}{x}I_n-A}}=\frac{(-x)^n}{\det(A)}\,\chi_A\of{\frac{1}{x}}.$$
+Le membre de droite est bien un polynôme en $x$ car $\chi_A$ est de degré $n$. Ces deux polynômes coïncident sur $\C^*$, donc ils sont égaux.
+\item Dans $\C[X]$, le polynôme $\chi_A$ est scindé et s'écrit $\chi_A=\dprod{i=1}{n}(X-\lambda_i)$, où les $\lambda_i$ sont les valeurs propres de $A$. On a donc
+$$\chi_A(B)=\dprod{i=1}{n}(B-\lambda_iI_n) \quad \text{ et } \quad \det\of{\chi_A(B)}=\dprod{i=1}{n}\det(B-\lambda_iI_n).$$
+La matrice $\chi_A(B)$ est donc inversible si, et seulement si aucun de ces déterminants n'est nul, \cad si aucun des $\lambda_i$ n'est valeur propre de $B$. Cela signifie exactement que $\spec(A) \cap \spec(B)=\emptyset$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Polynômes annulateurs}
+
+\begin{corrige}{permut}
+On sait que l'application $\sigma \longmapsto P_\sigma$ est un morphisme de groupes. Or le groupe $\mathfrak{S}_n$ est d'ordre $m=n!$ donc $\sigma^m=\mathrm{id}$, d'où $P_\sigma^m=I_n$.
+
+Autrement dit, le polynôme $X^m-1$ annule $P_\sigma$. Ce polynôme possède $m$ racines distinctes dans $\C$ (les racines $m$-ièmes de l'unité), donc il est scindé à racines simples et $P_\sigma$ est diagonalisable dans $\M_n(\C)$.
+\end{corrige}
+
+\begin{corrige}{racinesix}
+Le polynôme $X^6-1$ annule $A$ donc les valeurs propres réelles de $A$ sont des racines réelles de ce polynôme, \cad $1$ ou $-1$.
+
+Or $A$ est diagonalisable dans $\M_n(\R)$ donc il existe $P \in \GL_n(\R)$ et une matrice diagonale $D$, dont les coefficients diagonaux sont égaux à $1$ ou $-1$, telles que $A=PDP^{-1}$. On a alors $D^2=I_n$ et par conséquent $A^2=PD^2P^{-1}=I_n$, ce qui prouve que $A$ est la matrice d'une symétrie.
+\end{corrige}
+
+\begin{corrige}{tracephi}
+Notons $\mathrm{I}$ l'identité de $\lin(E)$ et posons $\psi=\f-\mathrm{I}$, \cad $\psi(f)=\tr(f)\Id_E$. On a $\tr(\Id_E)=n$ donc
+$$\psi^2(f)=\tr(f)\,\psi(\Id_E)=n\tr(f)\Id_E=n\,\psi(f).$$
+Ainsi $\psi \circ (\psi-n\mathrm{I})=0$, ce qui s'écrit $(\f-\mathrm{I}) \circ \of{\f-(n+1)\mathrm{I}}=0$. Le polynôme $P=(X-1)(X-n-1)$ annule donc $\f$, et le polynôme minimal de $\f$ divise $P$.
+
+Ce n'est pas $X-1$, car $\f(\Id_E)=(n+1)\Id_E \neq \Id_E$. Ce n'est pas non plus $X-n-1$ : en effet, $n \geq 2$ donc il existe $f$ non nul de trace nulle, et on a $\f(f)=f \neq (n+1)f$. On en conclut que le polynôme minimal est
+$$P=(X-1)(X-n-1).$$
+Il est scindé à racines simples donc $\f$ est diagonalisable.
+\end{corrige}
+
+\begin{corrige}{racinesimple}
+On a $P(0)=0$ donc on peut écrire $P=XQ$. En dérivant, $P'(0)=Q(0)$ d'où $Q(0) \neq 0$ et, quitte à diviser $P$ par $Q(0)$, on peut supposer que $Q(0)=1$. Il existe alors $S \in \K[X]$ tel que $Q=1+XS$.
+
+\underline{Somme} : soit $x \in E$. On a $\Id_E=Q(u)-u \circ S(u)$ donc
+$$x=Q(u)(x)-u\of{S(u)(x)}.$$
+Le premier vecteur appartient à $\Ker(u)$ car $u \circ Q(u)=P(u)=0$, et le second appartient à $\im(u)$. On a donc $E=\Ker(u)+\im(u)$.
+
+\underline{Intersection} : soit $x \in \Ker(u) \cap \im(u)$. On a $u(x)=0$ et il existe $y \in E$ tel que $x=u(y)$. Calculons $Q(u)(x)$ de deux façons. D'une part, $Q(u)(x)=Q(u) \circ u(y)=P(u)(y)=0$. D'autre part, $Q(u)(x)=x+S(u)\of{u(x)}=x$. On a donc $x=0$.
+
+Finalement, $E=\Ker(u) \oplus \im(u)$.
+\end{corrige}
+
+\begin{corrige}{rangpair}
+\begin{enumerate}
+\item Si $x \in \im(u)$, alors $u(x) \in \im(u)$ (c'est vrai pour n'importe quel vecteur $x$ !) donc $\im(u)$ est stable par $u$.
+\item Soit $y \in E$ tel que $x=u(y)$. On a $u^2(x)=u^3(y)=-u(y)=-x$.
+\item D'après la question 2, $v^2=-\Id_{\im(u)}$ donc $v \circ (-v)=(-v) \circ v=\Id_{\im(u)}$. Ainsi, $v$ est un automorphisme et $v^{-1}=-v$.
+\item Notons $r=\rg(u)=\dim\of{\im(u)}$. En prenant le déterminant dans l'égalité $v^2=-\Id_{\im(u)}$, il vient $\det(v)^2=(-1)^r$. Or $\det(v)$ est un réel donc $(-1)^r \geq 0$, ce qui prouve que $r$ est pair.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{minimal}
+\begin{enumerate}
+\item \underline{Dans $\M_2(\R)$ et $\M_2(\C)$}, la réponse est oui. Prenons $A=\begin{pmatrix} 0&-1 \\ 1&0 \end{pmatrix}$. On a $A^2=-I_2$ donc $X^2+1$ annule $A$. De plus, si $A$ avait un polynôme annulateur de degré $1$, elle serait de la forme $\lambda I_2$, ce qui est faux.
+
+\underline{Dans $\M_3(\C)$}, la réponse est encore oui : la matrice diagonale de coefficients diagonaux $i$, $i$ et $-i$ convient, car son polynôme minimal est $(X-i)(X+i)=X^2+1$.
+
+\underline{Dans $\M_3(\R)$}, la réponse est non. En effet, si $A \in \M_3(\R)$, son polynôme caractéristique est réel et de degré $3$ donc il possède une racine réelle. C'est une valeur propre de $A$, donc une racine de son polynôme minimal. Or $X^2+1$ n'a pas de racine réelle.
+\item Le même argument s'applique. Soit $A \in \M_5(\R)$. Son polynôme caractéristique est réel et de degré impair donc $A$ possède une valeur propre réelle, qui est racine de son polynôme minimal. Or $(X^2+1)^2$ n'a pas de racine réelle, donc ce n'est pas le polynôme minimal de $A$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{carre}
+$\aller$ Si $A=PDP^{-1}$ avec $D$ diagonale, alors $A^2=PD^2P^{-1}$ et $D^2$ est diagonale, donc $A^2$ est diagonalisable.
+
+$\retour$ Supposons $A^2$ diagonalisable et notons $\mu_1,\dots,\mu_r$ ses valeurs propres distinctes. Elles ne sont pas nulles car $A^2$ est inversible. Le polynôme $\dprod{i=1}{r}(X-\mu_i)$ annule $A^2$, donc le polynôme
+$$Q=\dprod{i=1}{r}(X^2-\mu_i)$$
+annule $A$. Or $\mu_i \neq 0$ donc chaque $\mu_i$ possède deux racines carrées complexes distinctes. De plus, pour des indices différents, ces racines sont différentes puisque leurs carrés le sont. Ainsi, $Q$ est scindé à racines simples dans $\C[X]$ et $A$ est diagonalisable.
+
+\begin{rem} L'hypothèse \og $A$ inversible \fg{} est nécessaire. En effet, la matrice $\begin{pmatrix} 0&1 \\ 0&0 \end{pmatrix}$ n'est pas diagonalisable alors que son carré est nul.\end{rem}
+\end{corrige}
+
+\begin{corrige}{blocs}
+\underline{Puissances de $B$} : montrons par récurrence que pour tout $k \in \N$, $B^k=\begin{pmatrix} A^k&kA^k \\ 0&A^k \end{pmatrix}$. C'est vrai pour $k=0$. Si c'est vrai au rang $k$, alors
+$$B^{k+1}=\begin{pmatrix} A^k&kA^k \\ 0&A^k \end{pmatrix}\begin{pmatrix} A&A \\ 0&A \end{pmatrix}=\begin{pmatrix} A^{k+1}&(k+1)A^{k+1} \\ 0&A^{k+1} \end{pmatrix}$$
+donc c'est encore vrai au rang $k+1$, d'où le résultat.
+
+\underline{Calcul de $P(B)$} : on remarque que si $P=X^k$, alors $XP'=kX^k$. Par linéarité, on a donc pour tout $P \in \C[X]$
+$$P(B)=\begin{pmatrix} P(A)&AP'(A) \\ 0&P(A) \end{pmatrix}.$$
+
+\underline{Diagonalisation} : supposons $B$ diagonalisable. Il existe alors un polynôme $P$ scindé à racines simples tel que $P(B)=0$, et d'après ce qui précède $P(A)=0$ et $AP'(A)=0$. Or $P$ est à racines simples donc $P$ et $P'$ sont premiers entre eux et, d'après le théorème de Bezout, il existe $U,V \in \C[X]$ tels que $UP+VP'=1$. En évaluant en $A$, on obtient $V(A)P'(A)=I_n$ donc $P'(A)$ est inversible. On en déduit que $A=0$.
+
+Réciproquement, si $A=0$, alors $B=0$ est diagonalisable. Finalement, $B$ est diagonalisable si, et seulement si $A=0$.
+\end{corrige}
+
+\begin{corrige}{comatrice}
+Posons $\delta=\det(A)$. On sait que $A\,\transp{\com(A)}=\delta I_n$ donc $A(I_n-A)=\delta I_n$. Autrement dit, le polynôme $P=X^2-X+\delta$ annule $A$. Son discriminant est $1-4\delta$.
+
+Si $\delta \neq \frac{1}{4}$, alors $P$ possède deux racines distinctes dans $\C$. Il est donc scindé à racines simples et $A$ est diagonalisable.
+
+Si $\delta=\frac{1}{4}$, alors $P=\of{X-\frac{1}{2}}^2$ et $\frac{1}{2}$ est la seule valeur propre de $A$, d'où $\det(A)=\frac{1}{2^n}$. Or $\frac{1}{2^n}=\frac{1}{4}$ entraîne $n=2$, ce qui est absurde car $n \geq 3$. Ce cas est donc impossible.
+
+On en conclut que $A$ est toujours diagonalisable.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Nilpotence}
+
+\begin{corrige}{detnilp}
+On écrit $A+N=A(I_n+A^{-1}N)$, d'où $\det(A+N)=\det(A)\det(I_n+A^{-1}N)$. Il suffit donc de montrer que $\det(I_n+A^{-1}N)=1$.
+
+Posons $M=A^{-1}N$ et montrons que $M$ est nilpotente. En multipliant l'égalité $AN=NA$ par $A^{-1}$ à gauche et à droite, on voit que $A^{-1}$ et $N$ commutent. Si $N^p=0$, on a donc $M^p=(A^{-1})^pN^p=0$.
+
+Ainsi, $0$ est la seule valeur propre de $M$. Dans $\M_n(\C)$, $M$ est donc semblable à une matrice triangulaire $T$ dont la diagonale est nulle, et $I_n+M$ est semblable à $I_n+T$, qui est triangulaire avec des $1$ sur la diagonale. On en déduit que $\det(I_n+M)=1$ et finalement $\det(A+N)=\det(A)$.
+\end{corrige}
+
+\begin{corrige}{crochet}
+Montrons d'abord par récurrence que pour tout $k \in \N$, $f^k \circ g-g \circ f^k=k\,f^k$. C'est vrai pour $k=0$. Si c'est vrai au rang $k$, alors
+$$\begin{aligned}
+f^{k+1} \circ g-g \circ f^{k+1}&=f \circ (f^k \circ g-g \circ f^k)+(f \circ g-g \circ f) \circ f^k \\
+&=k\,f^{k+1}+f^{k+1}=(k+1)f^{k+1}
+\end{aligned}$$
+et c'est encore vrai au rang $k+1$.
+
+L'idée est maintenant d'interpréter cette égalité en termes de valeurs propres. Considérons l'endomorphisme $\f$ de $\lin(E)$ défini par $\f(h)=h \circ g-g \circ h$. On vient de montrer que $\f(f^k)=k\,f^k$ pour tout $k \in \N$.
+
+Supposons par l'absurde que $f$ n'est pas nilpotent. Tous les $f^k$ sont alors non nuls, donc tout entier $k$ est une valeur propre de $\f$. Or $\lin(E)$ est de dimension finie donc $\f$ n'a qu'un nombre fini de valeurs propres, ce qui est absurde. Ainsi, $f$ est nilpotent.
+\end{corrige}
+
+\begin{corrige}{traces}
+Il suffit de montrer que $0$ est la seule valeur propre de $A$. En effet, on aura alors $\chi_A=X^n$ et donc $A^n=0$ d'après le théorème de Cayley-Hamilton.
+
+Supposons par l'absurde que $A$ possède des valeurs propres non nulles. On note $\lambda_1,\dots,\lambda_r$ ces valeurs propres, deux à deux distinctes, et $m_1,\dots,m_r \geq 1$ leurs multiplicités. La matrice $A$ est trigonalisable dans $\M_n(\C)$ donc $\tr(A^k)=\dsum{i=1}{r}m_i\lambda_i^k$. En écrivant ceci pour $k \in \set{1;\dots;r}$, on obtient le système
+$$\dsum{i=1}{r}\lambda_i^k\,m_i=0$$
+d'inconnues $m_1,\dots,m_r$. En factorisant chaque colonne de son déterminant par $\lambda_i$, on fait apparaître un déterminant de Vandermonde, et le déterminant du système vaut
+$$\lambda_1\dots\lambda_r\prod_{1 \leq i<j \leq r}(\lambda_j-\lambda_i) \neq 0.$$
+Le système n'a donc que la solution nulle, ce qui est absurde puisque $m_i \geq 1$ pour tout $i$.
+\end{corrige}
+
+\begin{corrige}{fitting}
+\begin{enumerate}
+\item Pour tout $p \in \N$, on a $\Ker(u^p) \subset \Ker(u^{p+1})$. La suite des dimensions de ces noyaux est donc une suite croissante d'entiers majorée par $\dim(E)$, et par conséquent elle est constante à partir d'un certain rang $n$. Pour tout $p \geq n$, on a une inclusion et l'égalité des dimensions donc $\Ker(u^p)=\Ker(u^n)$, d'où $N=\Ker(u^n)$.
+
+De même, $\im(u^{p+1}) \subset \im(u^p)$ et, d'après le théorème du rang, $\dim\of{\im(u^p)}=\dim(E)-\dim\of{\Ker(u^p)}$ est constante pour $p \geq n$. On a donc $\im(u^p)=\im(u^n)$ pour tout $p \geq n$ et $I=\im(u^n)$.
+\item \underline{Supplémentaires} : soit $x \in N \cap I$. Il existe $y \in E$ tel que $x=u^n(y)$, et $u^n(x)=0$. On a donc $u^{2n}(y)=0$, \cad $y \in \Ker(u^{2n})=\Ker(u^n)$, d'où $x=u^n(y)=0$. Par ailleurs, $\dim(N)+\dim(I)=\dim(E)$ d'après le théorème du rang, donc $E=N \oplus I$.
+
+\underline{Stabilité} : l'endomorphisme $u$ commute avec $u^n$ donc le noyau et l'image de $u^n$ sont stables par $u$.
+
+\underline{Endomorphismes induits} : pour tout $x \in N$, on a $u^n(x)=0$ donc l'endomorphisme induit sur $N$ est nilpotent. De plus, $u(I)=u\of{\im(u^n)}=\im(u^{n+1})=\im(u^n)=I$ donc l'endomorphisme induit sur $I$ est surjectif. Or $I$ est de dimension finie, donc il est bijectif.
+\item L'endomorphisme induit sur $F$ est nilpotent donc il existe $p$ tel que $F \subset \Ker(u^p) \subset N$. Par ailleurs, l'endomorphisme induit sur $G$ est bijectif donc $G=u^p(G) \subset \im(u^p)$ pour tout $p \in \N$, d'où $G \subset I$.
+
+On en déduit que $\dim(F) \leq \dim(N)$ et $\dim(G) \leq \dim(I)$. Or $\dim(F)+\dim(G)=\dim(E)=\dim(N)+\dim(I)$ donc ces deux inégalités sont des égalités. Finalement, $F=N$ et $G=I$.
+\end{enumerate}
+\end{corrige}
+
+\end{document}

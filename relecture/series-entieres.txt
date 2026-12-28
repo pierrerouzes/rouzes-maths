@@ -1,0 +1,303 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Séries entières}}\\[0.4em]
+{\large MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Rayon de convergence}
+
+\begin{exo}{rayons}{Six rayons de convergence}{\etoiles}
+Rappeler la définition du rayon de convergence d'une série entière, puis déterminer celui des séries suivantes :
+
+\begin{minipage}[t]{0.5\linewidth}
+\begin{enumerate}
+\setlength{\itemsep}{1.5mm}
+\item $\sum\frac{(n!)^2}{(2n)!}z^{2n+1}$
+\item $\sum_{n \geq 1}n^{(-1)^n}z^n$
+\item $\sum\cos(n)z^n$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.45\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\setlength{\itemsep}{1.5mm}
+\item $\sum_{n \geq 1}\frac{n^{3n}}{(3n)!}z^{3n}$
+\item $\sum nz^{n^2}$
+\item $\sum_{n \geq 1}a_nz^n$, où $a_n$ est la $n$-ième décimale de $\sqrt{2}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Développer en série entière}
+
+\begin{exo}{usuels}{À partir des développements usuels}{\etoile}
+Développer en série entière au voisinage de $0$ les fonctions suivantes et préciser le rayon de convergence :
+\begin{enumerate}
+\setlength{\itemsep}{1.5mm}
+\item $x \longmapsto \frac{x^3+2}{x^2-1}$
+\item $x \longmapsto \frac{1}{x^4-3x^2+2}$
+\item $x \longmapsto (1-x)\ln(1-x)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{deriver}{Dériver puis intégrer}{\etoiles}
+Développer en série entière au voisinage de $0$ les fonctions $\arcsin$ et $F : x \longmapsto \dint{-\infty}{x}\frac{\dt}{1+t+t^2}$.
+\end{exo}
+
+\begin{exo}{expcomplexe}{Une intégrale d'exponentielle complexe}{\etoiles}
+Développer en série entière la fonction $f : x \longmapsto \dint{0}{\pi}\exp\of{x\e^{i\theta}}\,\mathrm{d}\theta$.
+\end{exo}
+
+\begin{exo}{sommes}{Calculer une somme}{\etoiles}
+Déterminer le rayon de convergence et la somme des séries entières suivantes :
+\begin{enumerate}
+\item $\sum_{n \geq 0}\frac{x^{2n}}{2n+1}$ ;
+\item $\sum_{n \geq 0}a_nx^n$, où $a_0=1$ et, pour $n \geq 1$, $a_n=\frac{1}{n!}\dint{0}{1}\dprod{k=0}{n-1}(t-k)\,\dt$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{bornefact}{Une condition suffisante}{\etoiles}
+Soient $a>0$ et $f : [-a;a] \longrightarrow \R$ une fonction de classe $\mathscr{C}^\infty$. On suppose qu'il existe $A,K>0$ tels que, pour tout $n \in \N$, $\norme{f^{(n)}}_\infty \leq Kn!A^n$. Montrer que $f$ est développable en série entière sur un intervalle ouvert centré en $0$.
+\end{exo}
+
+\begin{exo}{monotone}{Toutes les dérivées positives}{\etoiless}
+Soit $f : \R \longrightarrow \R$ une fonction de classe $\mathscr{C}^\infty$ telle que, pour tout $n \in \N$, $f^{(n)} \geq 0$. Montrer que $f$ est développable en série entière sur $\R$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Propriétés de la somme}
+
+\begin{exo}{cauchy}{Formules de Cauchy et de Gutzmer}{\etoiles}
+Soit $\sum a_nz^n$ une série entière de rayon de convergence $R>0$ et de somme $S$. Soit $r \in \left]0;R\right[$.
+\begin{enumerate}
+\item Montrer que, pour tout $n \in \N$, $a_n=\frac{1}{2\pi r^n}\dint{0}{2\pi}S\of{r\e^{i\theta}}\e^{-in\theta}\,\mathrm{d}\theta$.
+\item Montrer que $\frac{1}{2\pi}\dint{0}{2\pi}\abs{S\of{r\e^{i\theta}}}^2\mathrm{d}\theta=\sum_{n=0}^{+\infty}\abs{a_n}^2r^{2n}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{zeros}{Principe des zéros isolés}{\etoiles}
+Soit $(z_p)$ une suite de nombres complexes non nuls qui converge vers $0$.
+\begin{enumerate}
+\item Soit $\sum a_nz^n$ une série entière de rayon de convergence $R>0$ et de somme $f$. On suppose que $f(z_p)=0$ pour tout $p \in \N$ tel que $\abs{z_p}<R$. Montrer que tous les $a_n$ sont nuls.
+\item Que peut-on dire de deux séries entières de rayons strictement positifs, dont les sommes $f$ et $g$ vérifient $f(z_p)=g(z_p)$ à partir d'un certain rang ?
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Comportement au bord et coefficients}
+
+\begin{exo}{carres}{Un équivalent en $1$}{\etoiles}
+Déterminer un équivalent de $f(x)=\sum_{n=0}^{+\infty}x^{n^2}$ quand $x \to 1$, avec $x<1$.
+\end{exo}
+
+\begin{exo}{logn}{La série $\sum\ln(n)x^n$}{\etoiless}
+On pose $f(x)=\sum_{n=1}^{+\infty}\ln(n)x^n$ et $g(x)=\sum_{n=1}^{+\infty}a_nx^n$, avec $a_1=-1$ et, pour $n \geq 2$, $a_n=-\ln\of{1-\frac{1}{n}}-\frac{1}{n}$.
+\begin{enumerate}
+\item Déterminer les domaines de définition réels de $f$ et de $g$.
+\item Déterminer une relation entre $f$ et $g$ sur $\left]-1;1\right[$.
+\item Donner un équivalent de $f(x)$ quand $x \to 1$.
+\item Déterminer la limite de $f(x)$ quand $x \to -1$. On rappelle la formule de Wallis :
+$$\limite{n \to +\infty}{\dprod{k=1}{n}\frac{(2k)^2}{(2k-1)(2k+1)}}=\frac{\pi}{2}$$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{tauber}{Un théorème taubérien}{\etoiless}
+Soit $\sum a_nx^n$ une série entière de rayon de convergence $1$ et de somme $f$. On suppose que $f(x)$ tend vers $S \in \C$ quand $x \to 1$, avec $x<1$, et que $a_n=o\of{\frac{1}{n}}$. Montrer que la série $\sum a_n$ converge et que $\sum_{n=0}^{+\infty}a_n=S$.
+
+\textbf{\textit{Indication :}} comparer $\dsum{n=0}{N}a_n$ et $f\of{1-\frac{1}{N}}$.
+\end{exo}
+
+\begin{exo}{partitions}{Rendre la monnaie}{\etoiless}
+Soient $a_1,\dots,a_k \in \N^*$ premiers entre eux dans leur ensemble. Pour $n \in \N$, on note $u_n$ le nombre de $k$-uplets $(n_1;\dots;n_k) \in \N^k$ tels que $a_1n_1+\dots+a_kn_k=n$. Montrer que
+$$u_n \underset{n \to +\infty}{\sim} \frac{1}{a_1a_2\dots a_k} \times \frac{n^{k-1}}{(k-1)!}$$
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Rayon de convergence}
+
+\begin{corrige}{rayons}
+On rappelle que le rayon de convergence de $\sum a_nz^n$ est $R=\sup\set{r \geq 0 ~|~ \text{la suite } (a_nr^n) \text{ est bornée}}$, qui appartient à $\left[0;+\infty\right[ \cup \set{+\infty}$. La série converge absolument si $\abs{z}<R$ et diverge si $\abs{z}>R$.
+\begin{enumerate}
+\item Pour $z \neq 0$, posons $u_n=\abs{\frac{(n!)^2}{(2n)!}z^{2n+1}}$. On a $\frac{u_{n+1}}{u_n}=\frac{(n+1)^2}{(2n+1)(2n+2)}\abs{z}^2$, qui tend vers $\frac{\abs{z}^2}{4}$. D'après la règle de d'Alembert, la série converge si $\abs{z}<2$ et diverge si $\abs{z}>2$ donc $R=2$.
+\item Pour tout $n \geq 1$, on a $\frac{1}{n} \leq n^{(-1)^n} \leq n$. Or les séries $\sum\frac{z^n}{n}$ et $\sum nz^n$ ont toutes les deux pour rayon de convergence $1$ donc, par comparaison, $R=1$.
+\item La suite $\of{\cos(n)}$ est bornée donc $R \geq 1$. Montrons qu'elle ne tend pas vers $0$. Si c'était le cas, la suite extraite $\of{\cos(2n)}$ tendrait aussi vers $0$. Or $\cos(2n)=2\cos^2(n)-1$ tendrait vers $-1$, ce qui est absurde. La série diverge donc (grossièrement) pour $z=1$, d'où $R \leq 1$, et finalement $R=1$.
+\item Pour $z \neq 0$, on pose $u_n=\frac{n^{3n}}{(3n)!}\abs{z}^{3n}$. On a
+$$\frac{u_{n+1}}{u_n}=\of{1+\frac{1}{n}}^{3n} \times \frac{(n+1)^3}{(3n+1)(3n+2)(3n+3)}\abs{z}^3$$
+qui tend vers $\frac{\e^3}{27}\abs{z}^3$. Cette limite est strictement inférieure à $1$ si, et seulement si $\abs{z}<\frac{3}{\e}$ donc $R=\frac{3}{\e}$.
+\item Si $\abs{z}<1$, alors $n\abs{z}^{n^2} \leq n\abs{z}^n$ donc la série converge absolument. Si $\abs{z}>1$, le terme général ne tend pas vers $0$. On a donc $R=1$.
+\item On a $0 \leq a_n \leq 9$ donc $R \geq 1$. Par ailleurs, $\sqrt{2}$ n'est pas un nombre décimal donc $a_n \geq 1$ pour une infinité d'entiers $n$. La suite $(a_n)$ ne tend donc pas vers $0$, et la série diverge pour $z=1$, d'où $R \leq 1$. Ainsi, $R=1$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Développer en série entière}
+
+\begin{corrige}{usuels}
+\begin{enumerate}
+\item Une division euclidienne donne $x^3+2=x(x^2-1)+x+2$ donc, pour $\abs{x}<1$, on a
+$$\frac{x^3+2}{x^2-1}=x-\frac{x+2}{1-x^2}=x-(x+2)\sum_{n=0}^{+\infty}x^{2n}=-2\sum_{n=0}^{+\infty}x^{2n}-\sum_{n=1}^{+\infty}x^{2n+1}.$$
+Le rayon de convergence est $1$.
+\item On a $x^4-3x^2+2=(1-x^2)(2-x^2)$ et $\frac{1}{(1-x^2)(2-x^2)}=\frac{1}{1-x^2}-\frac{1}{2-x^2}$. Pour $\abs{x}<1$, il vient donc
+$$\frac{1}{x^4-3x^2+2}=\sum_{n=0}^{+\infty}x^{2n}-\frac{1}{2}\sum_{n=0}^{+\infty}\of{\frac{x^2}{2}}^n=\sum_{n=0}^{+\infty}\of{1-\frac{1}{2^{n+1}}}x^{2n}.$$
+Les coefficients non nuls tendent vers $1$ donc le rayon de convergence est $1$.
+\item Pour $\abs{x}<1$, on sait que $\ln(1-x)=-\sum_{n=1}^{+\infty}\frac{x^n}{n}$. En multipliant par $1-x$ et en décalant l'indice dans la seconde somme, on obtient
+$$(1-x)\ln(1-x)=-\sum_{n=1}^{+\infty}\frac{x^n}{n}+\sum_{n=2}^{+\infty}\frac{x^n}{n-1}=-x+\sum_{n=2}^{+\infty}\frac{x^n}{n(n-1)}.$$
+Le rayon de convergence est encore $1$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{deriver}
+Dans les deux cas, c'est la dérivée qui se développe facilement. Il suffit ensuite d'intégrer terme à terme.
+
+\underline{Fonction $\arcsin$} : pour $\abs{x}<1$, on a $\arcsin'(x)=(1-x^2)^{-\frac{1}{2}}$. Or, pour $\abs{u}<1$,
+$$(1-u)^{-\frac{1}{2}}=\sum_{n=0}^{+\infty}\frac{1 \times 3 \times \dots \times (2n-1)}{2^nn!}u^n$$
+et $1 \times 3 \times \dots \times (2n-1)=\frac{(2n)!}{2^nn!}$ donc
+$$\arcsin'(x)=\sum_{n=0}^{+\infty}\frac{(2n)!}{4^n(n!)^2}x^{2n}.$$
+On intègre terme à terme, sachant que $\arcsin(0)=0$. Pour $\abs{x}<1$, on a donc
+$$\arcsin(x)=\sum_{n=0}^{+\infty}\frac{(2n)!}{4^n(n!)^2(2n+1)}x^{2n+1}.$$
+\underline{Fonction $F$} : l'intégrale existe car $t \longmapsto \frac{1}{1+t+t^2}$ est continue sur $\R$ et équivalente à $\frac{1}{t^2}$ en $-\infty$. L'astuce consiste à multiplier le numérateur et le dénominateur par $1-x$. Pour $\abs{x}<1$, il vient
+$$F'(x)=\frac{1}{1+x+x^2}=\frac{1-x}{1-x^3}=\sum_{n=0}^{+\infty}\of{x^{3n}-x^{3n+1}}.$$
+Il reste à déterminer $F(0)$. On a $1+t+t^2=\of{t+\frac{1}{2}}^2+\frac{3}{4}$ donc
+$$F(0)=\left[\frac{2}{\sqrt{3}}\arctan\of{\frac{2t+1}{\sqrt{3}}}\right]_{-\infty}^0=\frac{2}{\sqrt{3}}\of{\frac{\pi}{6}+\frac{\pi}{2}}=\frac{4\pi}{3\sqrt{3}}.$$
+Finalement, pour $\abs{x}<1$,
+$$F(x)=\frac{4\pi}{3\sqrt{3}}+\sum_{n=0}^{+\infty}\of{\frac{x^{3n+1}}{3n+1}-\frac{x^{3n+2}}{3n+2}}.$$
+\end{corrige}
+
+\begin{corrige}{expcomplexe}
+Soit $x \in \R$. Pour tout $\theta \in [0;\pi]$, on a $\exp\of{x\e^{i\theta}}=\sum_{n=0}^{+\infty}\frac{x^n\e^{in\theta}}{n!}$. Or $\abs{\frac{x^n\e^{in\theta}}{n!}} \leq \frac{\abs{x}^n}{n!}$, qui est le terme général d'une série convergente et qui ne dépend pas de $\theta$. La convergence est donc normale sur le segment $[0;\pi]$, ce qui permet d'échanger la somme et l'intégrale :
+$$f(x)=\sum_{n=0}^{+\infty}\frac{x^n}{n!}\dint{0}{\pi}\e^{in\theta}\,\mathrm{d}\theta.$$
+Pour $n=0$, l'intégrale est égale à $\pi$. Pour $n \geq 1$, elle est égale à $\frac{(-1)^n-1}{in}$, \cad $0$ si $n$ est pair et $\frac{2i}{n}$ si $n$ est impair. On en déduit que, pour tout $x \in \R$,
+$$f(x)=\pi+2i\sum_{p=0}^{+\infty}\frac{x^{2p+1}}{(2p+1)(2p+1)!}.$$
+\end{corrige}
+
+\begin{corrige}{sommes}
+\begin{enumerate}
+\item Pour $x \neq 0$, le quotient de deux termes consécutifs tend vers $x^2$ donc $R=1$. Soit $x \in \left]-1;1\right[$. Pour se débarrasser du dénominateur, on pose $h(x)=\sum_{n=0}^{+\infty}\frac{x^{2n+1}}{2n+1}$, de sorte que $h'(x)=\sum_{n=0}^{+\infty}x^{2n}=\frac{1}{1-x^2}=\frac{1}{2}\of{\frac{1}{1-x}+\frac{1}{1+x}}$. Or $h(0)=0$ donc $h(x)=\frac{1}{2}\ln\of{\frac{1+x}{1-x}}$. La somme cherchée est par conséquent
+$$\frac{1}{2x}\ln\of{\frac{1+x}{1-x}} \text{ si } 0<\abs{x}<1, \quad \text{ et } 1 \text{ si } x=0.$$
+\item Pour $t \in [0;1]$, posons $c_n(t)=\frac{1}{n!}\dprod{k=0}{n-1}(t-k)$, avec $c_0(t)=1$. Pour tout $n \geq 1$, on a
+$$\abs{c_n(t)}=\frac{t}{n!}\dprod{k=1}{n-1}(k-t) \leq \frac{(n-1)!}{n!} \leq 1$$
+donc $\abs{a_n} \leq 1$, et par suite $R \geq 1$. Soit $x \in \left]-1;1\right[$. On remarque que les $c_n(t)$ sont les coefficients du développement de $(1+x)^t$. De plus, $\abs{c_n(t)x^n} \leq \abs{x}^n$ donc la série de fonctions $\sum c_n(t)x^n$ converge normalement sur $[0;1]$. On peut donc échanger la somme et l'intégrale et, pour $x \neq 0$, il vient
+$$\sum_{n=0}^{+\infty}a_nx^n=\dint{0}{1}(1+x)^t\,\dt=\left[\frac{\e^{t\ln(1+x)}}{\ln(1+x)}\right]_0^1=\frac{x}{\ln(1+x)}.$$
+Pour $x=0$, la somme est égale à $1$.
+
+\underline{Le rayon est égal à $1$} : posons $S(x)=\frac{x}{\ln(1+x)}$. On a $S'(x)=\frac{1}{\ln(1+x)}-\frac{x}{(1+x)\ln^2(1+x)}$, qui tend vers $+\infty$ lorsque $x$ tend vers $-1$. Supposons par l'absurde que $R>1$. La somme de la série serait de classe $\mathscr{C}^1$ au voisinage de $-1$ donc $S'$ y serait bornée, ce qui est absurde. On a donc $R=1$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{bornefact}
+Il s'agit de montrer que le reste de la formule de Taylor tend vers $0$. Soient $x \in [-a;a]$ et $n \in \N$. D'après l'inégalité de Taylor-Lagrange, on a
+$$\abs{f(x)-\dsum{k=0}{n}\frac{f^{(k)}(0)}{k!}x^k} \leq \frac{\abs{x}^{n+1}}{(n+1)!}\norme{f^{(n+1)}}_\infty \leq K\of{A\abs{x}}^{n+1}.$$
+Posons $r=\min\of{a;\frac{1}{A}}>0$. Si $\abs{x}<r$, alors $A\abs{x}<1$ donc le majorant tend vers $0$ lorsque $n$ tend vers $+\infty$. On en conclut que $f(x)=\sum_{k=0}^{+\infty}\frac{f^{(k)}(0)}{k!}x^k$ pour tout $x \in \left]-r;r\right[$.
+\end{corrige}
+
+\begin{corrige}{monotone}
+Pour $x \in \R$ et $n \in \N$, on note $R_n(x)=f(x)-\dsum{k=0}{n}\frac{f^{(k)}(0)}{k!}x^k$. Fixons $y>0$ et montrons que $R_n(x)$ tend vers $0$ dès que $\abs{x}<y$. L'idée est de comparer $R_n(x)$ à $R_n(y)$.
+
+D'après la formule de Taylor avec reste intégral, puis en posant $t=xu$, on a
+$$R_n(x)=\dint{0}{x}\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,\dt=\frac{x^{n+1}}{n!}\dint{0}{1}(1-u)^nf^{(n+1)}(xu)\,\du.$$
+Par ailleurs, la dérivée de $f^{(n+1)}$ est $f^{(n+2)} \geq 0$ donc $f^{(n+1)}$ est croissante. Si $\abs{x}<y$ et $u \in [0;1]$, alors $xu \leq yu$ donc $0 \leq f^{(n+1)}(xu) \leq f^{(n+1)}(yu)$. On en déduit que
+$$\abs{R_n(x)} \leq \frac{\abs{x}^{n+1}}{n!}\dint{0}{1}(1-u)^nf^{(n+1)}(yu)\,\du=\of{\frac{\abs{x}}{y}}^{n+1}R_n(y).$$
+Or tous les termes de la somme $\dsum{k=0}{n}\frac{f^{(k)}(0)}{k!}y^k$ sont positifs donc $R_n(y) \leq f(y)$. Il vient $\abs{R_n(x)} \leq \of{\frac{\abs{x}}{y}}^{n+1}f(y)$, qui tend vers $0$ lorsque $n$ tend vers $+\infty$.
+
+Ainsi, $f$ est la somme de sa série de Taylor sur $\left]-y;y\right[$, et ce pour tout $y>0$, donc $f$ est développable en série entière sur $\R$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Propriétés de la somme}
+
+\begin{corrige}{cauchy}
+On a $r<R$ donc la série $\sum\abs{a_k}r^k$ converge, et c'est ce qui va permettre d'échanger les sommes et les intégrales.
+\begin{enumerate}
+\item On a $S\of{r\e^{i\theta}}\e^{-in\theta}=\sum_{k=0}^{+\infty}a_kr^k\e^{i(k-n)\theta}$. Le module du terme général est $\abs{a_k}r^k$, qui ne dépend pas de $\theta$, donc la convergence est normale sur $[0;2\pi]$ et
+$$\dint{0}{2\pi}S\of{r\e^{i\theta}}\e^{-in\theta}\,\mathrm{d}\theta=\sum_{k=0}^{+\infty}a_kr^k\dint{0}{2\pi}\e^{i(k-n)\theta}\,\mathrm{d}\theta=2\pi a_nr^n$$
+car la dernière intégrale est égale à $2\pi$ si $k=n$, et à $0$ sinon.
+\item On écrit $\abs{S\of{r\e^{i\theta}}}^2=S\of{r\e^{i\theta}}\bar{S\of{r\e^{i\theta}}}=\sum_{n=0}^{+\infty}\bar{a_n}r^n\e^{-in\theta}S\of{r\e^{i\theta}}$. La fonction $\theta \longmapsto S\of{r\e^{i\theta}}$ est bornée par $M=\sum_{n=0}^{+\infty}\abs{a_n}r^n$ donc le module du terme général est majoré par $M\abs{a_n}r^n$. La convergence est donc encore normale sur $[0;2\pi]$ et, d'après la question précédente, on a
+$$\frac{1}{2\pi}\dint{0}{2\pi}\abs{S\of{r\e^{i\theta}}}^2\mathrm{d}\theta=\sum_{n=0}^{+\infty}\bar{a_n}r^n \times \frac{1}{2\pi}\dint{0}{2\pi}S\of{r\e^{i\theta}}\e^{-in\theta}\,\mathrm{d}\theta=\sum_{n=0}^{+\infty}\bar{a_n}r^n \times a_nr^n=\sum_{n=0}^{+\infty}\abs{a_n}^2r^{2n}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{zeros}
+\begin{enumerate}
+\item Supposons par l'absurde que les $a_n$ ne sont pas tous nuls et notons $m$ le plus petit entier tel que $a_m \neq 0$. Pour $\abs{z}<R$, on peut factoriser $f(z)=z^mh(z)$ avec $h(z)=\sum_{n=0}^{+\infty}a_{n+m}z^n$. La série entière qui définit $h$ a le même rayon de convergence $R$ donc $h$ est continue en $0$, et $h(0)=a_m$.
+
+À partir d'un certain rang, on a $\abs{z_p}<R$ et donc $0=f(z_p)=z_p^mh(z_p)$. Or $z_p \neq 0$ donc $h(z_p)=0$. En faisant tendre $p$ vers $+\infty$, il vient $h(0)=0$ par continuité, \cad $a_m=0$, ce qui est absurde.
+\item Considérons la série entière dont les coefficients sont les différences des coefficients des deux séries. Son rayon de convergence est strictement positif et sa somme est $f-g$, qui s'annule en $z_p$ à partir d'un certain rang. On peut donc appliquer le raisonnement précédent, qui n'utilise que les grandes valeurs de $p$. On en conclut que les deux séries entières ont les mêmes coefficients. Autrement dit, elles sont égales.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Comportement au bord et coefficients}
+
+\begin{corrige}{carres}
+L'idée est de comparer la somme à une intégrale. Soit $x \in \left]0;1\right[$. On pose $h(t)=x^{t^2}=\e^{t^2\ln(x)}$ pour tout $t \geq 0$. On a $\ln(x)<0$ donc $h$ est positive et décroissante sur $\left[0;+\infty\right[$. On a donc $\dint{n}{n+1}h(t)\,\dt \leq h(n)$ pour tout $n \in \N$ et $h(n) \leq \dint{n-1}{n}h(t)\,\dt$ pour tout $n \geq 1$. En additionnant ces inégalités, il vient
+$$\dint{0}{+\infty}x^{t^2}\,\dt \leq f(x) \leq 1+\dint{0}{+\infty}x^{t^2}\,\dt.$$
+On calcule cette intégrale en posant $u=t\sqrt{-\ln(x)}$ :
+$$\dint{0}{+\infty}x^{t^2}\,\dt=\frac{1}{\sqrt{-\ln(x)}}\dint{0}{+\infty}\e^{-u^2}\,\du=\frac{\sqrt{\pi}}{2\sqrt{-\ln(x)}}.$$
+Elle tend vers $+\infty$ lorsque $x$ tend vers $1$ donc le terme $1$ est négligeable, et $f(x) \sim \frac{\sqrt{\pi}}{2\sqrt{-\ln(x)}}$. Enfin, $-\ln(x) \sim 1-x$ en $1$ et on obtient
+$$f(x) \underset{x \to 1}{\sim} \frac{1}{2}\sqrt{\frac{\pi}{1-x}}.$$
+\end{corrige}
+
+\begin{corrige}{logn}
+\begin{enumerate}
+\item Pour $n \geq 3$, on a $1 \leq \ln(n) \leq n$ donc le rayon de convergence de la série qui définit $f$ est $1$. Si $x=1$ ou $x=-1$, le terme général ne tend pas vers $0$. Le domaine de définition de $f$ est donc $\left]-1;1\right[$.
+
+Pour $g$, on a $-\ln\of{1-\frac{1}{n}}=\frac{1}{n}+\frac{1}{2n^2}+o\of{\frac{1}{n^2}}$ donc $a_n \sim \frac{1}{2n^2}$. Le rayon est encore $1$, mais cette fois la série converge absolument pour $\abs{x}=1$. Le domaine de définition de $g$ est donc $[-1;1]$.
+\item Pour $n \geq 2$, on remarque que $a_n=\ln(n)-\ln(n-1)-\frac{1}{n}$. Soit $x \in \left]-1;1\right[$. On a donc
+\begin{align*}
+g(x) &= -x+\sum_{n=2}^{+\infty}\ln(n)x^n-\sum_{n=2}^{+\infty}\ln(n-1)x^n-\sum_{n=2}^{+\infty}\frac{x^n}{n} \\
+&= -x+f(x)-xf(x)+\ln(1-x)+x=(1-x)f(x)+\ln(1-x)
+\end{align*}
+et on en déduit que $f(x)=\frac{g(x)-\ln(1-x)}{1-x}$.
+\item La série $\sum a_nx^n$ converge normalement sur $[-1;1]$ donc $g$ est continue sur $[-1;1]$. Ainsi, lorsque $x$ tend vers $1$, $g(x)$ tend vers $g(1)$ alors que $-\ln(1-x)$ tend vers $+\infty$, d'où
+$$f(x) \underset{x \to 1}{\sim} \frac{-\ln(1-x)}{1-x}.$$
+\item D'après la question 2, $f(x)$ tend vers $\frac{g(-1)-\ln(2)}{2}$ lorsque $x$ tend vers $-1$. Il reste donc à calculer
+$$g(-1)=1+\sum_{n=2}^{+\infty}(-1)^n\ln\of{\frac{n}{n-1}}-\sum_{n=2}^{+\infty}\frac{(-1)^n}{n}.$$
+Ces deux séries convergent d'après le critère spécial des séries alternées, car $\ln\of{\frac{n}{n-1}}=\ln\of{1+\frac{1}{n-1}}$ décroît et tend vers $0$. Pour la seconde, on sait que $\sum_{n=1}^{+\infty}\frac{(-1)^n}{n}=-\ln(2)$ donc $\sum_{n=2}^{+\infty}\frac{(-1)^n}{n}=1-\ln(2)$. Pour la première, on regroupe les termes d'indices $2k$ et $2k+1$, ce qui fait apparaître le produit de Wallis :
+$$\dsum{n=2}{2N+1}(-1)^n\ln\of{\frac{n}{n-1}}=\dsum{k=1}{N}\of{\ln\of{\frac{2k}{2k-1}}-\ln\of{\frac{2k+1}{2k}}}=\ln\of{\dprod{k=1}{N}\frac{(2k)^2}{(2k-1)(2k+1)}}$$
+qui tend vers $\ln\of{\frac{\pi}{2}}$. On a donc $g(-1)=1+\ln\of{\frac{\pi}{2}}-1+\ln(2)=\ln(\pi)$ et finalement
+$$\limite{x \to -1}{f(x)}=\frac{\ln(\pi)-\ln(2)}{2}=\frac{1}{2}\ln\of{\frac{\pi}{2}}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{tauber}
+On suit l'indication. Pour $N \geq 2$, posons $x_N=1-\frac{1}{N}$ et $S_N=\dsum{n=0}{N}a_n$. On a
+$$S_N-f(x_N)=\dsum{n=0}{N}a_n\of{1-x_N^n}-\sum_{n=N+1}^{+\infty}a_nx_N^n$$
+et nous allons montrer que chacune de ces deux sommes tend vers $0$.
+
+\underline{Première somme} : on a $1-x_N^n=(1-x_N)\of{1+x_N+\dots+x_N^{n-1}} \leq n(1-x_N)=\frac{n}{N}$ d'où
+$$\abs{\dsum{n=0}{N}a_n\of{1-x_N^n}} \leq \frac{1}{N}\dsum{n=1}{N}n\abs{a_n}.$$
+Or, par hypothèse, $n\abs{a_n}$ tend vers $0$ donc le majorant tend vers $0$ d'après le théorème de Cesàro.
+
+\underline{Seconde somme} : on pose $\varepsilon_N=\sup_{n>N}n\abs{a_n}$, qui tend vers $0$. Pour tout $n>N$, on a $\abs{a_n} \leq \frac{\varepsilon_N}{n} \leq \frac{\varepsilon_N}{N}$ donc
+$$\abs{\sum_{n=N+1}^{+\infty}a_nx_N^n} \leq \frac{\varepsilon_N}{N}\sum_{n=0}^{+\infty}x_N^n=\frac{\varepsilon_N}{N} \times \frac{1}{1-x_N}=\varepsilon_N.$$
+Ainsi, $S_N-f(x_N)$ tend vers $0$. Or $x_N$ tend vers $1$ par valeurs inférieures donc $f(x_N)$ tend vers $S$, et par suite $S_N$ aussi. On en conclut que la série $\sum a_n$ converge et que sa somme est $S$.
+\end{corrige}
+
+\begin{corrige}{partitions}
+\underline{Série génératrice} : l'idée est d'étudier la série entière dont les coefficients sont les $u_n$. Pour $\abs{x}<1$, un produit de Cauchy de $k$ séries géométriques donne
+$$\sum_{n=0}^{+\infty}u_nx^n=\dprod{i=1}{k}\of{\sum_{n_i=0}^{+\infty}x^{a_in_i}}=\dprod{i=1}{k}\frac{1}{1-x^{a_i}}$$
+et on note $F(x)$ cette fraction rationnelle.
+
+\underline{Pôles} : les pôles de $F$ sont des racines de l'unité. Le nombre $1$ est racine simple de chacun des polynômes $1-X^{a_i}$ donc c'est un pôle d'ordre $k$. Soit $\omega \neq 1$ un autre pôle, et supposons par l'absurde qu'il est aussi d'ordre $k$. On a alors $\omega^{a_i}=1$ pour tout $i$. Or, d'après le théorème de Bézout, il existe des entiers relatifs $v_i$ tels que $a_1v_1+\dots+a_kv_k=1$ donc $\omega=\omega^{a_1v_1+\dots+a_kv_k}=1$, ce qui est absurde. Ainsi, les pôles autres que $1$ sont d'ordre au plus $k-1$.
+
+\underline{Décomposition en éléments simples} : la partie entière est nulle donc $F$ est une combinaison linéaire de fractions de la forme $\frac{1}{\of{1-\frac{x}{\omega}}^j}$, où $\omega$ est un pôle et $j$ est inférieur ou égal à son ordre. Le coefficient de $x^n$ dans une telle fraction est
+$$\binom{n+j-1}{j-1}\frac{1}{\omega^n}.$$
+Or $\abs{\omega}=1$ donc son module est équivalent à $\frac{n^{j-1}}{(j-1)!}$. Le seul terme pour lequel $j=k$ est celui de la forme $\frac{c}{(1-x)^k}$, et tous les autres donnent donc des termes négligeables devant $n^{k-1}$. On en déduit que, si $c \neq 0$, alors $u_n \sim c\,\frac{n^{k-1}}{(k-1)!}$.
+
+\underline{Calcul de $c$} : on a
+$$c=\limite{x \to 1}{(1-x)^kF(x)}=\limite{x \to 1}{\dprod{i=1}{k}\frac{1-x}{1-x^{a_i}}}=\limite{x \to 1}{\dprod{i=1}{k}\frac{1}{1+x+\dots+x^{a_i-1}}}=\frac{1}{a_1a_2\dots a_k}$$
+qui n'est pas nul, d'où le résultat.
+\end{corrige}
+
+\end{document}

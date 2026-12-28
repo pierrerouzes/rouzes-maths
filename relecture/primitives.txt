@@ -1,0 +1,340 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Primitives et intégrales}}\\[0.4em]
+{\large MPSI}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Calculs de primitives}
+
+\begin{exo}{fractions}{Inverses de trinômes}{\etoile}
+Déterminer une primitive des fonctions suivantes, en précisant les intervalles :
+
+\smallskip
+\quad 1)~~$x \longmapsto \frac{1}{2x^2+5x+2}$ \qquad\qquad 2)~~$x \longmapsto \frac{1}{4x^2-4x+1}$ \qquad\qquad 3)~~$x \longmapsto \frac{1}{x^2+2x+2}$
+\end{exo}
+
+\begin{exo}{ipp}{Intégrations par parties}{\etoile}
+Déterminer une primitive des fonctions suivantes, en précisant les intervalles :
+
+\smallskip
+\begin{minipage}[t]{0.32\linewidth}
+\begin{enumerate}
+\item $x \longmapsto \arcsin(x)$
+\item $x \longmapsto \arccos(x)$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $x \longmapsto \arctan(x)$
+\item $x \longmapsto x\ln(x)$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{enumerate}\setcounter{enumi}{4}
+\item $x \longmapsto x\arctan(x)$
+\item $x \longmapsto x\sin^3(x)$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{expo}{Exponentielle et fonctions circulaires}{\etoile}
+Déterminer une primitive sur $\R$ des fonctions suivantes :
+
+\smallskip
+\quad 1)~~$x \longmapsto \e^{2x}\of{2\cos(x)+3\sin(x)}$ \qquad\qquad 2)~~$x \longmapsto x\cos(x)\e^x$
+\end{exo}
+
+\begin{exo}{trigo}{Fonctions trigonométriques}{\etoiles}
+Déterminer une primitive des fonctions suivantes, en précisant les intervalles :
+
+\smallskip
+\begin{minipage}[t]{0.32\linewidth}
+\begin{enumerate}
+\item $x \longmapsto \tan(x)$
+\item $x \longmapsto \frac{1}{\sin(x)}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $x \longmapsto \frac{1}{\sin(x)+\cos(x)}$
+\item $x \longmapsto \frac{1}{2+\cos(x)}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\begin{enumerate}\setcounter{enumi}{4}
+\item $x \longmapsto \frac{1}{\sin(x)\of{1+\cos^2(x)}}$
+\item $x \longmapsto \sqrt{1+\cos(x)}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{racines}{Fonctions avec racines carrées}{\etoiles}
+Déterminer une primitive des fonctions suivantes, en précisant les intervalles :
+
+\smallskip
+\begin{minipage}[t]{0.32\linewidth}
+\begin{enumerate}
+\item $x \longmapsto \sqrt{\e^x-1}$
+\item $x \longmapsto \frac{1}{\sqrt{x(1-x)}}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $x \longmapsto \frac{x^2}{(2-x^3)\sqrt{1-x^3}}$
+\item $x \longmapsto \sqrt{x^2+1}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\begin{enumerate}\setcounter{enumi}{4}
+\item $x \longmapsto \sqrt{1-\frac{1}{x}}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{rationnelles}{Deux calculs plus longs}{\etoiles}
+Déterminer une primitive des fonctions suivantes, en précisant les intervalles :
+
+\smallskip
+\quad 1)~~$x \longmapsto \ln(1+x+x^2)$ \qquad\qquad 2)~~$x \longmapsto \frac{2x-1}{(x+1)^2(x^2+x+1)}$
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Calculs d'intégrales}
+
+\begin{exo}{intipp}{Intégration par parties}{\etoile}
+Calculer les intégrales suivantes, où $n \in \N$ :
+
+\smallskip
+\quad 1)~~$\dint{0}{1}\ln(1+t^2)\dt$ \qquad\quad 2)~~$\dint{1}{\e}t^n\ln(t)\dt$ \qquad\quad 3)~~$\dint{1}{\e^\pi}\sin\of{\ln(t)}\dt$ \qquad\quad 4)~~$\dint{1}{2}\frac{\ln(1+t)}{t^2}\dt$
+\end{exo}
+
+\begin{exo}{sinquatre}{Une puissance de sinus}{\etoile}
+Calculer $\dint{0}{\frac{\pi}{2}}\sin^4(x)\dx$.
+\end{exo}
+
+\begin{exo}{chgt}{Changements de variable}{\etoiles}
+Calculer les intégrales suivantes :
+
+\smallskip
+\quad 1)~~$\dint{0}{1}\frac{\dx}{\sqrt{\e^x+1}}$ \qquad\qquad 2)~~$\dint{0}{1}x\sqrt{\frac{1-x}{1+x}}\dx$
+\end{exo}
+
+\begin{exo}{sincos}{Deux intégrales égales}{\etoiles}
+\begin{enumerate}
+\item Montrer que $\dint{0}{\frac{\pi}{2}}\frac{\cos(t)}{\cos(t)+\sin(t)}\dt=\dint{0}{\frac{\pi}{2}}\frac{\sin(t)}{\cos(t)+\sin(t)}\dt=\frac{\pi}{4}$.
+\item En déduire $\dint{0}{1}\frac{\dt}{\sqrt{1-t^2}+t}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{lntan}{Logarithme et tangente}{\etoiles}
+Calculer $$I=\dint{0}{\frac{\pi}{4}}\ln\of{1+\tan(x)}\dx \qquad \text{et} \qquad J=\dint{0}{\frac{\pi}{4}}\ln\of{\frac{2}{1+\tan(x)}}\dx.$$
+\end{exo}
+
+\begin{exo}{symetrie}{Une symétrie bien utile}{\etoiles}
+Calculer $I=\dint{0}{\pi}\frac{x\sin(x)}{1+\cos^2(x)}\dx$.
+\end{exo}
+
+\begin{exo}{suite}{Une suite d'intégrales}{\etoiles}
+Pour $n \in \N$, calculer $I_n=\dint{0}{1}u^n\sqrt{1-u}\du$ sous forme factorisée.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Fonctions définies par une intégrale}
+
+\begin{exo}{max}{Intégrale d'un maximum}{\etoile}
+Déterminer une expression explicite de $f(x)=\dint{0}{1}\max(x\,;t)\dt$ pour tout $x \in \R$.
+\end{exo}
+
+\begin{exo}{bornes}{Une fonction constante}{\etoiless}
+Pour $x \in \R$, on définit $f(x)=\dint{0}{\sin^2(x)}\arcsin\of{\sqrt{t}}\dt+\dint{0}{\cos^2(x)}\arccos\of{\sqrt{t}}\dt$.
+\begin{enumerate}
+\item Montrer que $f$ est bien définie.
+\item Montrer que $f$ est dérivable sur $\R$ et calculer $f'(x)$ pour tout $x \in \R$.
+\item En déduire une expression simplifiée de $f(x)$ pour tout $x \in \R$.
+\end{enumerate}
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+Dans les exercices sur les primitives, $F$ désigne une primitive de la fonction $f$ étudiée. Les autres s'obtiennent en ajoutant une constante sur chaque intervalle.
+
+\needspace{14\baselineskip}
+\section{Calculs de primitives}
+
+\begin{corrige}{fractions}
+\begin{enumerate}
+\item Le dénominateur se factorise en $2x^2+5x+2=(2x+1)(x+2)$, et on a $$\frac{1}{(2x+1)(x+2)}=\frac{1}{3}\of{\frac{2}{2x+1}-\frac{1}{x+2}}.$$ Une primitive est donc $F(x)=\frac{1}{3}\ln\abs{\frac{2x+1}{x+2}}$ sur chacun des intervalles $\left]-\infty;-2\right[$, $\left]-2;-\frac{1}{2}\right[$ et $\left]-\frac{1}{2};+\infty\right[$.
+\item On reconnaît une identité remarquable : $4x^2-4x+1=(2x-1)^2$. On en déduit que $F(x)=-\frac{1}{2(2x-1)}$ convient sur $\left]-\infty;\frac{1}{2}\right[$ et sur $\left]\frac{1}{2};+\infty\right[$.
+\item Ici, le trinôme n'a pas de racine réelle et on le met sous forme canonique : $x^2+2x+2=(x+1)^2+1$. Une primitive sur $\R$ est donc $F(x)=\arctan(x+1)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{ipp}
+\begin{enumerate}
+\item L'astuce consiste à dériver $\arcsin$ et à intégrer $1$. Sur $\left]-1;1\right[$, on a
+$$F(x)=x\arcsin(x)-\int \frac{x}{\sqrt{1-x^2}}\dx=x\arcsin(x)+\sqrt{1-x^2}.$$
+De plus, $F$ est continue sur $[-1;1]$ et $F'(x)=\arcsin(x)$ admet une limite finie en $\pm 1$ donc, d'après le théorème de la limite de la dérivée, $F'=f$ sur $[-1;1]$.
+\item De la même façon, $F(x)=x\arccos(x)-\sqrt{1-x^2}$ convient sur $[-1;1]$.
+\item Sur $\R$, on a $F(x)=x\arctan(x)-\int \frac{x}{1+x^2}\dx=x\arctan(x)-\frac{1}{2}\ln(1+x^2)$.
+\item Sur $\left]0;+\infty\right[$, on a $F(x)=\frac{x^2}{2}\ln(x)-\int \frac{x}{2}\dx=\frac{x^2}{2}\ln(x)-\frac{x^2}{4}$.
+\item Sur $\R$, on choisit $\frac{x^2+1}{2}$ comme primitive de $x$ (plutôt que $\frac{x^2}{2}$) pour simplifier le calcul : $F(x)=\frac{x^2+1}{2}\arctan(x)-\int \frac{1}{2}\dx=\frac{(x^2+1)\arctan(x)-x}{2}$.
+\item On commence par chercher une primitive de $\sin^3$. On a $\sin^3(x)=\sin(x)\of{1-\cos^2(x)}$, dont une primitive est $G(x)=\frac{\cos^3(x)}{3}-\cos(x)$. Il vient $F(x)=xG(x)-\int G(x)\dx$. De même, $\cos^3(x)=\cos(x)\of{1-\sin^2(x)}$ a pour primitive $\sin(x)-\frac{\sin^3(x)}{3}$ donc une primitive de $G$ est $-\frac{2}{3}\sin(x)-\frac{\sin^3(x)}{9}$. Finalement, sur $\R$,
+$$F(x)=x\of{\frac{\cos^3(x)}{3}-\cos(x)}+\frac{2}{3}\sin(x)+\frac{\sin^3(x)}{9}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{expo}
+\begin{enumerate}
+\item On cherche une primitive de la forme $F(x)=\e^{2x}\of{A\cos(x)+B\sin(x)}$. On a alors $$F'(x)=\e^{2x}\of{(2A+B)\cos(x)+(2B-A)\sin(x)}$$ donc il suffit d'avoir $2A+B=2$ et $2B-A=3$. On trouve $A=\frac{1}{5}$ et $B=\frac{8}{5}$. Ainsi, $F(x)=\frac{\e^{2x}}{5}\of{\cos(x)+8\sin(x)}$ convient.
+\item On remarque que $x\cos(x)\e^x$ est la partie réelle de $x\e^{(1+i)x}$. Une intégration par parties montre qu'une primitive de $x\e^{(1+i)x}$ est
+$$\e^{(1+i)x}\of{\frac{x}{1+i}-\frac{1}{(1+i)^2}}=\frac{\e^x}{2}\of{\cos(x)+i\sin(x)}\of{x+i(1-x)}.$$
+Il ne reste plus qu'à prendre la partie réelle, et on obtient $F(x)=\frac{\e^x}{2}\of{x\cos(x)+(x-1)\sin(x)}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{trigo}
+Dans tout l'exercice, $k$ désigne un entier relatif.
+\begin{enumerate}
+\item On a $\tan=-\frac{\cos'}{\cos}$ donc $F(x)=-\ln\abs{\cos(x)}$ convient sur $\left]-\frac{\pi}{2}+k\pi;\frac{\pi}{2}+k\pi\right[$.
+\item On passe à l'angle moitié : $\sin(x)=2\sin\of{\frac{x}{2}}\cos\of{\frac{x}{2}}=2\tan\of{\frac{x}{2}}\cos^2\of{\frac{x}{2}}$. On a donc $\frac{1}{\sin(x)}=\frac{\frac{1}{2\cos^2\of{\frac{x}{2}}}}{\tan\of{\frac{x}{2}}}$, qui est de la forme $\frac{u'}{u}$ avec $u(x)=\tan\of{\frac{x}{2}}$. Une primitive est donc $F(x)=\ln\abs{\tan\of{\frac{x}{2}}}$ sur $\left]k\pi;(k+1)\pi\right[$.
+\item On a $\sin(x)+\cos(x)=\sqrt{2}\sin\of{x+\frac{\pi}{4}}$ donc on se ramène à la question précédente :
+$$F(x)=\frac{1}{\sqrt{2}}\ln\abs{\tan\of{\frac{x}{2}+\frac{\pi}{8}}} \quad \text{sur} \quad \left]-\frac{\pi}{4}+k\pi;\frac{3\pi}{4}+k\pi\right[.$$
+\item On pose $t=\tan\of{\frac{x}{2}}$. On sait que $\cos(x)=\frac{1-t^2}{1+t^2}$ et $\dx=\frac{2\dt}{1+t^2}$ d'où
+$$\int \frac{\dx}{2+\cos(x)}=\int \frac{2\dt}{3+t^2}=\frac{2}{\sqrt{3}}\arctan\of{\frac{t}{\sqrt{3}}}.$$
+Ainsi, $F(x)=\frac{2}{\sqrt{3}}\arctan\of{\frac{1}{\sqrt{3}}\tan\of{\frac{x}{2}}}$ convient sur $\left](2k-1)\pi;(2k+1)\pi\right[$.
+\item Posons $u=\cos(x)$, et donc $\du=-\sin(x)\dx$. Or $\sin^2(x)=1-u^2$ donc
+$$\int \frac{\dx}{\sin(x)(1+\cos^2(x))}=-\int \frac{\du}{(1-u^2)(1+u^2)}=-\frac{1}{2}\int \of{\frac{1}{1-u^2}+\frac{1}{1+u^2}}\du$$
+ce qui donne $$-\frac{1}{4}\ln\of{\frac{1+u}{1-u}}-\frac{1}{2}\arctan(u).$$
+Par ailleurs, $\frac{1-\cos(x)}{1+\cos(x)}=\tan^2\of{\frac{x}{2}}$ donc $$F(x)=\frac{1}{2}\ln\abs{\tan\of{\frac{x}{2}}}-\frac{1}{2}\arctan\of{\cos(x)}$$ convient sur $\left]k\pi;(k+1)\pi\right[$.
+\item On a $1+\cos(x)=2\cos^2\of{\frac{x}{2}}$ donc $f(x)=\sqrt{2}\abs{\cos\of{\frac{x}{2}}}$ (attention à ne pas oublier la valeur absolue !). Sur $[-\pi;\pi]$, on a $\cos\of{\frac{x}{2}} \geq 0$ donc $F(x)=2\sqrt{2}\sin\of{\frac{x}{2}}$ convient.
+
+En fait, $f$ est continue sur $\R$ donc elle admet des primitives sur $\R$ tout entier. Sur $\left[(2k-1)\pi;(2k+1)\pi\right]$, le signe de $\cos\of{\frac{x}{2}}$ est $(-1)^k$. On ajuste les constantes pour que $F$ soit continue, et on obtient sur cet intervalle $$F(x)=2\sqrt{2}(-1)^k\sin\of{\frac{x}{2}}+4\sqrt{2}k.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{racines}
+\begin{enumerate}
+\item On pose $u=\sqrt{\e^x-1}$, \cad $x=\ln(1+u^2)$, et on a $\dx=\frac{2u}{1+u^2}\du$. Il vient $$\int \sqrt{\e^x-1}\dx=\int \frac{2u^2}{1+u^2}\du=2u-2\arctan(u)$$ donc $F(x)=2\sqrt{\e^x-1}-2\arctan\of{\sqrt{\e^x-1}}$. Ce calcul est valable sur $\left]0;+\infty\right[$ et, d'après le théorème de la limite de la dérivée, on a en fait $F'=f$ sur $\left[0;+\infty\right[$.
+\item Avec la forme canonique, on a $x(1-x)=\frac{1}{4}\of{1-(2x-1)^2}$ donc $f(x)=\frac{2}{\sqrt{1-(2x-1)^2}}$. On reconnaît la dérivée de $F(x)=\arcsin(2x-1)$ sur $\left]0;1\right[$.
+\item On pose $u=\sqrt{1-x^3}$. On a $u^2=1-x^3$ donc $2u\du=-3x^2\dx$ et $2-x^3=1+u^2$, d'où
+$$\int \frac{x^2}{(2-x^3)\sqrt{1-x^3}}\dx=-\frac{2}{3}\int \frac{\du}{1+u^2} \quad \text{ et } \quad F(x)=-\frac{2}{3}\arctan\of{\sqrt{1-x^3}} ~ \text{ sur } \left]-\infty;1\right[.$$
+\item Une intégration par parties fait réapparaître $F$ :
+$$F(x)=x\sqrt{x^2+1}-\int \frac{x^2}{\sqrt{x^2+1}}\dx=x\sqrt{x^2+1}-F(x)+\int \frac{\dx}{\sqrt{x^2+1}}.$$
+Or la dérivée de $x \longmapsto \ln\of{x+\sqrt{x^2+1}}$ est $x \longmapsto \frac{1}{\sqrt{x^2+1}}$. On en déduit que $$F(x)=\frac{1}{2}\of{x\sqrt{x^2+1}+\ln\of{x+\sqrt{x^2+1}}}$$ convient sur $\R$.
+\item La fonction est définie sur $\left]-\infty;0\right[$ et sur $\left[1;+\infty\right[$.
+
+Pour $x>1$, on a $$f(x)=\sqrt{\frac{x-1}{x}}=\frac{x-1}{\sqrt{x^2-x}}=\frac{2x-1}{2\sqrt{x^2-x}}-\frac{1}{2\sqrt{x^2-x}}.$$ Par ailleurs, la fonction $x \longmapsto \ln\abs{2x-1+2\sqrt{x^2-x}}$ a pour dérivée $x \longmapsto \frac{1}{\sqrt{x^2-x}}$. Posons donc
+$$G(x)=\sqrt{x^2-x}-\frac{1}{2}\ln\abs{2x-1+2\sqrt{x^2-x}}.$$
+Sur $\left]1;+\infty\right[$, $F=G$ convient et, d'après le théorème de la limite de la dérivée, on a $F'=f$ sur $\left[1;+\infty\right[$. Pour $x<0$, on a $x-1<0$ donc $f(x)=-\frac{x-1}{\sqrt{x^2-x}}$, et c'est cette fois $F=-G$ qui convient.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{rationnelles}
+\begin{enumerate}
+\item Pour tout $x \in \R$, on a $x^2+x+1>0$ donc la fonction est définie sur $\R$. On intègre par parties, en choisissant $x+\frac{1}{2}$ comme primitive de $1$ :
+$$F(x)=\of{x+\frac{1}{2}}\ln(1+x+x^2)-\int \frac{2\of{x+\frac{1}{2}}^2}{x^2+x+1}\dx.$$
+Or $\of{x+\frac{1}{2}}^2=x^2+x+1-\frac{3}{4}$ donc la fonction qu'il reste à intégrer est $x \longmapsto 2-\frac{3}{2}\times\frac{1}{x^2+x+1}$. De plus, $x^2+x+1=\of{x+\frac{1}{2}}^2+\frac{3}{4}$ d'où $\int \frac{\dx}{x^2+x+1}=\frac{2}{\sqrt{3}}\arctan\of{\frac{2x+1}{\sqrt{3}}}$. Finalement, sur $\R$,
+$$F(x)=\of{x+\frac{1}{2}}\ln(1+x+x^2)-2x+\sqrt{3}\arctan\of{\frac{2x+1}{\sqrt{3}}}.$$
+\item On effectue une décomposition en éléments simples, de la forme $\frac{a}{x+1}+\frac{b}{(x+1)^2}+\frac{cx+d}{x^2+x+1}$.
+\begin{itemize}
+\item En multipliant par $(x+1)^2$ et en prenant $x=-1$, on a $b=-3$.
+\item En multipliant par $x$ et en faisant tendre $x$ vers $+\infty$, on a $a+c=0$.
+\item En prenant $x=0$, il vient $-1=a+b+d$, soit $a+d=2$.
+\item En prenant $x=1$, il vient $\frac{1}{12}=\frac{a}{2}-\frac{3}{4}+\frac{c+d}{3}$, soit $1=6a-9+4c+4d$. On remplace $c$ par $-a$ et $d$ par $2-a$, ce qui donne $10=8-2a$.
+\end{itemize}
+On a donc $a=-1$, $c=1$ et $d=3$. De plus, $\frac{x+3}{x^2+x+1}=\frac{1}{2}\times\frac{2x+1}{x^2+x+1}+\frac{5}{2}\times\frac{1}{x^2+x+1}$. En utilisant la primitive vue à la question 1, on obtient, sur $\left]-\infty;-1\right[$ et sur $\left]-1;+\infty\right[$,
+$$F(x)=-\ln\abs{x+1}+\frac{3}{x+1}+\frac{1}{2}\ln(x^2+x+1)+\frac{5}{\sqrt{3}}\arctan\of{\frac{2x+1}{\sqrt{3}}}.$$
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Calculs d'intégrales}
+
+\begin{corrige}{intipp}
+\begin{enumerate}
+\item On dérive le logarithme et on intègre $1$ :
+$$\dint{0}{1}\ln(1+t^2)\dt=\Big[t\ln(1+t^2)\Big]_0^1-\dint{0}{1}\frac{2t^2}{1+t^2}\dt=\ln(2)-2\dint{0}{1}\of{1-\frac{1}{1+t^2}}\dt=\ln(2)-2+\frac{\pi}{2}.$$
+\item De la même façon, on a
+$$\dint{1}{\e}t^n\ln(t)\dt=\left[\frac{t^{n+1}}{n+1}\ln(t)\right]_1^{\e}-\dint{1}{\e}\frac{t^n}{n+1}\dt=\frac{\e^{n+1}}{n+1}-\frac{\e^{n+1}-1}{(n+1)^2}=\frac{n\e^{n+1}+1}{(n+1)^2}.$$
+\item On commence par un changement de variable. En posant $u=\ln(t)$, \cad $t=\e^u$ et $\dt=\e^u\du$, l'intégrale devient
+$$\dint{0}{\pi}\e^u\sin(u)\du=\left[\frac{\e^u}{2}\of{\sin(u)-\cos(u)}\right]_0^\pi=\frac{\e^\pi+1}{2}$$
+où la primitive s'obtient avec deux intégrations par parties.
+\item On remarque que $\frac{1}{t(1+t)}=\frac{1}{t}-\frac{1}{1+t}$ donc
+$$\dint{1}{2}\frac{\ln(1+t)}{t^2}\dt=\left[-\frac{\ln(1+t)}{t}\right]_1^2+\dint{1}{2}\frac{\dt}{t(1+t)}=\ln(2)-\frac{\ln(3)}{2}+\left[\ln\of{\frac{t}{1+t}}\right]_1^2=3\ln(2)-\frac{3}{2}\ln(3).$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{sinquatre}
+On commence par linéariser. On a $\sin^4(x)=\of{\frac{1-\cos(2x)}{2}}^2=\frac{1-2\cos(2x)+\cos^2(2x)}{4}=\frac{3}{8}-\frac{\cos(2x)}{2}+\frac{\cos(4x)}{8}$ donc
+$$\dint{0}{\frac{\pi}{2}}\sin^4(x)\dx=\left[\frac{3x}{8}-\frac{\sin(2x)}{4}+\frac{\sin(4x)}{32}\right]_0^{\frac{\pi}{2}}=\frac{3\pi}{16}.$$
+\end{corrige}
+
+\begin{corrige}{chgt}
+\begin{enumerate}
+\item On pose $u=\sqrt{\e^x+1}$, \cad $x=\ln(u^2-1)$, et on a $\dx=\frac{2u}{u^2-1}\du$. Il vient
+$$\dint{0}{1}\frac{\dx}{\sqrt{\e^x+1}}=\dint{\sqrt{2}}{\sqrt{\e+1}}\frac{2\du}{u^2-1}=\left[\ln\of{\frac{u-1}{u+1}}\right]_{\sqrt{2}}^{\sqrt{\e+1}}=\ln\of{\frac{\sqrt{\e+1}-1}{\sqrt{\e+1}+1}}+2\ln\of{1+\sqrt{2}}$$
+car $\frac{\sqrt{2}+1}{\sqrt{2}-1}=\of{\sqrt{2}+1}^2$.
+\item On pose $x=\cos(\theta)$ avec $\theta \in \left[0;\frac{\pi}{2}\right]$, et donc $\dx=-\sin(\theta)\,\mathrm{d}\theta$. L'intérêt est que la racine se simplifie : pour $\theta \in \left]0;\frac{\pi}{2}\right]$, on a $\sqrt{\frac{1-\cos(\theta)}{1+\cos(\theta)}}=\frac{1-\cos(\theta)}{\sin(\theta)}$. On en déduit que
+$$\dint{0}{1}x\sqrt{\frac{1-x}{1+x}}\dx=\dint{0}{\frac{\pi}{2}}\cos(\theta)\of{1-\cos(\theta)}\mathrm{d}\theta=1-\frac{\pi}{4}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{sincos}
+\begin{enumerate}
+\item Notons $A$ et $B$ ces deux intégrales, qui existent car $\cos(t)+\sin(t)>0$ sur $\left[0;\frac{\pi}{2}\right]$. Le changement de variable $u=\frac{\pi}{2}-t$ échange $\sin$ et $\cos$ donc $A=B$. Or $A+B=\dint{0}{\frac{\pi}{2}}1\dt=\frac{\pi}{2}$, et on en conclut que $A=B=\frac{\pi}{4}$.
+\item On pose $t=\sin(u)$ avec $u \in \left[0;\frac{\pi}{2}\right]$. On a $\sqrt{1-t^2}=\cos(u)$ et $\dt=\cos(u)\du$ donc on retrouve l'intégrale $A$, et la valeur cherchée est $\frac{\pi}{4}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{lntan}
+L'idée est de montrer que $I=J$, puis de calculer leur somme. Posons $u=\frac{\pi}{4}-x$ dans $I$. On a $\tan\of{\frac{\pi}{4}-u}=\frac{1-\tan(u)}{1+\tan(u)}$ donc $1+\tan\of{\frac{\pi}{4}-u}=\frac{2}{1+\tan(u)}$, et par suite $I=J$.
+
+Par ailleurs, les logarithmes se simplifient dans la somme : $I+J=\dint{0}{\frac{\pi}{4}}\ln(2)\dx=\frac{\pi\ln(2)}{4}$. On a donc $I=J=\frac{\pi\ln(2)}{8}$.
+\end{corrige}
+
+\begin{corrige}{symetrie}
+C'est le facteur $x$ qui est gênant, et on s'en débarrasse avec le changement de variable $u=\pi-x$. On a $\sin(\pi-u)=\sin(u)$ et $\cos^2(\pi-u)=\cos^2(u)$ donc
+$$I=\dint{0}{\pi}\frac{(\pi-u)\sin(u)}{1+\cos^2(u)}\du=\pi\dint{0}{\pi}\frac{\sin(u)}{1+\cos^2(u)}\du-I.$$
+Il vient $I=\frac{\pi}{2}\Big[-\arctan\of{\cos(u)}\Big]_0^\pi=\frac{\pi}{2}\of{\frac{\pi}{4}+\frac{\pi}{4}}=\frac{\pi^2}{4}$.
+\end{corrige}
+
+\begin{corrige}{suite}
+On a $I_0=\left[-\frac{2}{3}(1-u)^{\frac{3}{2}}\right]_0^1=\frac{2}{3}$. Soit $n \geq 1$. On cherche une relation de récurrence, en intégrant par parties :
+$$I_n=\left[-\frac{2}{3}u^n(1-u)^{\frac{3}{2}}\right]_0^1+\frac{2n}{3}\dint{0}{1}u^{n-1}(1-u)\sqrt{1-u}\du=\frac{2n}{3}\of{I_{n-1}-I_n}.$$
+On a donc $(2n+3)I_n=2nI_{n-1}$, \cad $I_n=\frac{2n}{2n+3}I_{n-1}$, et on en déduit que
+$$I_n=\frac{2n \times (2n-2) \times \dots \times 2}{(2n+3)(2n+1) \times \dots \times 5} \times \frac{2}{3}=\frac{2^{n+1}\,n!}{3 \times 5 \times \dots \times (2n+3)}.$$
+Pour exprimer le dénominateur avec des factorielles, on fait apparaître les facteurs pairs. Il est égal à $$\frac{(2n+3)!}{2 \times 4 \times \dots \times (2n+2)}=\frac{(2n+3)!}{2^{n+1}(n+1)!}.$$ Finalement, $I_n=\frac{2^{2n+2}\,n!\,(n+1)!}{(2n+3)!}$, et cette formule est encore vraie pour $n=0$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Fonctions définies par une intégrale}
+
+\begin{corrige}{max}
+Tout dépend de la position de $x$ par rapport à l'intervalle $[0;1]$. On distingue donc trois cas.
+\begin{itemize}
+\item Si $x \leq 0$, alors $\max(x\,;t)=t$ pour tout $t \in [0;1]$ donc $f(x)=\dint{0}{1}t\dt=\frac{1}{2}$.
+\item Si $x \geq 1$, alors $\max(x\,;t)=x$ pour tout $t \in [0;1]$ donc $f(x)=x$.
+\item Si $0<x<1$, on coupe l'intégrale en $x$ avec la relation de Chasles, ce qui donne $f(x)=\dint{0}{x}x\dt+\dint{x}{1}t\dt=x^2+\frac{1-x^2}{2}=\frac{1+x^2}{2}$.
+\end{itemize}
+\end{corrige}
+
+\begin{corrige}{bornes}
+\begin{enumerate}
+\item Les fonctions $t \longmapsto \arcsin\of{\sqrt{t}}$ et $t \longmapsto \arccos\of{\sqrt{t}}$ sont continues sur $[0;1]$. Or $\sin^2(x)$ et $\cos^2(x)$ appartiennent à $[0;1]$ donc $f$ est bien définie.
+\item Notons $G$ et $H$ les primitives sur $[0;1]$ de ces deux fonctions qui s'annulent en $0$. Elles sont dérivables sur $[0;1]$ et $f(x)=G\of{\sin^2(x)}+H\of{\cos^2(x)}$ donc $f$ est dérivable sur $\R$. De plus,
+$$f'(x)=2\sin(x)\cos(x)\of{\arcsin\abs{\sin(x)}-\arccos\abs{\cos(x)}}.$$
+Posons $\theta=\arcsin\abs{\sin(x)} \in \left[0;\frac{\pi}{2}\right]$. On a $\cos(\theta)=\sqrt{1-\sin^2(x)}=\abs{\cos(x)}$ d'où $\theta=\arccos\abs{\cos(x)}$. Ainsi, $f'(x)=0$ pour tout $x \in \R$.
+\item D'après la question précédente, $f$ est constante sur $\R$. Il suffit donc de la calculer en un point bien choisi. On a $\sin^2\of{\frac{\pi}{4}}=\cos^2\of{\frac{\pi}{4}}=\frac{1}{2}$ donc, pour tout $x \in \R$,
+$$f(x)=f\of{\frac{\pi}{4}}=\dint{0}{\frac{1}{2}}\of{\arcsin\of{\sqrt{t}}+\arccos\of{\sqrt{t}}}\dt=\dint{0}{\frac{1}{2}}\frac{\pi}{2}\dt=\frac{\pi}{4}.$$
+\end{enumerate}
+\end{corrige}
+
+\end{document}

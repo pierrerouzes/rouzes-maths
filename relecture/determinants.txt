@@ -1,0 +1,280 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Déterminants}}\\[0.4em]
+{\large MPSI et MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\newcommand{\Vect}{\mathrm{Vect}}
+\newcommand{\Id}{\mathrm{Id}}
+\setcounter{MaxMatrixCols}{12}
+\needspace{14\baselineskip}
+\section{Calculs de déterminants}
+
+\begin{exo}{ecart}{Le déterminant de $\of{\abs{i-j}}$}{\etoiles}
+Soient $n \geq 2$ et $A=\of{\abs{i-j}}_{1 \leq i,j \leq n}$. Calculer $\det(A)$.
+\end{exo}
+
+\begin{exo}{maximum}{Des coefficients qui dépendent de $\max(i;j)$}{\etoiles}
+Soient $a_1,\dots,a_n \in \C$.
+\begin{enumerate}
+\item Calculer le déterminant de la matrice $\of{a_{\max(i;j)}}_{1 \leq i,j \leq n}$.
+\item En déduire les déterminants des matrices $\of{\max(i;j)}_{1 \leq i,j \leq n}$ et $\of{\min(i;j)}_{1 \leq i,j \leq n}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{affine}{Un déterminant affine en $t$}{\etoiless}
+Soient $a,b \in \R$ avec $a \neq b$ et $x_1,\dots,x_n \in \R$. On considère la matrice $M=(m_{ij}) \in \M_n(\R)$ définie par $m_{ij}=a$ si $i>j$, $m_{ij}=b$ si $i<j$ et $m_{ii}=x_i$. Pour tout $t \in \R$, on pose $P(t)=\dprod{i=1}{n}(x_i-t)$. On note $J \in \M_n(\R)$ la matrice dont tous les coefficients sont égaux à $1$.
+\begin{enumerate}
+\item Montrer que la fonction $t \longmapsto \det(M+tJ)$ est affine.
+\item En déduire $\det(M)$.
+\item Que vaut $\det(M)$ si $a=b$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{fourierdet}{Déterminant et racines de l'unité}{\etoiless}
+Soient $n \geq 2$ et $\omega=\e^{\frac{2i\pi}{n}}$. On pose $A=\of{\omega^{(k-1)(l-1)}}_{1 \leq k,l \leq n}$. On note $\bar{A}$ la matrice dont les coefficients sont les conjugués de ceux de $A$.
+\begin{enumerate}
+\item Calculer $A\bar{A}$ et en déduire $\abs{\det(A)}$.
+\item À l'aide d'un déterminant de Vandermonde, montrer que $\det(A)=n^{\frac{n}{2}}\,i^{\frac{(n-1)(3n-2)}{2}}$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Propriétés du déterminant}
+
+\begin{exo}{damier}{Changer les signes en damier}{\etoile}
+Soient $A=(a_{ij}) \in \M_n(\R)$ et $B=(b_{ij})$ la matrice définie par $b_{ij}=(-1)^{i+j}a_{ij}$. Montrer que $\det(B)=\det(A)$.
+\end{exo}
+
+\begin{exo}{iplusa2}{Le signe de $\det(I_n+A^2)$}{\etoile}
+Soit $A \in \M_n(\R)$. Montrer que $\det(I_n+A^2) \geq 0$.
+\end{exo}
+
+\begin{exo}{comatrice}{Déterminant de la comatrice}{\etoiles}
+Soient $n \geq 2$ et $A \in \M_n(\R)$. Calculer le déterminant de la comatrice de $A$ en fonction de $\det(A)$.
+\end{exo}
+
+\begin{exo}{entiers}{Matrices inversibles à coefficients entiers}{\etoiles}
+Soit $A \in \M_n(\Z)$. Déterminer une condition nécessaire et suffisante sur $\det(A)$ pour que $A$ soit inversible et que $A^{-1} \in \M_n(\Z)$.
+\end{exo}
+
+\begin{exo}{transposition}{Déterminant de la transposition}{\etoiles}
+On considère l'endomorphisme $T$ de $\M_n(\R)$ défini par $T(M)=\transp{M}$. Déterminer $\tr(T)$ et $\det(T)$.
+\end{exo}
+
+\begin{exo}{additif}{Quand le déterminant est additif}{\etoiless}
+Soit $n \geq 2$. Déterminer les matrices $A \in \M_n(\R)$ telles que, pour toute matrice $B \in \M_n(\R)$, $\det(A+B)=\det(A)+\det(B)$.
+\end{exo}
+
+\begin{exo}{derivation}{Déterminant et trace}{\etoiless}
+Soit $A \in \M_n(\R)$. On note $C_1,\dots,C_n$ les colonnes d'une matrice $M \in \M_n(\R)$ et on pose
+$$f_A(M)=\det(AC_1;C_2;\dots;C_n)+\det(C_1;AC_2;\dots;C_n)+\dots+\det(C_1;C_2;\dots;AC_n)$$
+Démontrer que, pour tout $M \in \M_n(\R)$, $f_A(M)=\tr(A)\det(M)$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Permutations}
+
+\begin{exo}{permutation}{Étude d'une permutation}{\etoile}
+Soit $\sigma=\begin{pmatrix} 1&2&3&4&5&6&7&8&9&10&11&12 \\ 3&10&7&1&2&6&4&5&12&8&9&11 \end{pmatrix} \in \mathfrak{S}_{12}$.
+\begin{enumerate}
+\item Décomposer $\sigma$ en produit de transpositions. Déterminer sa signature.
+\item Déterminer $\sigma^{2019}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{generateurs}{Des générateurs de $\mathfrak{S}_n$}{\etoile}
+Soit $n \geq 2$. Démontrer que le groupe $\mathfrak{S}_n$ est engendré par les transpositions $\tau_{12},\tau_{13},\dots,\tau_{1n}$, où $\tau_{ij}$ désigne la transposition qui échange $i$ et $j$.
+\end{exo}
+
+\begin{exo}{matperm}{Matrices de permutation}{\etoiles}
+Pour tout $\sigma \in \mathfrak{S}_n$, on note $P_\sigma \in \M_n(\R)$ la matrice dont le coefficient d'indice $(i;j)$ vaut $1$ si $i=\sigma(j)$ et $0$ sinon. Démontrer que l'application $\sigma \longmapsto P_\sigma$ est un morphisme de groupes de $\mathfrak{S}_n$ dans $\GL_n(\R)$, puis calculer $\det(P_\sigma)$.
+\end{exo}
+
+\begin{exo}{moyenne}{Moyenne des permutations}{\etoiless}
+On note $(e_1;\dots;e_n)$ la base canonique de $E=\R^n$. Pour tout $\sigma \in \mathfrak{S}_n$, on note $f_\sigma$ l'endomorphisme de $E$ défini par $f_\sigma(e_i)=e_{\sigma(i)}$ pour tout $i \in \set{1;\dots;n}$. Démontrer que
+$$p=\frac{1}{n!}\sum_{\sigma \in \mathfrak{S}_n}f_\sigma$$
+est un projecteur dont on déterminera l'image et le noyau.
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Calculs de déterminants}
+
+\begin{corrige}{ecart}
+L'idée est de faire apparaître beaucoup de zéros en retranchant à chaque ligne la précédente. On effectue donc $L_i \leftarrow L_i-L_{i-1}$, pour $i$ allant de $n$ à $2$. Pour $i \geq 2$, le nouveau coefficient d'indice $(i;j)$ est $\abs{i-j}-\abs{i-1-j}$, qui vaut $1$ si $j \leq i-1$ et $-1$ si $j \geq i$. La première ligne reste $(0~~1~~2~~\dots~~n-1)$.
+
+On effectue ensuite $C_j \leftarrow C_j+C_1$ pour tout $j \geq 2$. La première colonne contient $0$ puis des $1$ donc on obtient
+$$\det(A)=\begin{vmatrix} 0&1&2&\dots&n-1 \\ 1&0&0&\dots&0 \\ 1&2&0&\dots&0 \\ \vdots&\vdots&\ddots&\ddots&\vdots \\ 1&2&\dots&2&0 \end{vmatrix}.$$
+Il ne reste plus qu'à développer selon la dernière colonne, dont le seul coefficient non nul est $n-1$, en position $(1;n)$. Le mineur associé est celui d'une matrice triangulaire de coefficients diagonaux $1,2,\dots,2$, avec $n-2$ fois le nombre $2$, d'où
+$$\det(A)=(-1)^{n+1}(n-1)2^{n-2}=(-1)^{n-1}(n-1)2^{n-2}.$$
+\end{corrige}
+
+\begin{corrige}{maximum}
+\begin{enumerate}
+\item Notons $D_n$ ce déterminant. On a
+$$D_n=\begin{vmatrix} a_1&a_2&a_3&\dots&a_n \\ a_2&a_2&a_3&\dots&a_n \\ a_3&a_3&a_3&\dots&a_n \\ \vdots&\vdots&\vdots&&\vdots \\ a_n&a_n&a_n&\dots&a_n \end{vmatrix}.$$
+On remarque que deux lignes consécutives ont beaucoup de coefficients en commun. On effectue donc $L_i \leftarrow L_i-L_{i+1}$, pour $i$ allant de $1$ à $n-1$. Pour $i \leq n-1$, le nouveau coefficient d'indice $(i;j)$ est $a_{\max(i;j)}-a_{\max(i+1;j)}$ : il est nul si $j \geq i+1$ et vaut $a_i-a_{i+1}$ si $j \leq i$. La matrice obtenue est triangulaire inférieure, d'où
+$$D_n=(a_1-a_2)(a_2-a_3)\dots(a_{n-1}-a_n)\,a_n.$$
+\item Il suffit de prendre $a_k=k$ pour obtenir $\det\of{\max(i;j)}=(-1)^{n-1}n$.
+
+Pour le minimum, on se ramène au maximum en écrivant $\min(i;j)=n+1-\max(n+1-i;n+1-j)$. Renversons alors l'ordre des lignes et celui des colonnes : le déterminant est multiplié deux fois par le même signe donc il ne change pas, et on obtient la matrice de coefficients $n+1-\max(i;j)$. Il s'agit de $a_{\max(i;j)}$ avec $a_k=n+1-k$. Or $a_k-a_{k+1}=1$ et $a_n=1$, donc $\det\of{\min(i;j)}=1$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{affine}
+\begin{enumerate}
+\item Dans la matrice $M+tJ$, on soustrait la première colonne à toutes les autres. Les colonnes d'indice $j \geq 2$ ne dépendent alors plus de $t$, tandis que les coefficients de la première colonne sont des fonctions affines de $t$. En développant selon cette première colonne, on obtient une combinaison linéaire de fonctions affines, avec des coefficients indépendants de $t$. La fonction $D : t \longmapsto \det(M+tJ)$ est donc affine.
+\item Pour déterminer une fonction affine, il suffit de connaître deux de ses valeurs. Or la matrice $M-aJ$ est triangulaire supérieure, de coefficients diagonaux $x_i-a$, donc $D(-a)=P(a)$. De même, $M-bJ$ est triangulaire inférieure et $D(-b)=P(b)$.
+
+Écrivons $D(t)=\alpha t+\beta$. On a $-\alpha a+\beta=P(a)$ et $-\alpha b+\beta=P(b)$. En multipliant la première égalité par $b$, la seconde par $a$, puis en soustrayant, il vient $(b-a)\beta=bP(a)-aP(b)$. Or $\det(M)=D(0)=\beta$ donc
+$$\det(M)=\frac{bP(a)-aP(b)}{b-a}.$$
+\item On ne peut pas remplacer directement $b$ par $a$ dans la formule, mais on peut passer à la limite. Fixons $a$ et les $x_i$. Le déterminant de $M$ est un polynôme en $b$, donc une fonction continue de $b$. Pour $b \neq a$, on a
+$$\frac{bP(a)-aP(b)}{b-a}=P(a)-a\,\frac{P(b)-P(a)}{b-a}$$
+et on reconnaît un taux d'accroissement. En faisant tendre $b$ vers $a$, on en déduit que si $a=b$, alors $\det(M)=P(a)-aP'(a)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{fourierdet}
+\begin{enumerate}
+\item On a $\bar{\omega}=\omega^{-1}$ donc le coefficient d'indice $(k;l)$ de $A\bar{A}$ est $\dsum{m=0}{n-1}\of{\omega^{k-l}}^m$. Il vaut $n$ si $k=l$. Sinon, $\omega^{k-l} \neq 1$ et la somme géométrique vaut $\frac{1-\omega^{n(k-l)}}{1-\omega^{k-l}}=0$. Ainsi, $A\bar{A}=nI_n$.
+
+On en déduit que $\det(A)\det(\bar{A})=n^n$. Or $\det(\bar{A})=\bar{\det(A)}$ donc $\abs{\det(A)}^2=n^n$, soit $\abs{\det(A)}=n^{\frac{n}{2}}$.
+\item On connaît déjà le module, donc il reste à trouver un argument. On remarque que $A$ est la matrice de Vandermonde de $1,\omega,\dots,\omega^{n-1}$, d'où
+$$\det(A)=\prod_{0 \leq k<l \leq n-1}(\omega^l-\omega^k).$$
+En factorisant par l'angle moitié, on a
+$$\omega^l-\omega^k=\e^{\frac{i\pi(k+l)}{n}} \times 2i\sin\of{\frac{\pi(l-k)}{n}}$$
+et chaque sinus est strictement positif car $0<l-k<n$. Il y a $\frac{n(n-1)}{2}$ facteurs donc un argument de $\det(A)$ est
+$$\theta=\frac{\pi}{2} \times \frac{n(n-1)}{2}+\frac{\pi}{n}\sum_{0 \leq k<l \leq n-1}(k+l).$$
+Dans cette dernière somme, chaque entier $m \in \set{0;\dots;n-1}$ apparaît dans $n-1$ couples, donc elle vaut $(n-1) \times \frac{n(n-1)}{2}$. Il vient
+$$\theta=\frac{\pi}{2}\of{\frac{n(n-1)}{2}+(n-1)^2}=\frac{\pi}{2} \times \frac{(n-1)(3n-2)}{2}.$$
+Or $\e^{\frac{i\pi}{2}}=i$ donc, avec le module trouvé à la question 1, on obtient bien $\det(A)=n^{\frac{n}{2}}\,i^{\frac{(n-1)(3n-2)}{2}}$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Propriétés du déterminant}
+
+\begin{corrige}{damier}
+Soit $D$ la matrice diagonale de coefficients diagonaux $-1,(-1)^2,\dots,(-1)^n$. On sait que multiplier à gauche par $D$ multiplie les lignes, et que multiplier à droite multiplie les colonnes, donc le coefficient d'indice $(i;j)$ de $DAD$ est $(-1)^ia_{ij}(-1)^j=b_{ij}$. Ainsi $B=DAD$ et
+$$\det(B)=\det(D)^2\det(A)=\det(A)$$
+car $\det(D)=\pm 1$.
+\end{corrige}
+
+\begin{corrige}{iplusa2}
+L'idée est de passer dans $\C$ pour pouvoir factoriser. Dans $\M_n(\C)$, on a $I_n+A^2=(I_n+iA)(I_n-iA)$. Or $A$ est à coefficients réels donc $I_n-iA=\bar{I_n+iA}$, d'où $\det(I_n-iA)=\bar{\det(I_n+iA)}$. On en déduit que
+$$\det(I_n+A^2)=\det(I_n+iA)\,\bar{\det(I_n+iA)}=\abs{\det(I_n+iA)}^2 \geq 0.$$
+\end{corrige}
+
+\begin{corrige}{comatrice}
+On note $C$ la comatrice de $A$. On sait que $A\,\transp{C}=\det(A)I_n$ et, en prenant les déterminants, il vient
+$$\det(A)\det(C)=\det(A)^n.$$
+Si $\det(A) \neq 0$, on peut simplifier et on obtient $\det(C)=\det(A)^{n-1}$.
+
+Supposons maintenant $\det(A)=0$ et montrons que $\det(C)=0$. Par l'absurde, si $C$ est inversible, alors $\transp{C}$ l'est aussi. Or $A\,\transp{C}=0$ donc $A=0$. Mais $n \geq 2$ donc la comatrice de la matrice nulle est nulle, \cad $C=0$, ce qui est absurde.
+
+Dans tous les cas, on a donc $\det(C)=\det(A)^{n-1}$.
+\end{corrige}
+
+\begin{corrige}{entiers}
+Montrons que la condition est $\det(A)=1$ ou $\det(A)=-1$.
+
+$\aller$ Supposons que $A$ est inversible et que $A^{-1} \in \M_n(\Z)$. Le déterminant d'une matrice à coefficients entiers est une somme de produits d'entiers, donc $\det(A)$ et $\det(A^{-1})$ sont des entiers. Or leur produit vaut $\det(I_n)=1$ donc $\det(A)=\pm 1$.
+
+$\retour$ Réciproquement, supposons $\det(A)=\pm 1$. La matrice $A$ est alors inversible et, en notant $C$ sa comatrice,
+$$A^{-1}=\frac{1}{\det(A)}\,\transp{C}=\pm\,\transp{C}.$$
+Or les coefficients de $C$ sont, au signe près, des déterminants de matrices à coefficients entiers. Ce sont donc des entiers et $A^{-1} \in \M_n(\Z)$.
+\end{corrige}
+
+\begin{corrige}{transposition}
+On a $T \circ T=\Id$ donc $T$ est une symétrie. L'ensemble $\Ker(T-\Id)$ est celui des matrices symétriques, de dimension $\frac{n(n+1)}{2}$, et $\Ker(T+\Id)$ est celui des matrices antisymétriques, de dimension $\frac{n(n-1)}{2}$. On sait de plus que ces deux sous-espaces sont supplémentaires dans $\M_n(\R)$.
+
+Dans une base adaptée à cette somme directe, la matrice de $T$ est donc diagonale, avec $\frac{n(n+1)}{2}$ fois le nombre $1$ et $\frac{n(n-1)}{2}$ fois le nombre $-1$ sur la diagonale. On en déduit que
+$$\tr(T)=\frac{n(n+1)}{2}-\frac{n(n-1)}{2}=n \quad \text{ et } \quad \det(T)=(-1)^{\frac{n(n-1)}{2}}.$$
+\end{corrige}
+
+\begin{corrige}{additif}
+La matrice nulle convient. Montrons que c'est la seule solution. Soit donc $A$ une solution.
+
+On commence par montrer que $\det(A)=0$. En prenant $B=A$, on obtient $$2^n\det(A)=\det(2A)=2\det(A).$$ Or $n \geq 2$ donc $2^n \neq 2$ et $\det(A)=0$.
+
+Supposons par l'absurde que $A \neq 0$ et notons $r=\rg(A) \geq 1$. Il existe deux matrices inversibles $P$ et $Q$ telles que $A=PJ_rQ$, où $J_r$ est la matrice diagonale dont les $r$ premiers coefficients diagonaux valent $1$ et les autres $0$. L'idée est de compléter $J_r$ pour obtenir l'identité : on pose $B=P(I_n-J_r)Q$. On a alors $A+B=PQ$ donc $\det(A+B) \neq 0$. Par ailleurs, $r \geq 1$ donc $I_n-J_r$ n'est pas inversible et $\det(B)=0$. Mais $\det(A+B)=\det(A)+\det(B)=0$, ce qui est absurde.
+
+Ainsi, la matrice nulle est la seule solution.
+\end{corrige}
+
+\begin{corrige}{derivation}
+\underline{$f_A$ est une forme $n$-linéaire alternée des colonnes} : l'application $X \longmapsto AX$ est linéaire, donc chaque terme de la somme est linéaire par rapport à chaque colonne $C_j$, et $f_A$ est $n$-linéaire.
+
+Supposons que $C_i=C_j$ avec $i<j$. Les termes où $A$ multiplie une autre colonne que $C_i$ et $C_j$ sont nuls, puisqu'ils contiennent deux colonnes égales. Il ne reste que
+$$\det(\dots;AC_i;\dots;C_j;\dots)+\det(\dots;C_i;\dots;AC_j;\dots).$$
+Or $C_i=C_j$ donc on passe de l'un à l'autre en échangeant les colonnes d'indices $i$ et $j$. Ces deux termes sont donc opposés et leur somme est nulle, ce qui prouve que $f_A$ est alternée.
+
+\underline{Conclusion} : on sait que l'espace des formes $n$-linéaires alternées sur un espace de dimension $n$ est de dimension $1$, engendré par le déterminant. Il existe donc $\lambda \in \R$ tel que $f_A(M)=\lambda\det(M)$ pour tout $M \in \M_n(\R)$. Pour trouver $\lambda$, prenons $M=I_n$, dont on note $E_1,\dots,E_n$ les colonnes. Pour tout $j$, on a $AE_j=\dsum{i=1}{n}a_{ij}E_i$ donc
+$$\det(E_1;\dots;AE_j;\dots;E_n)=\sum_{i=1}^na_{ij}\det(E_1;\dots;E_i;\dots;E_n)=a_{jj}$$
+car seul le terme $i=j$ n'est pas nul. On obtient finalement $\lambda=f_A(I_n)=\dsum{j=1}{n}a_{jj}=\tr(A)$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Permutations}
+
+\begin{corrige}{permutation}
+\begin{enumerate}
+\item On suit les images successives des éléments : $1 \mapsto 3 \mapsto 7 \mapsto 4 \mapsto 1$, puis $2 \mapsto 10 \mapsto 8 \mapsto 5 \mapsto 2$, puis $9 \mapsto 12 \mapsto 11 \mapsto 9$. Quant à $6$, il est fixe. On a donc
+$$\sigma=(1~~3~~7~~4)(2~~10~~8~~5)(9~~12~~11).$$
+Pour passer aux transpositions, on utilise la formule $(a_1~~a_2~~\dots~~a_k)=(a_1~~a_2)(a_2~~a_3)\dots(a_{k-1}~~a_k)$, ce qui donne
+$$\sigma=(1~~3)(3~~7)(7~~4)\,(2~~10)(10~~8)(8~~5)\,(9~~12)(12~~11).$$
+Ainsi, $\sigma$ est le produit de $8$ transpositions donc sa signature est $(-1)^8=1$.
+\item Les trois cycles sont à supports disjoints donc ils commutent, et il suffit de calculer la puissance de chacun. Notons $c_1$ et $c_2$ les cycles de longueur $4$ et $c_3$ le cycle de longueur $3$. On a $2019=4 \times 505-1$ et $2019=3 \times 673$ d'où $c_1^{2019}=c_1^{-1}$, $c_2^{2019}=c_2^{-1}$ et $c_3^{2019}=\Id$. Finalement,
+$$\sigma^{2019}=(1~~4~~7~~3)(2~~5~~8~~10).$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{generateurs}
+On sait que $\mathfrak{S}_n$ est engendré par les transpositions. Il suffit donc d'écrire chaque transposition $\tau_{ij}$, avec $2 \leq i<j \leq n$, comme un produit de transpositions de la forme $\tau_{1k}$. Montrons que
+$$\tau_{ij}=\tau_{1i} \circ \tau_{1j} \circ \tau_{1i}.$$
+En effet, suivons les images successives par la composée de droite :
+\begin{itemize}
+\item $1 \mapsto i \mapsto i \mapsto 1$ ;
+\item $i \mapsto 1 \mapsto j \mapsto j$ ;
+\item $j \mapsto j \mapsto 1 \mapsto i$ ;
+\item les autres éléments sont fixes.
+\end{itemize}
+On a donc bien échangé $i$ et $j$ sans modifier le reste, ce qui prouve le résultat.
+\end{corrige}
+
+\begin{corrige}{matperm}
+On note $E_1,\dots,E_n$ les colonnes de $I_n$. Par définition, la $j$-ième colonne de $P_\sigma$ est $E_{\sigma(j)}$, autrement dit $P_\sigma E_j=E_{\sigma(j)}$.
+
+\underline{Morphisme} : soient $\sigma,\sigma' \in \mathfrak{S}_n$. Pour tout $j$, on a
+$$P_\sigma P_{\sigma'}E_j=P_\sigma E_{\sigma'(j)}=E_{\sigma(\sigma'(j))}=P_{\sigma \circ \sigma'}E_j$$
+donc les matrices $P_\sigma P_{\sigma'}$ et $P_{\sigma \circ \sigma'}$ ont les mêmes colonnes, et elles sont égales. De plus, $P_{\Id}=I_n$ donc $P_\sigma P_{\sigma^{-1}}=I_n$ et $P_\sigma \in \GL_n(\R)$. L'application est bien un morphisme de groupes.
+
+\underline{Déterminant} : le déterminant est une forme alternée des colonnes, d'où
+$$\det(P_\sigma)=\det\of{E_{\sigma(1)};\dots;E_{\sigma(n)}}=\varepsilon(\sigma)\det(E_1;\dots;E_n)=\varepsilon(\sigma)$$
+où $\varepsilon(\sigma)$ désigne la signature de $\sigma$.
+\end{corrige}
+
+\begin{corrige}{moyenne}
+Remarquons d'abord que $f_{\sigma} \circ f_{\sigma'}=f_{\sigma \circ \sigma'}$ pour tous $\sigma,\sigma' \in \mathfrak{S}_n$, car ces endomorphismes coïncident sur la base canonique.
+
+\underline{$p$ est un projecteur} : soit $\sigma \in \mathfrak{S}_n$. L'application $\sigma' \longmapsto \sigma \circ \sigma'$ est une bijection de $\mathfrak{S}_n$ sur lui-même donc
+$$f_\sigma \circ p=\frac{1}{n!}\sum_{\sigma' \in \mathfrak{S}_n}f_{\sigma \circ \sigma'}=p.$$
+En faisant la moyenne sur $\sigma$, il vient $p \circ p=\frac{1}{n!}\dsum{\sigma \in \mathfrak{S}_n}{}f_\sigma \circ p=p$ et $p$ est bien un projecteur.
+
+\underline{Image et noyau} : calculons d'abord $p(e_i)$. Si $i$ et $k$ sont fixés, il y a $(n-1)!$ permutations telles que $\sigma(i)=k$, d'où
+$$p(e_i)=\frac{1}{n!}\sum_{k=1}^n(n-1)!\,e_k=\frac{1}{n}\,u \quad \text{ avec } \quad u=e_1+\dots+e_n=(1;\dots;1).$$
+Par linéarité, on a donc pour tout $x=(x_1;\dots;x_n)$
+$$p(x)=\frac{x_1+\dots+x_n}{n}\,u.$$
+Concrètement, $p$ remplace chaque coordonnée par la moyenne de toutes les coordonnées. On en déduit que $\im(p)=\Vect(u)$ et $\Ker(p)=\set{(x_1;\dots;x_n) \in \R^n ~|~ x_1+\dots+x_n=0}$, donc $p$ est la projection sur $\Vect(u)$ parallèlement à cet hyperplan.
+\end{corrige}
+
+\end{document}

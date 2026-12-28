@@ -1,0 +1,251 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Calcul différentiel}}\\[0.4em]
+{\large MP}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Dérivées partielles}
+
+\begin{exo}{composees}{Dériver une fonction composée}{\etoile}
+Soit $f : \R^2 \longrightarrow \R$ une application différentiable.
+\begin{enumerate}
+\item On pose $g(u;v)=f(u^2+v^2;uv)$. Exprimer les dérivées partielles de $g$ en fonction de celles de $f$.
+\item On pose $h(r;\theta)=f\of{r\cos(\theta);r\sin(\theta)}$.
+
+Pour $r \neq 0$, exprimer les dérivées partielles de $f$ en ce point en fonction de celles de $h$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{spheriques}{Coordonnées sphériques}{\etoile}
+Déterminer la matrice jacobienne et le jacobien de l'application $f$ définie sur $\R^3$ par
+$$f(r;\theta;\f)=\of{r\cos(\theta)\cos(\f)\,;\,r\sin(\theta)\cos(\f)\,;\,r\sin(\f)}$$
+\end{exo}
+
+\begin{exo}{homogene}{Fonctions homogènes}{\etoiles}
+Soit $f : \R^2 \longrightarrow \R$ une application différentiable et homogène de degré $n \in \N$ : pour tous $t,x,y \in \R$, $f(tx;ty)=t^nf(x;y)$.
+\begin{enumerate}
+\item Montrer que, pour tout $(x;y) \in \R^2$, $x\frac{\partial f}{\partial x}(x;y)+y\frac{\partial f}{\partial y}(x;y)=nf(x;y)$.
+\item On suppose $n \geq 1$. Montrer que les dérivées partielles de $f$ sont homogènes de degré $n-1$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{c1}{Des dérivées partielles non continues}{\etoiles}
+Soit $f$ la fonction définie sur $\R^2$ par $f(x;y)=\frac{x^2y}{x^2+y^2}$ si $(x;y) \neq (0;0)$ et $f(0;0)=0$. Étudier la continuité de $f$, puis l'existence et la continuité de ses dérivées partielles.
+\end{exo}
+
+\begin{exo}{schwarz}{Un contre-exemple au théorème de Schwarz}{\etoiles}
+Soit $f$ la fonction définie sur $\R^2$ par $f(x;y)=\frac{xy(x^2-y^2)}{x^2+y^2}$ si $(x;y) \neq (0;0)$ et $f(0;0)=0$. Comparer $\frac{\partial^2f}{\partial x\partial y}(0;0)$ et $\frac{\partial^2f}{\partial y\partial x}(0;0)$. Que peut-on en déduire ?
+\end{exo}
+
+\begin{exo}{harmonique}{Polynômes et fonctions harmoniques}{\etoile}
+Soient $P \in \C[X]$ et $f$ la fonction de $\R^2$ dans $\C$ définie par $f(x;y)=P(x+iy)$. Montrer que $f$ est harmonique, \cad que $\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=0$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Différentielles}
+
+\begin{exo}{norme}{Différentielle de la norme euclidienne}{\etoiles}
+Soit $E$ un espace euclidien non réduit à $\set{0}$. En quels points l'application $N : x \longmapsto \norme{x}$ est-elle différentiable ? Préciser son gradient en ces points.
+\end{exo}
+
+\begin{exo}{puissances}{Carré et trace du cube}{\etoiles}
+Montrer que les applications suivantes, définies sur $\M_n(\R)$, sont différentiables et déterminer leur différentielle :
+$$f : M \longmapsto M^2 \qquad \text{ et } \qquad g : M \longmapsto \tr(M^3)$$
+\end{exo}
+
+\begin{exo}{inverse}{Différentielle de l'inverse}{\etoiles}
+On admet que $\GL_n(\R)$ est un ouvert de $\M_n(\R)$. Montrer que l'application $\f : M \longmapsto M^{-1}$ est différentiable sur $\GL_n(\R)$. Déterminer sa différentielle en $I_n$, puis en $M \in \GL_n(\R)$.
+\end{exo}
+
+\begin{exo}{determinant}{Différentielle du déterminant}{\etoiless}
+\begin{enumerate}
+\item Montrer que $\det : \M_n(\R) \longrightarrow \R$ est différentiable.
+\item Déterminer sa différentielle en $I_n$, puis en $M \in \GL_n(\R)$.
+\item Déterminer sa différentielle en une matrice $M$ quelconque de $\M_n(\R)$.
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Extremums}
+
+\begin{exo}{locaux}{Extremums locaux}{\etoiles}
+Étudier les extremums locaux des fonctions suivantes, définies sur $\R^2$ :
+\begin{enumerate}
+\item $f(x;y)=x^2+xy+y^2-3x-6y$
+\item $f(x;y)=x^2+2y^2-2xy-2y+5$
+\item $f(x;y)=x^3+y^3$
+\item $f(x;y)=(x-y)^2+(x+y)^3$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{carre}{Extremums sur un carré}{\etoiles}
+Déterminer le minimum et le maximum de $f(x;y)=x^2+2xy-2y^2+x+3y$ sur $[0;1]^2$.
+\end{exo}
+
+\begin{exo}{convexe}{Points critiques d'une fonction convexe}{\etoiles}
+Soient $U$ un ouvert convexe de $\R^n$ et $f : U \longrightarrow \R$ une fonction convexe et différentiable. Montrer que tout point critique de $f$ est un minimum global de $f$ sur $U$.
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Dérivées partielles}
+
+\begin{corrige}{composees}
+Notons $x$ et $y$ les variables de $f$. Dans les deux cas, on applique la règle de la chaîne.
+\begin{enumerate}
+\item Au point $(x;y)=(u^2+v^2;uv)$, on a
+$$\frac{\partial g}{\partial u}(u;v)=2u\frac{\partial f}{\partial x}(x;y)+v\frac{\partial f}{\partial y}(x;y) \quad \text{ et } \quad \frac{\partial g}{\partial v}(u;v)=2v\frac{\partial f}{\partial x}(x;y)+u\frac{\partial f}{\partial y}(x;y).$$
+\item Au point $(x;y)=\of{r\cos(\theta);r\sin(\theta)}$, on a
+$$\begin{cases} \frac{\partial h}{\partial r}=\cos(\theta)\frac{\partial f}{\partial x}+\sin(\theta)\frac{\partial f}{\partial y} \\[3mm] \frac{\partial h}{\partial \theta}=-r\sin(\theta)\frac{\partial f}{\partial x}+r\cos(\theta)\frac{\partial f}{\partial y} \end{cases}$$
+Il s'agit d'un système linéaire, dont les inconnues sont les dérivées partielles de $f$. Son déterminant est $r\cos^2(\theta)+r\sin^2(\theta)=r \neq 0$ donc on peut le résoudre, et il vient
+$$\frac{\partial f}{\partial x}=\cos(\theta)\frac{\partial h}{\partial r}-\frac{\sin(\theta)}{r}\frac{\partial h}{\partial \theta} \quad \text{ et } \quad \frac{\partial f}{\partial y}=\sin(\theta)\frac{\partial h}{\partial r}+\frac{\cos(\theta)}{r}\frac{\partial h}{\partial \theta}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{spheriques}
+En dérivant chaque composante par rapport à $r$, $\theta$ et $\f$, on obtient la matrice jacobienne
+$$J=\begin{pmatrix} \cos(\theta)\cos(\f) & -r\sin(\theta)\cos(\f) & -r\cos(\theta)\sin(\f) \\ \sin(\theta)\cos(\f) & r\cos(\theta)\cos(\f) & -r\sin(\theta)\sin(\f) \\ \sin(\f) & 0 & r\cos(\f) \end{pmatrix}.$$
+Pour calculer son déterminant, on développe selon la dernière ligne, qui contient un $0$. Le premier déterminant $2 \times 2$ est égal à
+$$r^2\sin^2(\theta)\cos(\f)\sin(\f)+r^2\cos^2(\theta)\cos(\f)\sin(\f)=r^2\cos(\f)\sin(\f)$$
+et le second à $r\cos^2(\theta)\cos^2(\f)+r\sin^2(\theta)\cos^2(\f)=r\cos^2(\f)$. Finalement,
+$$\det(J)=\sin(\f) \times r^2\cos(\f)\sin(\f)+r\cos(\f) \times r\cos^2(\f)=r^2\cos(\f).$$
+\end{corrige}
+
+\begin{corrige}{homogene}
+\begin{enumerate}
+\item Fixons $(x;y) \in \R^2$. L'idée est de dériver par rapport à $t$ l'égalité $f(tx;ty)=t^nf(x;y)$. Pour tout $t>0$, on a
+$$x\frac{\partial f}{\partial x}(tx;ty)+y\frac{\partial f}{\partial y}(tx;ty)=nt^{n-1}f(x;y)$$
+et il ne reste plus qu'à prendre $t=1$.
+\item On fixe cette fois $t$ et $y$, et on dérive l'égalité par rapport à $x$. Il vient $t\frac{\partial f}{\partial x}(tx;ty)=t^n\frac{\partial f}{\partial x}(x;y)$ donc, si $t \neq 0$, on peut diviser par $t$ :
+$$\frac{\partial f}{\partial x}(tx;ty)=t^{n-1}\frac{\partial f}{\partial x}(x;y).$$
+\underline{Cas $t=0$} : on a $f(x;0)=x^nf(1;0)$. Si $n \geq 2$, on en déduit que $\frac{\partial f}{\partial x}(0;0)=0$ donc l'égalité est encore vraie pour $t=0$.
+
+Si $n=1$, il faut montrer que $\frac{\partial f}{\partial x}$ est constante. On a $f(0;0)=0$ et $f$ est différentiable en $(0;0)$ donc, pour $(x;y)$ fixé, $\frac{f(tx;ty)}{t}$ tend vers $x\frac{\partial f}{\partial x}(0;0)+y\frac{\partial f}{\partial y}(0;0)$ lorsque $t$ tend vers $0$. Or $\frac{f(tx;ty)}{t}=f(x;y)$ pour tout $t \neq 0$. La fonction $f$ est donc linéaire, et ses dérivées partielles sont constantes.
+
+On raisonne de la même façon pour $\frac{\partial f}{\partial y}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{c1}
+\underline{Continuité} : sur $\R^2 \prive{(0;0)}$, $f$ est de classe $\mathscr{C}^1$ car c'est un quotient de fonctions polynomiales. Pour étudier ce qui se passe en $(0;0)$, on remarque que $\frac{x^2}{x^2+y^2} \leq 1$ donc $\abs{f(x;y)} \leq \abs{y}$, qui tend vers $0$. La fonction $f$ est donc continue sur $\R^2$.
+
+\underline{Dérivées partielles} : pour tous $x$ et $y$, on a $f(x;0)=0$ et $f(0;y)=0$ donc $\frac{\partial f}{\partial x}(0;0)=\frac{\partial f}{\partial y}(0;0)=0$. Pour $(x;y) \neq (0;0)$, on a
+$$\frac{\partial f}{\partial x}(x;y)=\frac{2xy(x^2+y^2)-2x \times x^2y}{(x^2+y^2)^2}=\frac{2xy^3}{(x^2+y^2)^2} \quad \text{ et } \quad \frac{\partial f}{\partial y}(x;y)=\frac{x^2(x^2-y^2)}{(x^2+y^2)^2}.$$
+\underline{Continuité des dérivées partielles} : elles sont continues sur $\R^2 \prive{(0;0)}$. En revanche, pour tout $x \neq 0$, on a $\frac{\partial f}{\partial x}(x;x)=\frac{2x^4}{4x^4}=\frac{1}{2}$ et $\frac{\partial f}{\partial y}(x;0)=1$. Ces valeurs ne tendent pas vers $0$ lorsque $x$ tend vers $0$ donc aucune des deux dérivées partielles n'est continue en $(0;0)$. Ainsi, $f$ n'est pas de classe $\mathscr{C}^1$ sur $\R^2$.
+\end{corrige}
+
+\begin{corrige}{schwarz}
+Commençons par calculer $\frac{\partial f}{\partial x}(0;y)$. Soit $y \neq 0$. On utilise le taux d'accroissement :
+$$\frac{f(x;y)-f(0;y)}{x}=\frac{y(x^2-y^2)}{x^2+y^2} \underset{x \to 0}{\longrightarrow} -y.$$
+De plus, $f(x;0)=0$ pour tout $x$ donc $\frac{\partial f}{\partial x}(0;0)=0$. On a donc $\frac{\partial f}{\partial x}(0;y)=-y$ pour tout $y \in \R$ et, en dérivant par rapport à $y$, il vient
+$$\frac{\partial^2f}{\partial y\partial x}(0;0)=-1.$$
+De la même façon, si $x \neq 0$, alors $\frac{f(x;y)-f(x;0)}{y}=\frac{x(x^2-y^2)}{x^2+y^2}$ tend vers $x$ lorsque $y$ tend vers $0$. On en déduit que $\frac{\partial f}{\partial y}(x;0)=x$ pour tout $x \in \R$, et par suite
+$$\frac{\partial^2f}{\partial x\partial y}(0;0)=1.$$
+Les deux dérivées croisées sont donc différentes ! D'après le théorème de Schwarz, $f$ n'est pas de classe $\mathscr{C}^2$ au voisinage de $(0;0)$.
+\end{corrige}
+
+\begin{corrige}{harmonique}
+La dérivation est linéaire donc il suffit de traiter le cas $P=X^n$ avec $n \in \N$. Si $n \leq 1$, les dérivées partielles secondes sont nulles et le résultat est évident. Supposons $n \geq 2$. On a $f(x;y)=(x+iy)^n$ d'où
+$$\frac{\partial f}{\partial x}(x;y)=n(x+iy)^{n-1} \quad \text{ et } \quad \frac{\partial^2f}{\partial x^2}(x;y)=n(n-1)(x+iy)^{n-2}.$$
+Lorsque l'on dérive par rapport à $y$, un facteur $i$ apparaît à chaque fois :
+$$\frac{\partial f}{\partial y}(x;y)=in(x+iy)^{n-1} \quad \text{ et } \quad \frac{\partial^2f}{\partial y^2}(x;y)=i^2n(n-1)(x+iy)^{n-2}.$$
+Or $i^2=-1$ donc la somme des deux dérivées secondes est nulle, ce qui prouve que $f$ est harmonique.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Différentielles}
+
+\begin{corrige}{norme}
+\underline{En $x \neq 0$} : l'idée est de passer par le carré de la norme, qui se développe. Posons $q(x)=\norme{x}^2$. Pour tout $h \in E$, on a $\norme{x+h}^2=\norme{x}^2+2\scal{x}{h}+\norme{h}^2$ donc $q$ est différentiable, avec $\mathrm{d}q(x)(h)=2\scal{x}{h}$. Or la fonction racine carrée est dérivable sur $\R_+^*$ et $q(x)>0$ donc, par composition, $N=\sqrt{q}$ est différentiable en $x$ et
+$$\mathrm{d}N(x)(h)=\frac{2\scal{x}{h}}{2\sqrt{q(x)}}=\scal{\frac{x}{\norme{x}}}{h}.$$
+Le gradient de $N$ en $x$ est donc $\frac{x}{\norme{x}}$.
+
+\underline{En $0$} : soit $u$ un vecteur unitaire. Supposons par l'absurde que $N$ est différentiable en $0$. La fonction $t \longmapsto N(tu)=\abs{t}$ serait alors dérivable en $0$, ce qui est absurde. Ainsi, $N$ n'est pas différentiable en $0$.
+\end{corrige}
+
+\begin{corrige}{puissances}
+On munit $\M_n(\R)$ d'une norme sous-multiplicative. Soient $M,H \in \M_n(\R)$. On développe à chaque fois l'expression en $M+H$, et on repère la partie linéaire en $H$.
+
+\underline{Application $f$} : on a $f(M+H)=(M+H)^2=M^2+MH+HM+H^2$. L'application $H \longmapsto MH+HM$ est linéaire. De plus, $\norme{H^2} \leq \norme{H}^2$ donc $H^2=o(H)$. On en déduit que $f$ est différentiable en $M$ et que
+$$\mathrm{d}f(M)(H)=MH+HM.$$
+\underline{Application $g$} : on a (attention, $M$ et $H$ ne commutent pas forcément)
+$$(M+H)^3=M^3+M^2H+MHM+HM^2+MH^2+HMH+H^2M+H^3.$$
+La norme de la somme des quatre derniers termes est inférieure ou égale à $3\norme{M}\norme{H}^2+\norme{H}^3$ donc cette somme est un $o(H)$. Or la trace est linéaire, donc continue puisque l'on est en dimension finie, et $\tr(M^2H)=\tr(MHM)=\tr(HM^2)$. Il vient $g(M+H)=g(M)+3\tr(M^2H)+o(H)$. Ainsi, $g$ est différentiable en $M$ et
+$$\mathrm{d}g(M)(H)=3\tr(M^2H).$$
+\end{corrige}
+
+\begin{corrige}{inverse}
+On munit $\M_n(\R)$ d'une norme sous-multiplicative.
+
+\underline{En $I_n$} : si $\norme{H}<1$, on sait que la matrice $I_n+H$ est inversible et que $(I_n+H)^{-1}=\sum_{k=0}^{+\infty}(-1)^kH^k$. On a donc
+$$\norme{(I_n+H)^{-1}-(I_n-H)}=\norme{\sum_{k=2}^{+\infty}(-1)^kH^k} \leq \sum_{k=2}^{+\infty}\norme{H}^k=\frac{\norme{H}^2}{1-\norme{H}}$$
+et ce majorant est un $o\of{\norme{H}}$. Par ailleurs, l'application $H \longmapsto -H$ est linéaire donc $\f$ est différentiable en $I_n$ et $\mathrm{d}\f(I_n)(H)=-H$.
+
+\underline{En $M \in \GL_n(\R)$} : on se ramène au cas précédent en écrivant $M+H=M(I_n+M^{-1}H)$. Lorsque $H$ tend vers $0$, $M^{-1}H$ tend aussi vers $0$ donc
+$$(M+H)^{-1}=(I_n+M^{-1}H)^{-1}M^{-1}=\of{I_n-M^{-1}H+o(H)}M^{-1}=M^{-1}-M^{-1}HM^{-1}+o(H).$$
+Ainsi, $\f$ est différentiable en $M$ et $\mathrm{d}\f(M)(H)=-M^{-1}HM^{-1}$.
+\end{corrige}
+
+\begin{corrige}{determinant}
+\begin{enumerate}
+\item Le déterminant est une fonction polynomiale des coefficients de la matrice. Il est donc de classe $\mathscr{C}^\infty$, et en particulier différentiable.
+\item \underline{En $I_n$} : soient $H \in \M_n(\R)$ et $t \neq 0$. On fait apparaître un polynôme caractéristique : $\det(I_n+tH)=t^n\det\of{\frac{1}{t}I_n+H}=t^n\chi_{-H}\of{\frac{1}{t}}$. Or $\chi_{-H}(X)=X^n-\tr(-H)X^{n-1}+\dots=X^n+\tr(H)X^{n-1}+\dots$ donc
+$$\det(I_n+tH)=1+\tr(H)\,t+o(t).$$
+On sait déjà que $\det$ est différentiable donc $\mathrm{d}\det(I_n)(H)$ est la dérivée en $0$ de $t \longmapsto \det(I_n+tH)$. On a donc $\mathrm{d}\det(I_n)(H)=\tr(H)$.
+
+\underline{En $M \in \GL_n(\R)$} : on met $M$ en facteur, ce qui donne $\det(M+tH)=\det(M)\det(I_n+tM^{-1}H)=\det(M)\of{1+t\,\tr(M^{-1}H)+o(t)}$ d'où
+$$\mathrm{d}\det(M)(H)=\det(M)\tr(M^{-1}H).$$
+\item L'idée est de réécrire cette formule sans $M^{-1}$, puis de conclure par densité. Si $M$ est inversible, on a $\det(M)M^{-1}=\transp{\com(M)}$ et la formule précédente devient
+$$\mathrm{d}\det(M)(H)=\tr\of{\transp{\com(M)}H}.$$
+Fixons $H$. Les deux membres sont des fonctions continues de $M$ sur $\M_n(\R)$. En effet, $\det$ est de classe $\mathscr{C}^1$, et les coefficients de $\com(M)$ sont polynomiaux en ceux de $M$. Or ces deux fonctions sont égales sur $\GL_n(\R)$, qui est dense dans $\M_n(\R)$, donc elles sont égales partout. La formule est ainsi vraie pour toute matrice $M \in \M_n(\R)$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Extremums}
+
+\begin{corrige}{locaux}
+Ces quatre fonctions sont de classe $\mathscr{C}^1$ sur l'ouvert $\R^2$ donc un extremum local est nécessairement un point critique. On commence donc par chercher les points critiques.
+\begin{enumerate}
+\item Le système $\begin{cases} 2x+y-3=0 \\ x+2y-6=0 \end{cases}$ a pour unique solution $(0;3)$, et $f(0;3)=-9$. On étudie alors le signe de $f(x;y)+9$ en mettant sous forme canonique :
+$$f(x;y)+9=x^2+x(y-3)+(y-3)^2=\of{x+\frac{y-3}{2}}^2+\frac{3}{4}(y-3)^2 \geq 0.$$
+La fonction $f$ possède donc un unique extremum, qui est un minimum global, atteint en $(0;3)$ et égal à $-9$.
+\item Le système $\begin{cases} 2x-2y=0 \\ 4y-2x-2=0 \end{cases}$ a pour unique solution $(1;1)$, et $f(1;1)=4$. On remarque que
+$$f(x;y)=(x-y)^2+(y-1)^2+4 \geq 4$$
+donc $f$ possède un unique extremum, qui est un minimum global, atteint en $(1;1)$ et égal à $4$.
+\item Le seul point critique est $(0;0)$, et $f(0;0)=0$. Or $f(x;0)=x^3$ est strictement positif si $x>0$ et strictement négatif si $x<0$ donc il n'y a pas d'extremum en $(0;0)$. La fonction $f$ n'a donc aucun extremum local.
+\item On résout le système $\begin{cases} 2(x-y)+3(x+y)^2=0 \\ -2(x-y)+3(x+y)^2=0 \end{cases}$ en additionnant les deux équations, ce qui donne $x+y=0$, puis $x-y=0$. Le seul point critique est donc $(0;0)$, et $f(0;0)=0$. Or $f(x;x)=8x^3$ change de signe en $0$ donc $f$ n'a aucun extremum local.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{carre}
+La fonction $f$ est continue sur le compact $[0;1]^2$ donc elle y admet un minimum et un maximum. Il reste à les trouver.
+
+\underline{À l'intérieur} : un extremum situé dans l'ouvert $\left]0;1\right[^2$ serait un point critique. Or $\frac{\partial f}{\partial x}(x;y)=2x+2y+1>0$ donc il n'y en a pas, et les extremums sont nécessairement sur le bord.
+
+\underline{Sur le bord} : on étudie $f$ sur chacun des quatre côtés du carré.
+\begin{itemize}
+\item La fonction $x \longmapsto f(x;0)=x^2+x$ est croissante sur $[0;1]$, et elle varie de $0$ à $2$.
+\item La fonction $x \longmapsto f(x;1)=x^2+3x+1$ est croissante sur $[0;1]$, et elle varie de $1$ à $5$.
+\item La fonction $y \longmapsto f(0;y)=-2y^2+3y$ est croissante sur $\left[0;\frac{3}{4}\right]$, où elle varie de $0$ à $\frac{9}{8}$, puis elle décroît jusqu'à $1$.
+\item La fonction $y \longmapsto f(1;y)=-2y^2+5y+2$ a pour dérivée $5-4y>0$ donc elle est croissante sur $[0;1]$, et elle varie de $2$ à $5$.
+\end{itemize}
+En conclusion, le minimum de $f$ est $0$, atteint en $(0;0)$, et son maximum est $5$, atteint en $(1;1)$.
+\end{corrige}
+
+\begin{corrige}{convexe}
+Soient $a$ un point critique de $f$ et $x \in U$. Pour tout $t \in \left]0;1\right]$, le point $a+t(x-a)=(1-t)a+tx$ appartient à $U$, qui est convexe. Or $f$ est convexe donc $f\of{a+t(x-a)} \leq (1-t)f(a)+tf(x)$, ce que l'on peut écrire
+$$\frac{f\of{a+t(x-a)}-f(a)}{t} \leq f(x)-f(a).$$
+Lorsque $t$ tend vers $0$, le membre de gauche tend vers $\mathrm{d}f(a)(x-a)$, qui est nul car $a$ est un point critique. En passant à la limite, on obtient donc $0 \leq f(x)-f(a)$, \cad $f(a) \leq f(x)$. C'est vrai pour tout $x \in U$ donc $a$ est un minimum global de $f$.
+\end{corrige}
+
+\end{document}

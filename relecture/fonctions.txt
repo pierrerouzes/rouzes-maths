@@ -1,0 +1,410 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Étude de fonctions}}\\[0.4em]
+{\large MPSI}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Tangentes}
+
+\begin{exo}{corde}{Tangente et corde d'une parabole}{\etoile}
+Soient $a \in \R^*$ et $f$ la fonction définie sur $\R$ par $f(x)=ax^2$. Soient $x_1<x_2$ deux réels. Montrer que la tangente à la courbe de $f$ au point d'abscisse $\frac{x_1+x_2}{2}$ est parallèle à la droite joignant les points de la courbe d'abscisses $x_1$ et $x_2$.
+\end{exo}
+
+\begin{exo}{hyperbole}{Tangentes à l'hyperbole}{\etoile}
+Montrer que la tangente à l'hyperbole d'équation $y=\frac{1}{x}$ en un point $M$ coupe les axes de coordonnées en deux points symétriques par rapport à $M$.
+\end{exo}
+
+\begin{exo}{tangentecommune}{Une tangente commune}{\etoiles}
+Montrer que la parabole d'équation $y=x^2$ et l'hyperbole d'équation $y=\frac{1}{x}$ possèdent une unique tangente commune.
+\end{exo}
+
+\begin{exo}{exptangentes}{Exponentielle et tangentes}{\etoile}
+Montrer que la courbe de la fonction exponentielle est au-dessus de chacune de ses tangentes.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Études de fonctions}
+
+\begin{exo}{etudes}{Quatre études}{\etoiles}
+Étudier les fonctions suivantes (ensemble de définition, parité, variations, limites) et tracer l'allure de leur courbe.
+
+\smallskip
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}
+\item $f(x)=\ln \of{ \frac{\sqrt{1+x^2}-1}{\sqrt{1+x^2}+1}}$
+\item $f(x)=\ln(\ln(\ln(x)))$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $f(x)=\exp\of{\frac{1}{\sqrt{\e^2-x^2}}}$
+\item $f(x)=\frac{\sin(x)}{2-\cos(x)}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{tanh}{Une fonction et ses dérivées}{\etoile}
+On pose $f(x)=\frac{1-\e^{-2x}}{1+\e^{-2x}}$.
+\begin{enumerate}
+\item Étudier la fonction $f$.
+\item Démontrer que pour tout $x \in \R$, $f'(x)=1-f(x)^2$. En déduire une relation entre $f(x)$, $f'(x)$ et $f''(x)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{lnsh}{Logarithme et sinus hyperbolique}{\etoiles}
+Étudier la fonction $f : x \longmapsto \ln(\sh(x))-2x$.
+\end{exo}
+
+\begin{exo}{famille}{Une famille de fonctions}{\etoiless}
+Soit $k \in \R \prive{-1;1}$. Étudier, selon les valeurs de $k$, la fonction $f_k$ définie par $f_k(x)=\frac{\sin(x)}{\sqrt{1-2k\cos(x)+k^2}}$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Fonctions réciproques}
+
+\begin{exo}{recip}{Quatre réciproques}{\etoile}
+Dans chaque cas, déterminer $J=f(I)$, montrer que $f$ réalise une bijection de $I$ sur $J$ et préciser $f^{-1}$.
+
+\smallskip
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}
+\item $f(x)=x^2-4x+3$, \ $I=\left]-\infty ; 2\right]$
+\item $f(x)=\frac{2x-1}{x+2}$, \ $I=\left]-2;+\infty\right[$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.5\textwidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $f(x)=\sqrt{2x+3}$, \ $I=\left[-\frac{3}{2}; +\infty\right[$
+\item $f(x)=\frac{x}{1+\abs{x}}$, \ $I= \R$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{lnln}{Étude et réciproque}{\etoile}
+Soit $f$ la fonction définie par $f(x)=\ln\of{1-\ln(x)}$.
+\begin{enumerate}
+\item Déterminer l'ensemble de définition $D$ de $f$, ses variations et ses limites aux bornes de $D$.
+\item Démontrer que $f$ réalise une bijection de $D$ sur un intervalle $J$ à préciser, puis expliciter $f^{-1}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{argsh}{Réciproque du sinus hyperbolique, autrement}{\etoiles}
+Soit $f$ la fonction définie sur $\R$ par $f(x)=x+\sqrt{1+x^2}$. Étudier $f$, démontrer qu'elle réalise une bijection de $\R$ sur un ensemble à déterminer, et expliciter $f^{-1}$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Fonctions circulaires réciproques}
+
+\begin{exo}{simplifier}{Expressions à simplifier}{\etoile}
+Simplifier les expressions suivantes, en précisant pour quels $x$ elles sont définies :
+
+\smallskip
+\begin{minipage}[t]{0.33\textwidth}
+\begin{enumerate}
+\item $\cos(2\arccos(x))$
+\item $\cos(2\arcsin(x))$
+\item $\sin(2\arccos(x))$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.33\textwidth}
+\begin{enumerate}\setcounter{enumi}{3}
+\item $\sin(2\arcsin(x))$
+\item $\cos(2\arctan(x))$
+\item $\sin(2\arctan(x))$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.33\textwidth}
+\begin{enumerate}\setcounter{enumi}{6}
+\item $\tan(2\arcsin(x))$
+\item $\sin^2\of{\frac{\arccos(x)}{2}}$
+\item $\arcsin\of{ \frac{x}{\sqrt{1+x^2}}}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{homographie}{Arctangente d'une homographie}{\etoile}
+Étudier la fonction $f : x \longmapsto \arctan \of{\frac{x-1}{x+1}}$ et en donner une expression plus simple.
+\end{exo}
+
+\begin{exo}{arcsinarctan}{Une expression par morceaux}{\etoiles}
+Étudier la fonction $f : x \longmapsto \arcsin \of{\frac{2x}{1+x^2}}-2\arctan(x)$. Démontrer qu'il existe deux réels $\lambda$ et $\mu$ tels que $f(x)=\lambda$ pour tout $x \in [0;1]$ et $f(x)=\mu-4 \arctan(x)$ pour tout $x \in \left[1;+\infty\right[$.
+\end{exo}
+
+\begin{exo}{troisarctan}{Somme de trois arctangentes}{\etoiles}
+Étudier la fonction $f : x \longmapsto \arctan\of{ \frac{x}{x+1} } + \arctan\of{ \frac{x}{x-1}}+\arctan\of{ 2x^2}$.
+\end{exo}
+
+\begin{exo}{telescoparctan}{Une somme télescopique}{\etoiles}
+\begin{enumerate}
+\item Soient $a$ et $b$ deux réels positifs. Établir la formule $\arctan(a)-\arctan(b)=\arctan\of{\frac{a-b}{1+ab}}$.
+\item Pour $n \in \N^*$, on pose $u_n=\dsum{k=1}{n} \arctan \of{\frac{2}{k^2}}$. Exprimer $u_n$ sans le signe somme et en déduire la limite de la suite $(u_n)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{gudermann}{Arctangente et sinus hyperbolique}{\etoiles}
+Montrer que pour tout $x \in \R$, $\abs{\arctan(\sh(x))}=\arccos\of{ \frac{1}{\ch(x)}}$.
+\end{exo}
+
+\begin{exo}{eqarc}{Deux équations}{\etoiles}
+Résoudre dans $\R$ :
+\begin{enumerate}
+\item $\arctan(x)+\arctan(x+2)+\arctan(x+4)=\arctan(1)+\arctan(3)+\arctan(5)$
+\item $\arccos(x)+\arcsin(x^2-x+1)= \frac{\pi}{2}$
+\end{enumerate}
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Inégalités}
+
+\begin{exo}{bornearctan}{Une majoration uniforme}{\etoile}
+Montrer qu'il existe $M >0$ tel que pour tout $n \in \N^*$ et tout $x \in \R$, $\abs{\dsum{k=1}{n} \frac{\arctan(kx)}{k(k+1)}} \leq M$.
+\end{exo}
+
+\begin{exo}{huygens}{Inégalité de Huygens}{\etoiles}
+Montrer que pour tout $x \in \left[ 0;\frac{\pi}{2}\right[$, $x \leq \frac{2}{3}\sin(x)+\frac{1}{3}\tan(x)$. Donner une interprétation géométrique.
+\end{exo}
+
+\begin{exo}{encadrexp}{Encadrement de $\of{1+\frac{1}{n}}^n$}{\etoiles}
+Montrer que pour tout $n \in \N^*$, $\e-\frac{\e}{2n} \leq \of{1+\frac{1}{n}}^n \leq \e$.
+\end{exo}
+
+\begin{exo}{ineqln}{Une inégalité avec un logarithme}{\etoiles}
+Montrer que pour tout $x \in \R_+^* \prive{1}$, $\frac{x \ln(x)}{x^2-1}< \frac{1}{2}$.
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Tangentes}
+
+\begin{corrige}{corde}
+Il suffit de comparer les coefficients directeurs. Celui de la tangente est $f'\of{\frac{x_1+x_2}{2}}=2a \times \frac{x_1+x_2}{2}=a(x_1+x_2)$. Celui de la droite passant par les deux points de la courbe est
+$$\frac{ax_2^2-ax_1^2}{x_2-x_1}=\frac{a(x_2-x_1)(x_2+x_1)}{x_2-x_1}=a(x_1+x_2).$$
+Ils sont égaux donc les deux droites sont parallèles.
+\end{corrige}
+
+\begin{corrige}{hyperbole}
+Soit $M\of{a;\frac{1}{a}}$ un point de l'hyperbole, avec $a \neq 0$. La tangente en $M$ a pour équation $y=-\frac{1}{a^2}(x-a)+\frac{1}{a}$, \cad $y=-\frac{x}{a^2}+\frac{2}{a}$. Elle coupe donc l'axe des ordonnées en $B\of{0;\frac{2}{a}}$ et l'axe des abscisses en $A(2a;0)$. Or le milieu de $[AB]$ a pour coordonnées $\of{a;\frac{1}{a}}$ et on reconnaît le point $M$. Ainsi, $A$ et $B$ sont symétriques par rapport à $M$.
+\end{corrige}
+
+\begin{corrige}{tangentecommune}
+La tangente à la parabole au point d'abscisse $a$ a pour équation $y=2ax-a^2$, et la tangente à l'hyperbole au point d'abscisse $b \neq 0$ a pour équation $y=-\frac{x}{b^2}+\frac{2}{b}$. Ces deux droites sont confondues si, et seulement si elles ont le même coefficient directeur et la même ordonnée à l'origine, \cad
+$$2a=-\frac{1}{b^2} \quad \text{et} \quad -a^2=\frac{2}{b} \qquad \Longleftrightarrow \qquad a=-\frac{1}{2b^2} \quad \text{et} \quad -\frac{1}{4b^4}=\frac{2}{b}.$$
+La dernière égalité équivaut à $b^3=-\frac{1}{8}$, soit $b=-\frac{1}{2}$, et on en déduit que $a=-2$. Il existe donc une unique tangente commune, qui a pour équation $y=-4x-4$.
+\end{corrige}
+
+\begin{corrige}{exptangentes}
+Soit $a \in \R$. La tangente au point d'abscisse $a$ a pour équation $y=\e^a(x-a)+\e^a$. On étudie donc le signe de la différence. Posons $g(x)=\e^x-\e^a(x-a)-\e^a$ pour tout $x \in \R$. On a $g'(x)=\e^x-\e^a$, qui est négatif sur $\left]-\infty;a\right]$ et positif sur $\left[a;+\infty\right[$ donc $g$ admet un minimum en $a$. Or $g(a)=0$ donc $g(x) \geq 0$ pour tout $x \in \R$, ce qui prouve que la courbe est au-dessus de sa tangente.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Études de fonctions}
+
+\begin{corrige}{etudes}
+\begin{enumerate}
+\item On a $\sqrt{1+x^2}>1$ si, et seulement si $x \neq 0$ donc $f$ est définie sur $\R^*$. De plus, elle est paire. Pour $x>0$, posons $u=\sqrt{1+x^2}$. On a $u'=\frac{x}{u}$ et $u^2-1=x^2$ d'où
+$$f'(x)=u'\of{\frac{1}{u-1}-\frac{1}{u+1}}=\frac{x}{u} \times \frac{2}{u^2-1}=\frac{2}{x\sqrt{1+x^2}}>0.$$
+La fonction $f$ est donc strictement croissante sur $\left]0;+\infty\right[$ et, par parité, strictement décroissante sur $\left]-\infty;0\right[$. Lorsque $x$ tend vers $0$, le quotient tend vers $0$ donc $f(x)$ tend vers $-\infty$. Lorsque $x$ tend vers $\pm\infty$, le quotient, qui s'écrit $1-\frac{2}{u+1}$, tend vers $1$ donc $f(x)$ tend vers $0$. Les droites d'équations $x=0$ et $y=0$ sont asymptotes à la courbe.
+\item Le réel $f(x)$ existe si, et seulement si $\ln(x)>0$ et $\ln(\ln(x))>0$, soit $\ln(x)>1$, \cad $x>\e$. Sur $\left]\e;+\infty\right[$, on a
+$$f'(x)=\frac{1}{x\ln(x)\ln(\ln(x))}>0$$
+donc $f$ est strictement croissante. Lorsque $x$ tend vers $\e$ par valeurs supérieures, $\ln(\ln(x))$ tend vers $0$ par valeurs supérieures donc $f(x)$ tend vers $-\infty$, et la droite d'équation $x=\e$ est asymptote à la courbe. Enfin, $f(x)$ tend vers $+\infty$ en $+\infty$, mais très lentement, car $\frac{f(x)}{x}$ tend vers $0$.
+\item Le réel $f(x)$ existe si, et seulement si $x^2<\e^2$ donc $f$ est définie sur $\left]-\e;\e\right[$. Elle est paire. Sur $\left[0;\e\right[$, la fonction $x \longmapsto \e^2-x^2$ est strictement décroissante et strictement positive donc $x \longmapsto \frac{1}{\sqrt{\e^2-x^2}}$ est strictement croissante, et par suite $f$ aussi. Le minimum de $f$ est donc $f(0)=\e^{1/\e} \approx 1{,}44$. Par ailleurs, $f(x)$ tend vers $+\infty$ lorsque $x$ tend vers $\e$ donc les droites d'équations $x=\e$ et $x=-\e$ sont asymptotes à la courbe.
+\item On a $2-\cos(x) \geq 1$ donc $f$ est définie sur $\R$. Elle est $2\pi$-périodique et impaire, et on peut donc se limiter à $[0;\pi]$. On a
+$$f'(x)=\frac{\cos(x)(2-\cos(x))-\sin^2(x)}{(2-\cos(x))^2}=\frac{2\cos(x)-1}{(2-\cos(x))^2}.$$
+La fonction $f$ est donc croissante sur $\left[0;\frac{\pi}{3}\right]$ et décroissante sur $\left[\frac{\pi}{3};\pi\right]$, avec $f(0)=f(\pi)=0$ et $f\of{\frac{\pi}{3}}=\frac{\sqrt{3}/2}{3/2}=\frac{\sqrt{3}}{3}$.
+\end{enumerate}
+\begin{center}
+[figure]\hfill
+[figure]\hfill
+[figure]\hfill
+[figure]
+\end{center}
+\end{corrige}
+
+\begin{corrige}{tanh}
+\begin{enumerate}
+\item La fonction $f$ est définie sur $\R$. En multipliant le numérateur et le dénominateur par $\e^{x}$, on obtient $f(x)=\frac{\e^x-\e^{-x}}{\e^x+\e^{-x}}=\frac{\sh(x)}{\ch(x)}$ et on reconnaît la tangente hyperbolique, qui est impaire. En dérivant, il vient
+$$f'(x)=\frac{2\e^{-2x}(1+\e^{-2x})+2\e^{-2x}(1-\e^{-2x})}{(1+\e^{-2x})^2}=\frac{4\e^{-2x}}{(1+\e^{-2x})^2}>0$$
+et donc $f$ est strictement croissante sur $\R$. De plus, $f(x)$ tend vers $1$ en $+\infty$ et, par imparité, vers $-1$ en $-\infty$. Les droites d'équations $y=1$ et $y=-1$ sont donc asymptotes à la courbe.
+\item On a $1-f(x)^2=\frac{(1+\e^{-2x})^2-(1-\e^{-2x})^2}{(1+\e^{-2x})^2}=\frac{4\e^{-2x}}{(1+\e^{-2x})^2}=f'(x)$. En dérivant cette relation, on en déduit que $f''(x)=-2f(x)f'(x)$ pour tout $x \in \R$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{lnsh}
+On sait que $\sh(x)>0$ si, et seulement si $x>0$ donc $f$ est définie sur $\left]0;+\infty\right[$. Pour tout $x>0$, on a
+$$f'(x)=\frac{\ch(x)}{\sh(x)}-2=\frac{\ch(x)-2\sh(x)}{\sh(x)}=\frac{3\e^{-x}-\e^x}{2\sh(x)}=\frac{\e^{-x}\of{3-\e^{2x}}}{2\sh(x)}.$$
+Ainsi, $f'(x) \geq 0 \Longleftrightarrow \e^{2x} \leq 3 \Longleftrightarrow x \leq \frac{\ln(3)}{2}$. La fonction $f$ est donc croissante sur $\left]0;\frac{\ln(3)}{2}\right]$, puis décroissante. Or $\sh\of{\frac{\ln(3)}{2}}=\frac{1}{2}\of{\sqrt{3}-\frac{1}{\sqrt{3}}}=\frac{1}{\sqrt{3}}$ donc son maximum est
+$$f\of{\frac{\ln(3)}{2}}=-\frac{\ln(3)}{2}-\ln(3)=-\frac{3\ln(3)}{2}.$$
+Passons aux limites. En $0$, $\sh(x)$ tend vers $0$ donc $f(x)$ tend vers $-\infty$. Pour l'étude en $+\infty$, on met en facteur le terme dominant, en écrivant $\sh(x)=\frac{\e^x}{2}\of{1-\e^{-2x}}$. Il vient
+$$f(x)=-x-\ln(2)+\ln\of{1-\e^{-2x}}.$$
+On en déduit que $f(x)$ tend vers $-\infty$ en $+\infty$ et que la droite d'équation $y=-x-\ln(2)$ est asymptote à la courbe. De plus, la courbe est en dessous de cette droite car $\ln\of{1-\e^{-2x}}<0$.
+\end{corrige}
+
+\begin{corrige}{famille}
+\underline{Ensemble de définition} : pour tout $x \in \R$, on a $1-2k\cos(x)+k^2=(k-\cos(x))^2+\sin^2(x) \geq 0$. Cette quantité est nulle si, et seulement si $\sin(x)=0$ et $k=\cos(x)$, ce qui impose $k=\pm 1$. Or ces deux valeurs sont exclues donc $f_k$ est définie sur $\R$. Elle est $2\pi$-périodique et impaire, et on se limite donc à $[0;\pi]$, avec $f_k(0)=f_k(\pi)=0$.
+
+\underline{Dérivée} : notons $D=1-2k\cos(x)+k^2$. On a
+$$f_k'(x)=\frac{\cos(x)D-k\sin^2(x)}{D^{3/2}}=\frac{-k\cos^2(x)+(1+k^2)\cos(x)-k}{D^{3/2}}=\frac{(1-k\cos(x))(\cos(x)-k)}{D^{3/2}}.$$
+Le signe des deux facteurs dépend de la position de $k$ par rapport à $-1$ et $1$.
+\begin{itemize}
+\item \underline{Si $\abs{k}<1$}, alors $1-k\cos(x)>0$ donc $f_k'(x)$ est du signe de $\cos(x)-k$. La fonction $f_k$ est donc croissante sur $[0;\arccos(k)]$ et décroissante sur $[\arccos(k);\pi]$. Son maximum sur $[0;\pi]$ est $\frac{\sqrt{1-k^2}}{\sqrt{1-2k^2+k^2}}=1$.
+\item \underline{Si $\abs{k}>1$}, c'est cette fois $\cos(x)-k$ qui ne change pas de signe. Pour $k>1$, on a $\cos(x)-k<0$ et $1-k\cos(x)<0 \Longleftrightarrow \cos(x)>\frac{1}{k}$. Pour $k<-1$, on a $\cos(x)-k>0$ et $1-k\cos(x)>0 \Longleftrightarrow \cos(x)>\frac{1}{k}$. Dans les deux cas, $f_k'(x)>0$ si, et seulement si $\cos(x)>\frac{1}{k}$. La fonction $f_k$ est donc croissante sur $\left[0;\arccos\of{\frac{1}{k}}\right]$ et décroissante sur $\left[\arccos\of{\frac{1}{k}};\pi\right]$. Son maximum sur $[0;\pi]$ est $\frac{\sqrt{1-1/k^2}}{\sqrt{1-2+k^2}}=\frac{1}{\abs{k}}$.
+\end{itemize}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Fonctions réciproques}
+
+\begin{corrige}{recip}
+Dans les quatre cas, nous allons voir que $f$ est continue et strictement monotone sur l'intervalle $I$, donc elle réalise une bijection de $I$ sur $J=f(I)$. Pour déterminer $f^{-1}$, on résout ensuite l'équation $y=f(x)$ d'inconnue $x \in I$.
+\begin{enumerate}
+\item On écrit $f(x)=(x-2)^2-1$. La fonction $f$ est strictement décroissante sur $\left]-\infty;2\right]$, elle tend vers $+\infty$ en $-\infty$ et $f(2)=-1$ donc $J=\left[-1;+\infty\right[$. Pour $x \leq 2$, on a $y=(x-2)^2-1 \Longleftrightarrow 2-x=\sqrt{y+1}$ d'où $f^{-1}(y)=2-\sqrt{y+1}$.
+\item On remarque que $f(x)=2-\frac{5}{x+2}$. La fonction $f$ est donc strictement croissante sur $\left]-2;+\infty\right[$, et ses limites sont $-\infty$ en $-2$ et $2$ en $+\infty$. Ainsi, $J=\left]-\infty;2\right[$. L'équation $y(x+2)=2x-1$ donne $x(2-y)=2y+1$ d'où $f^{-1}(y)=\frac{2y+1}{2-y}$.
+\item La fonction $f$ est strictement croissante, $f\of{-\frac{3}{2}}=0$ et $f$ tend vers $+\infty$ en $+\infty$ donc $J=\left[0;+\infty\right[$. En élevant au carré, on obtient $f^{-1}(y)=\frac{y^2-3}{2}$.
+\item La fonction $f$ est impaire et, pour $x \geq 0$, on a $f(x)=1-\frac{1}{1+x}$. Elle est donc strictement croissante sur $\R_+$, et par imparité sur $\R$, de limites $-1$ et $1$, d'où $J=\left]-1;1\right[$. Si $y=f(x)$, alors $x$ et $y$ ont le même signe et $\abs{y}=\frac{\abs{x}}{1+\abs{x}}$, ce qui donne $\abs{x}=\frac{\abs{y}}{1-\abs{y}}$. Finalement, $f^{-1}(y)=\frac{y}{1-\abs{y}}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{lnln}
+\begin{enumerate}
+\item Le réel $f(x)$ existe si, et seulement si $x>0$ et $\ln(x)<1$ donc $D=\left]0;\e\right[$. Pour tout $x \in D$, on a $f'(x)=\frac{-1}{x(1-\ln(x))}<0$ donc $f$ est strictement décroissante. En $0$, $1-\ln(x)$ tend vers $+\infty$ donc $f(x)$ aussi. En $\e$, $1-\ln(x)$ tend vers $0$ par valeurs supérieures donc $f(x)$ tend vers $-\infty$.
+\item La fonction $f$ est continue et strictement décroissante sur $D$ donc, d'après la question précédente, elle réalise une bijection de $D$ sur $J=\R$. Soient $x \in D$ et $y \in \R$. On a
+$$y=\ln(1-\ln(x)) \Longleftrightarrow \ln(x)=1-\e^y \Longleftrightarrow x=\exp\of{1-\e^y}$$
+et par conséquent $f^{-1}(y)=\exp\of{1-\e^y}$ pour tout $y \in \R$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{argsh}
+On a $\sqrt{1+x^2}>\sqrt{x^2}=\abs{x}$ donc $f(x)>0$, et on en déduit que
+$$f'(x)=1+\frac{x}{\sqrt{1+x^2}}=\frac{f(x)}{\sqrt{1+x^2}}>0.$$
+La fonction $f$ est donc continue et strictement croissante sur $\R$. Elle tend clairement vers $+\infty$ en $+\infty$. En $-\infty$, on a une forme indéterminée et on utilise la quantité conjuguée :
+$$f(x)\of{\sqrt{1+x^2}-x}=1 \quad \text{donc} \quad f(x)=\frac{1}{\sqrt{1+x^2}-x} \to 0 \quad \text{quand } x \to -\infty.$$
+Ainsi, $f$ réalise une bijection de $\R$ sur $\left]0;+\infty\right[$.
+
+Il reste à expliciter $f^{-1}$. Soient $x \in \R$ et $y=f(x)>0$. On a $(y-x)^2=1+x^2$, soit $y^2-2xy=1$, d'où
+$$f^{-1}(y)=\frac{1}{2}\of{y-\frac{1}{y}}.$$
+
+\begin{rem}
+On remarque que $f^{-1}(\e^t)=\sh(t)$. Autrement dit, la fonction $x \longmapsto \ln(f(x))=\ln\of{x+\sqrt{1+x^2}}$ est la réciproque de la fonction $\sh$.
+\end{rem}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Fonctions circulaires réciproques}
+
+\begin{corrige}{simplifier}
+On rappelle que $\sin(\arccos(x))=\cos(\arcsin(x))=\sqrt{1-x^2}$ pour tout $x \in [-1;1]$, et que $\cos^2(\arctan(x))=\frac{1}{1+x^2}$ pour tout $x \in \R$. Il suffit ensuite d'appliquer les formules de duplication.
+\begin{enumerate}
+\item Pour $x \in [-1;1]$, on a $\cos(2\arccos(x))=2\cos^2(\arccos(x))-1=2x^2-1$.
+\item Pour $x \in [-1;1]$, on a $\cos(2\arcsin(x))=1-2\sin^2(\arcsin(x))=1-2x^2$.
+\item Pour $x \in [-1;1]$, on a $\sin(2\arccos(x))=2\sin(\arccos(x))\cos(\arccos(x))=2x\sqrt{1-x^2}$.
+\item Pour $x \in [-1;1]$, on obtient de la même façon $\sin(2\arcsin(x))=2x\sqrt{1-x^2}$.
+\item Pour $x \in \R$, on a $\cos(2\arctan(x))=2\cos^2(\arctan(x))-1=\frac{2}{1+x^2}-1=\frac{1-x^2}{1+x^2}$.
+\item Pour $x \in \R$, on a $\sin(2\arctan(x))=2\tan(\arctan(x))\cos^2(\arctan(x))=\frac{2x}{1+x^2}$.
+\item L'expression est définie si $x \in [-1;1]$ et $\cos(2\arcsin(x))=1-2x^2 \neq 0$, \cad pour $x \in [-1;1] \prive{-\tfrac{\sqrt{2}}{2};\tfrac{\sqrt{2}}{2}}$. D'après les questions 2 et 4, on a alors $\tan(2\arcsin(x))=\frac{2x\sqrt{1-x^2}}{1-2x^2}$.
+\item Pour $x \in [-1;1]$, on a $\sin^2\of{\frac{\arccos(x)}{2}}=\frac{1-\cos(\arccos(x))}{2}=\frac{1-x}{2}$.
+\item Soit $x \in \R$ et posons $\theta=\arctan(x) \in \left]-\frac{\pi}{2};\frac{\pi}{2}\right[$. On a $\cos(\theta)=\frac{1}{\sqrt{1+x^2}}$ et $\sin(\theta)=\tan(\theta)\cos(\theta)=\frac{x}{\sqrt{1+x^2}}$. Or $\theta \in \left[-\frac{\pi}{2};\frac{\pi}{2}\right]$ donc $\arcsin\of{ \frac{x}{\sqrt{1+x^2}}}=\theta=\arctan(x)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{homographie}
+La fonction $f$ est définie et dérivable sur $\R \prive{-1}$, et on a
+$$f'(x)=\frac{2}{(x+1)^2} \times \frac{1}{1+\of{\frac{x-1}{x+1}}^2}=\frac{2}{(x+1)^2+(x-1)^2}=\frac{1}{1+x^2}.$$
+On reconnaît la dérivée de la fonction $\arctan$. La fonction $f-\arctan$ est donc constante sur chacun des intervalles $\left]-\infty;-1\right[$ et $\left]-1;+\infty\right[$ (attention, la constante n'est pas forcément la même !).
+\begin{itemize}
+\item Sur $\left]-1;+\infty\right[$, on a $f(0)=\arctan(-1)=-\frac{\pi}{4}$ donc $f(x)=\arctan(x)-\frac{\pi}{4}$.
+\item Sur $\left]-\infty;-1\right[$, on prend la limite en $-\infty$ : $f(x)$ tend vers $\arctan(1)=\frac{\pi}{4}$ et $\arctan(x)$ tend vers $-\frac{\pi}{2}$ donc $f(x)=\arctan(x)+\frac{3\pi}{4}$.
+\end{itemize}
+La fonction $f$ est donc strictement croissante sur chacun de ces deux intervalles. Elle tend vers $\frac{\pi}{2}$ à gauche en $-1$, vers $-\frac{\pi}{2}$ à droite en $-1$, et vers $\frac{\pi}{4}$ en $\pm\infty$.
+\end{corrige}
+
+\begin{corrige}{arcsinarctan}
+Pour tout $x \in \R$, on a $(1-\abs{x})^2 \geq 0$ donc $\abs{\frac{2x}{1+x^2}} \leq 1$, ce qui prouve que $f$ est définie sur $\R$. De plus, $f$ est impaire et on se limite donc à $\R_+$.
+
+Soit $x \geq 0$. On pose $\theta=\arctan(x) \in \left[0;\frac{\pi}{2}\right[$. D'après l'exercice \ref{exo:simplifier}, on a $\frac{2x}{1+x^2}=\sin(2\theta)$ d'où $f(x)=\arcsin(\sin(2\theta))-2\theta$. Le piège est que $\arcsin(\sin(2\theta))$ n'est égal à $2\theta$ que si $2\theta \in \left[-\frac{\pi}{2};\frac{\pi}{2}\right]$.
+\begin{itemize}
+\item Si $x \in [0;1]$, alors $2\theta \in \left[0;\frac{\pi}{2}\right]$ donc $\arcsin(\sin(2\theta))=2\theta$ et $f(x)=0$.
+\item Si $x \geq 1$, alors $2\theta \in \left[\frac{\pi}{2};\pi\right[$ donc $\pi-2\theta \in \left]0;\frac{\pi}{2}\right]$. Or $\sin(2\theta)=\sin(\pi-2\theta)$ donc $\arcsin(\sin(2\theta))=\pi-2\theta$, et il vient $f(x)=\pi-4\theta=\pi-4\arctan(x)$.
+\end{itemize}
+Le résultat est donc démontré avec $\lambda=0$ et $\mu=\pi$. Finalement, $f$ est nulle sur $[-1;1]$ et strictement décroissante sur $\left[1;+\infty\right[$, où elle tend vers $-\pi$ en $+\infty$. Par imparité, $f(x)=-\pi-4\arctan(x)$ sur $\left]-\infty;-1\right]$, où $f$ est aussi strictement décroissante, et elle tend vers $\pi$ en $-\infty$.
+\end{corrige}
+
+\begin{corrige}{troisarctan}
+La fonction $f$ est définie et dérivable sur $\R \prive{-1;1}$. Commençons par dériver les deux premiers termes :
+$$\of{\arctan\of{\frac{x}{x+1}}}'=\frac{1}{(x+1)^2+x^2}=\frac{1}{2x^2+2x+1}, \qquad \of{\arctan\of{\frac{x}{x-1}}}'=\frac{-1}{(x-1)^2+x^2}=\frac{-1}{2x^2-2x+1}.$$
+Leur somme est $\frac{(2x^2-2x+1)-(2x^2+2x+1)}{(2x^2+1)^2-4x^2}=\frac{-4x}{4x^4+1}$. Or $\of{\arctan(2x^2)}'=\frac{4x}{1+4x^4}$ donc $f'=0$. La fonction $f$ est ainsi constante sur chacun des intervalles $\left]-\infty;-1\right[$, $\left]-1;1\right[$ et $\left]1;+\infty\right[$.
+\begin{itemize}
+\item Sur $\left]-1;1\right[$, on a $f(x)=f(0)=0$.
+\item Lorsque $x$ tend vers $\pm\infty$, $f(x)$ tend vers $\arctan(1)+\arctan(1)+\frac{\pi}{2}=\pi$ donc $f(x)=\pi$ sur $\left]-\infty;-1\right[$ et sur $\left]1;+\infty\right[$.
+\end{itemize}
+\end{corrige}
+
+\begin{corrige}{telescoparctan}
+\begin{enumerate}
+\item Soient $a,b \in \R_+$ et posons $\theta=\arctan(a)-\arctan(b)$. Les réels $\arctan(a)$ et $\arctan(b)$ appartiennent à $\left[0;\frac{\pi}{2}\right[$ donc $\theta \in \left]-\frac{\pi}{2};\frac{\pi}{2}\right[$. Or $\tan(\theta)=\frac{a-b}{1+ab}$ d'après la formule de soustraction, d'où $\theta=\arctan\of{\frac{a-b}{1+ab}}$.
+\item On cherche $a$ et $b$ tels que $\frac{a-b}{1+ab}=\frac{2}{k^2}$. On remarque que $a=k+1$ et $b=k-1$ conviennent, puisque $\frac{a-b}{1+ab}=\frac{2}{1+k^2-1}=\frac{2}{k^2}$. D'après la question précédente, on a donc
+$$u_n=\dsum{k=1}{n}\big(\arctan(k+1)-\arctan(k-1)\big)=\arctan(n+1)+\arctan(n)-\arctan(1)-\arctan(0)$$
+car la somme est télescopique, soit $u_n=\arctan(n+1)+\arctan(n)-\frac{\pi}{4}$. On en déduit que $\limite{n \to +\infty}{u_n}=\frac{\pi}{2}+\frac{\pi}{2}-\frac{\pi}{4}=\frac{3\pi}{4}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{gudermann}
+Soit $x \in \R$. On pose $\theta=\abs{\arctan(\sh(x))} \in \left[0;\frac{\pi}{2}\right[$. La fonction cosinus est paire donc
+$$\cos(\theta)=\cos(\arctan(\sh(x)))=\frac{1}{\sqrt{1+\sh^2(x)}}=\frac{1}{\sqrt{\ch^2(x)}}=\frac{1}{\ch(x)}.$$
+Or $\theta \in [0;\pi]$, et on en déduit que $\theta=\arccos\of{\frac{1}{\ch(x)}}$, ce qui était le résultat annoncé.
+\end{corrige}
+
+\begin{corrige}{eqarc}
+\begin{enumerate}
+\item La fonction $x \longmapsto \arctan(x)+\arctan(x+2)+\arctan(x+4)$ est strictement croissante sur $\R$, car c'est une somme de fonctions strictement croissantes. L'équation possède donc au plus une solution. Or on remarque que $1$ est solution (c'est évident !), donc c'est la seule.
+\item L'équation a un sens si $x \in [-1;1]$ et $x^2-x+1 \in [-1;1]$. Or $\arccos(x)=\frac{\pi}{2}-\arcsin(x)$ donc elle s'écrit $\arcsin(x^2-x+1)=\arcsin(x)$, d'où $x^2-x+1=x$, \cad $(x-1)^2=0$. La seule solution possible est donc $1$. Réciproquement, $\arccos(1)+\arcsin(1)=\frac{\pi}{2}$ donc $1$ est bien l'unique solution.
+\end{enumerate}
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Inégalités}
+
+\begin{corrige}{bornearctan}
+Pour tout $t \in \R$, on a $\abs{\arctan(t)} \leq \frac{\pi}{2}$. Soient $n \in \N^*$ et $x \in \R$. D'après l'inégalité triangulaire,
+$$\abs{\dsum{k=1}{n} \frac{\arctan(kx)}{k(k+1)}} \leq \frac{\pi}{2}\dsum{k=1}{n}\frac{1}{k(k+1)}=\frac{\pi}{2}\dsum{k=1}{n}\of{\frac{1}{k}-\frac{1}{k+1}}=\frac{\pi}{2}\of{1-\frac{1}{n+1}} \leq \frac{\pi}{2}.$$
+Ce majorant ne dépend ni de $n$ ni de $x$ donc $M=\frac{\pi}{2}$ convient.
+\end{corrige}
+
+\begin{corrige}{huygens}
+Posons $g(x)=\frac{2}{3}\sin(x)+\frac{1}{3}\tan(x)-x$ pour tout $x \in \left[0;\frac{\pi}{2}\right[$, et notons $c=\cos(x) \in \left]0;1\right]$. On a
+$$g'(x)=\frac{2c}{3}+\frac{1}{3c^2}-1=\frac{2c^3-3c^2+1}{3c^2}=\frac{(c-1)^2(2c+1)}{3c^2} \geq 0.$$
+La fonction $g$ est donc croissante et $g(x) \geq g(0)=0$, d'où l'inégalité.
+
+\underline{Interprétation} : sur le cercle trigonométrique, $x$ est la longueur de l'arc d'angle $x$, $\sin(x)$ est la longueur de la demi-corde de l'arc double, et $\tan(x)$ est la longueur du segment de tangente intercepté. On savait déjà que $\sin(x) \leq x \leq \tan(x)$. L'inégalité de Huygens est plus précise, puisqu'elle dit que l'arc est plus court que la moyenne de ces deux longueurs, affectées des coefficients $2$ et $1$.
+\end{corrige}
+
+\begin{corrige}{encadrexp}
+Nous allons utiliser les deux résultats suivants.
+\begin{itemize}
+\item Pour tout $t \in \R$, on a $\e^t \geq 1+t$. C'est l'exercice \ref{exo:exptangentes} avec la tangente en $0$.
+\item Pour tout $u \geq 0$, on a $u-\frac{u^2}{2} \leq \ln(1+u) \leq u$. L'inégalité de droite se déduit de la précédente. Pour celle de gauche, on pose $h(u)=\ln(1+u)-u+\frac{u^2}{2}$. On a $h'(u)=\frac{1}{1+u}-1+u=\frac{u^2}{1+u} \geq 0$ et $h(0)=0$ donc $h$ est positive sur $\R_+$.
+\end{itemize}
+Soit $n \in \N^*$. En prenant $u=\frac{1}{n}$ et en multipliant par $n$, il vient $1-\frac{1}{2n} \leq n\ln\of{1+\frac{1}{n}} \leq 1$. La fonction exponentielle est croissante donc
+$$\e \times \e^{-\frac{1}{2n}} \leq \of{1+\frac{1}{n}}^n \leq \e.$$
+Enfin, le premier point donne $\e^{-\frac{1}{2n}} \geq 1-\frac{1}{2n}$, d'où $\of{1+\frac{1}{n}}^n \geq \e\of{1-\frac{1}{2n}}=\e-\frac{\e}{2n}$.
+\end{corrige}
+
+\begin{corrige}{ineqln}
+Le signe de $x^2-1$ dépend de $x$ donc on isole plutôt le logarithme. On pose $h(x)=\ln(x)-\frac{x^2-1}{2x}=\ln(x)-\frac{x}{2}+\frac{1}{2x}$ pour tout $x>0$. On a
+$$h'(x)=\frac{1}{x}-\frac{1}{2}-\frac{1}{2x^2}=-\frac{(x-1)^2}{2x^2}.$$
+Ainsi, $h'$ est strictement négative sauf en $1$ donc $h$ est strictement décroissante sur $\R_+^*$. De plus, $h(1)=0$.
+\begin{itemize}
+\item Si $x>1$, alors $h(x)<0$ donc $\ln(x)<\frac{x^2-1}{2x}$. En multipliant par $\frac{x}{x^2-1}>0$, on obtient $\frac{x\ln(x)}{x^2-1}<\frac{1}{2}$.
+\item Si $0<x<1$, alors $h(x)>0$ donc $\ln(x)>\frac{x^2-1}{2x}$. On multiplie cette fois par $\frac{x}{x^2-1}<0$, ce qui change le sens de l'inégalité, et on a encore $\frac{x\ln(x)}{x^2-1}<\frac{1}{2}$.
+\end{itemize}
+\end{corrige}
+
+\end{document}

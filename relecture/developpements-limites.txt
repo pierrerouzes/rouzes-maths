@@ -1,0 +1,293 @@
+\begin{document}
+
+\begin{center}{\LARGE \textbf{Exercices de colle : Développements limités}}\\[0.4em]
+{\large MPSI}\\[0.3em]\rule{\textwidth}{0.4pt}\end{center}
+
+\textit{Cliquer sur le numéro d'un exercice mène à son corrigé. Dans la partie Corrigés, cliquer sur le titre ramène à l'énoncé.}
+
+\etoile{} application directe du cours, \quad \etoiles{} davantage de réflexion, \quad \etoiless{} approfondissement.
+
+\needspace{14\baselineskip}
+\section{Développements limités}
+
+\begin{exo}{dlzero}{Développements limités en $0$}{\etoile}
+Déterminer le développement limité en $0$, à l'ordre indiqué, des fonctions suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}
+\item $x \longmapsto \cos(x)\ch(x)$, à l'ordre $5$
+\item $x \longmapsto \ln(1+x)\sin(x)$, à l'ordre $4$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $x \longmapsto \frac{1+x^2}{3+x}$, à l'ordre $3$
+\item $x \longmapsto \sin^6(x)$, à l'ordre $9$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{dlcompose}{Développements limités de fonctions composées}{\etoiles}
+Déterminer le développement limité en $0$, à l'ordre indiqué, des fonctions suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}
+\item $x \longmapsto \of{1+\sin(x)}^{\frac{1}{x}}$, à l'ordre $2$
+\item $x \longmapsto \frac{1}{\ln(1+x)}-\frac{1}{x}$, à l'ordre $2$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.5\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $x \longmapsto \ln\of{1+x+\sqrt{1+x}}$, à l'ordre $3$
+\item $x \longmapsto \sqrt{1+\sqrt{1+x}}$, à l'ordre $3$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{dlailleurs}{Développements limités en un autre point}{\etoiles}
+Déterminer le développement limité :
+\begin{enumerate}
+\item à l'ordre $4$ en $1$ de $x \longmapsto \frac{\ln(x)}{x^2}$ ;
+\item à l'ordre $2$ en $3$ de $x \longmapsto \sqrt{\ln(x)}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{dllog}{Logarithme d'une somme}{\etoiless}
+Soit $n \in \N^*$. Déterminer le développement limité à l'ordre $n+1$ en $0$ de $x \longmapsto \ln\of{1+\frac{x}{1!}+\frac{x^2}{2!}+\dots+\frac{x^n}{n!}}$.
+\end{exo}
+
+\begin{exo}{asymptotique}{Un développement asymptotique}{\etoiles}
+Déterminer un développement asymptotique à trois termes de $\of{1+\frac{1}{n}}^n$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Équivalents}
+
+\begin{exo}{equivsimples}{Équivalents simples}{\etoile}
+\begin{enumerate}
+\item Déterminer un équivalent simple de $x \longmapsto 3x^2-6x$ en $0$, en $1$, en $2$ et en $+\infty$.
+\item Déterminer un équivalent de $x \longmapsto \sqrt{x^2+3x+5}-x+1$ en $+\infty$ et en $-\infty$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{equivfonctions}{Équivalents de deux fonctions}{\etoiles}
+Déterminer un équivalent des fonctions suivantes au point indiqué :
+\begin{enumerate}
+\item $x \longmapsto \arctan\of{2\sin(x)}-\frac{\pi}{4}$ en $\frac{\pi}{6}$
+\item $x \longmapsto \ln\of{\frac{\ch(x)}{1+\sh(x)}}$ en $+\infty$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{equivpoly}{Polynômes et équivalents}{\etoile}
+Soit $P$ une fonction polynomiale réelle non constante. Montrer que $P(n+1) \sim P(n)$ quand $n \to +\infty$.
+\end{exo}
+
+\begin{exo}{equivfact}{Somme de factorielles}{\etoiles}
+On pose pour tout $n \in \N$, $S_n=\sum_{k=0}^n k!$. Montrer que $S_n \sim n!$.
+\end{exo}
+
+\needspace{14\baselineskip}
+\section{Calculs de limites}
+
+\begin{exo}{limsuites}{Limites de suites}{\etoile}
+Déterminer les limites des suites de termes généraux suivants :
+
+\smallskip
+\quad 1)~~$\of{1+\frac{1}{n}}^n$ \qquad\qquad 2)~~$\frac{n!}{n^n}$ \qquad\qquad 3)~~$\sqrt[n]{n^2}$
+\end{exo}
+
+\begin{exo}{limzero}{Limites en $0$}{\etoiles}
+Soient $a,b \in \R^*$. Déterminer les limites suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.42\linewidth}
+\begin{enumerate}
+\item $\limite{x \to 0}{\frac{\ln\of{\cos(ax)}}{\ln\of{\cos(bx)}}}$
+\item $\limite{x \to 0}{\of{\cos(x)}^{\ln\abs{x}}}$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.55\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $\limite{x \to 0}{\frac{1}{x}\of{\frac{1}{\mathrm{th}(x)}-\frac{1}{\tan(x)}}}$
+\item $\limite{x \to 0}{\of{\frac{\tan(x)}{\mathrm{th}(x)}}^{\frac{1}{1-\cos(x)}}}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{limpoint}{Limites en un réel}{\etoiles}
+Étudier l'existence et la valeur des limites suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}
+\item $\limite{x \to \frac{\pi}{2}}{\of{\sin(x)}^{\frac{1}{2x-\pi}}}$
+\item $\limite{x \to \e^-}{\of{\ln(x)}^{\ln(\e-x)}}$
+\item $\limite{x \to \e^-}{\of{\ln(x)}^{\tan\of{\frac{\pi x}{2\e}}}}$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.5\linewidth}
+\begin{enumerate}\setcounter{enumi}{3}
+\item $\limite{x \to \frac{\pi}{2}}{\of{1-2\sin(x)}\tan(3x)}$
+\item $\limite{x \to 2}{\of{2^x+3^x-12}^{\tan\of{\frac{\pi x}{4}}}}$
+\item $\limite{x \to 1}{\of{\frac{1}{\frac{\pi}{4}-\arctan(x)}+\frac{2}{x-1}}}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\begin{exo}{liminfini}{Limites en $+\infty$}{\etoiles}
+Soit $\alpha \in \R$. Déterminer les limites suivantes :
+
+\smallskip
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}
+\item $\limite{x \to +\infty}{\of{\ln^\alpha(x+1)-\ln^\alpha(x)}}$
+\item $\limite{x \to +\infty}{\of{\sin\of{\frac{\pi x}{2x+1}}}^{x^2}}$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.5\linewidth}
+\begin{enumerate}\setcounter{enumi}{2}
+\item $\limite{x \to +\infty}{\of{\cos\of{\frac{\pi x}{3x+1}}+\sin\of{\frac{\pi x}{6x+1}}}^x}$
+\item $\limite{x \to +\infty}{\of{\sqrt[3]{x^3+3x^2+2}-\sqrt[3]{x^3+1}}^x}$
+\end{enumerate}
+\end{minipage}
+\end{exo}
+
+\newpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{corr.\arabic{section}}
+\phantomsection\addcontentsline{toc}{section}{Corrigés}
+\begin{center}{\LARGE \textbf{Corrigés}}\\[0.4em]\rule{\textwidth}{0.4pt}\end{center}
+
+\needspace{14\baselineskip}
+\section{Développements limités}
+
+\begin{corrige}{dlzero}
+\begin{enumerate}
+\item On a $\cos(x)\ch(x)=\of{1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)}\of{1+\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)}$. En développant, on remarque que les termes en $x^2$ se simplifient et que le coefficient de $x^4$ est $\frac{1}{24}-\frac{1}{4}+\frac{1}{24}=-\frac{1}{6}$ donc $\cos(x)\ch(x)=1-\frac{x^4}{6}+o(x^5)$.
+\item Les deux facteurs $\ln(1+x)$ et $\sin(x)$ sont équivalents à $x$ donc il suffit de développer chacun d'eux à l'ordre $3$ :
+$$\of{x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)}\of{x-\frac{x^3}{6}+o(x^3)}=x^2-\frac{x^3}{2}+\of{\frac{1}{3}-\frac{1}{6}}x^4+o(x^4)=x^2-\frac{x^3}{2}+\frac{x^4}{6}+o(x^4).$$
+\item On se ramène au développement de $\frac{1}{1+u}$ en mettant $3$ en facteur : $\frac{1}{3+x}=\frac{1}{3} \times \frac{1}{1+\frac{x}{3}}=\frac{1}{3}-\frac{x}{9}+\frac{x^2}{27}-\frac{x^3}{81}+o(x^3)$. En multipliant par $1+x^2$, il vient
+$$\frac{1+x^2}{3+x}=\frac{1}{3}-\frac{x}{9}+\frac{10x^2}{27}-\frac{10x^3}{81}+o(x^3).$$
+\item On factorise par le terme dominant, ce qui donne $\sin(x)=x\of{1-\frac{x^2}{6}+o(x^3)}$. Ainsi,
+$$\sin^6(x)=x^6\of{1-\frac{x^2}{6}+o(x^3)}^6=x^6\of{1-x^2+o(x^3)}=x^6-x^8+o(x^9).$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{dlcompose}
+\begin{enumerate}
+\item Pour une puissance, on passe toujours par l'exponentielle. À cause de la division par $x$, il faut développer le logarithme à l'ordre $3$. On a $\sin(x)=x-\frac{x^3}{6}+o(x^3)$ donc $$\ln\of{1+\sin(x)}=\of{x-\frac{x^3}{6}}-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)=x-\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$$ d'où
+$$\of{1+\sin(x)}^{\frac{1}{x}}=\e^{1-\frac{x}{2}+\frac{x^2}{6}+o(x^2)}=\e\of{1+\of{-\frac{x}{2}+\frac{x^2}{6}}+\frac{1}{2} \times \frac{x^2}{4}+o(x^2)}=\e-\frac{\e}{2}x+\frac{7\e}{24}x^2+o(x^2).$$
+\item On écrit $\ln(1+x)=x(1-u)$, où $u=\frac{x}{2}-\frac{x^2}{3}+\frac{x^3}{4}+o(x^3)$, ce qui donne $$\frac{1}{\ln(1+x)}=\frac{1}{x}\of{1+u+u^2+u^3+o(x^3)}.$$ Or $u^2=\frac{x^2}{4}-\frac{x^3}{3}+o(x^3)$ et $u^3=\frac{x^3}{8}+o(x^3)$ donc $$1+u+u^2+u^3=1+\frac{x}{2}-\frac{x^2}{12}+\frac{x^3}{24}+o(x^3).$$ Finalement,
+$$\frac{1}{\ln(1+x)}-\frac{1}{x}=\frac{1}{2}-\frac{x}{12}+\frac{x^2}{24}+o(x^2).$$
+\item On a $\sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}+o(x^3)$ donc $1+x+\sqrt{1+x}=2(1+u)$ avec $u=\frac{3x}{4}-\frac{x^2}{16}+\frac{x^3}{32}+o(x^3)$. On calcule ensuite $u^2=\frac{9x^2}{16}-\frac{3x^3}{32}+o(x^3)$ et $u^3=\frac{27x^3}{64}+o(x^3)$. Il ne reste plus qu'à utiliser $\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}+o(u^3)$, et on obtient
+$$\ln\of{1+x+\sqrt{1+x}}=\ln(2)+\frac{3x}{4}-\frac{11x^2}{32}+\frac{7x^3}{32}+o(x^3).$$
+\item On procède de la même façon, en écrivant $1+\sqrt{1+x}=2(1+v)$ avec $v=\frac{x}{4}-\frac{x^2}{16}+\frac{x^3}{32}+o(x^3)$. On a $v^2=\frac{x^2}{16}-\frac{x^3}{32}+o(x^3)$ et $v^3=\frac{x^3}{64}+o(x^3)$. Or $\sqrt{1+v}=1+\frac{v}{2}-\frac{v^2}{8}+\frac{v^3}{16}+o(v^3)$ donc
+$$\sqrt{1+\sqrt{1+x}}=\sqrt{2}\of{1+\frac{x}{8}-\frac{5x^2}{128}+\frac{21x^3}{1024}}+o(x^3).$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{dlailleurs}
+Dans les deux cas, on effectue un changement de variable pour se ramener en $0$.
+\begin{enumerate}
+\item On pose $h=x-1$. On a $\ln(1+h)=h-\frac{h^2}{2}+\frac{h^3}{3}-\frac{h^4}{4}+o(h^4)$ et, en dérivant le développement de $\frac{1}{1+h}$, $\frac{1}{(1+h)^2}=1-2h+3h^2-4h^3+o(h^3)$. En effectuant le produit, il vient
+$$\frac{\ln(x)}{x^2}=(x-1)-\frac{5}{2}(x-1)^2+\frac{13}{3}(x-1)^3-\frac{77}{12}(x-1)^4+o\of{(x-1)^4}.$$
+\item Posons $h=x-3$ et $L=\ln(3)$. On a $\ln(3+h)=L+\ln\of{1+\frac{h}{3}}=L\of{1+\frac{h}{3L}-\frac{h^2}{18L}+o(h^2)}$ donc
+$$\sqrt{\ln(x)}=\sqrt{L}\of{1+\frac{h}{6L}-\frac{h^2}{36L}-\frac{h^2}{72L^2}+o(h^2)}$$
+et on en conclut que
+$$\sqrt{\ln(x)}=\sqrt{\ln(3)}+\frac{x-3}{6\sqrt{\ln(3)}}-\frac{2\ln(3)+1}{72\ln(3)\sqrt{\ln(3)}}(x-3)^2+o\of{(x-3)^2}.$$
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{dllog}
+On reconnaît le début du développement limité de l'exponentielle, et l'idée est de faire apparaître $\e^x$ pour que le logarithme se simplifie. On a $\e^x=\sum_{k=0}^{n+1}\frac{x^k}{k!}+o(x^{n+1})$ donc
+$$\sum_{k=0}^n \frac{x^k}{k!}=\e^x-\frac{x^{n+1}}{(n+1)!}+o(x^{n+1})=\e^x\of{1-\frac{x^{n+1}}{(n+1)!}+o(x^{n+1})}$$
+car $x^{n+1}\e^{-x}=x^{n+1}+o(x^{n+1})$. En prenant le logarithme, il vient
+$$\ln\of{\sum_{k=0}^n \frac{x^k}{k!}}=x+\ln\of{1-\frac{x^{n+1}}{(n+1)!}+o(x^{n+1})}=x-\frac{x^{n+1}}{(n+1)!}+o(x^{n+1}).$$
+\end{corrige}
+
+\begin{corrige}{asymptotique}
+On passe par l'exponentielle. On a $n\ln\of{1+\frac{1}{n}}=1-\frac{1}{2n}+\frac{1}{3n^2}+o\of{\frac{1}{n^2}}$ donc
+$$\of{1+\frac{1}{n}}^n=\e \times \e^{-\frac{1}{2n}+\frac{1}{3n^2}+o\of{\frac{1}{n^2}}}=\e\of{1-\frac{1}{2n}+\frac{1}{3n^2}+\frac{1}{8n^2}+o\of{\frac{1}{n^2}}}=\e-\frac{\e}{2n}+\frac{11\e}{24n^2}+o\of{\frac{1}{n^2}}.$$
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Équivalents}
+
+\begin{corrige}{equivsimples}
+\begin{enumerate}
+\item On factorise : $3x^2-6x=3x(x-2)$. On en déduit que l'expression est équivalente à $-6x$ en $0$ et à $6(x-2)$ en $2$. En $1$, elle tend vers $-3$, qui n'est pas nul, donc elle est équivalente à $-3$. Enfin, en $+\infty$, c'est le terme de plus haut degré qui l'emporte donc $3x^2-6x \sim 3x^2$.
+\item \underline{En $+\infty$} : on a $\sqrt{x^2+3x+5}=x\sqrt{1+\frac{3}{x}+\frac{5}{x^2}}=x\of{1+\frac{3}{2x}+o\of{\frac{1}{x}}}=x+\frac{3}{2}+o(1)$. Les termes en $x$ se simplifient et $\sqrt{x^2+3x+5}-x+1$ tend vers $\frac{5}{2}$. L'équivalent est donc $\frac{5}{2}$.
+
+\underline{En $-\infty$} : on a $\sqrt{x^2+3x+5} \sim \abs{x}=-x$ (attention au signe !), soit $\sqrt{x^2+3x+5}=-x+o(x)$. Il vient $\sqrt{x^2+3x+5}-x+1=-2x+o(x) \sim -2x$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{equivfonctions}
+\begin{enumerate}
+\item Posons $f(x)=\arctan\of{2\sin(x)}$. On a $f\of{\frac{\pi}{6}}=\arctan(1)=\frac{\pi}{4}$ donc on reconnaît le numérateur d'un taux d'accroissement. Or $f'(x)=\frac{2\cos(x)}{1+4\sin^2(x)}$ donc $f'\of{\frac{\pi}{6}}=\frac{\sqrt{3}}{2} \neq 0$, et on en déduit que $f(x)-\frac{\pi}{4} \sim \frac{\sqrt{3}}{2}\of{x-\frac{\pi}{6}}$.
+\item On a $\ch(x)=\sh(x)+\e^{-x}$ donc $\frac{\ch(x)}{1+\sh(x)}=1+\frac{\e^{-x}-1}{1+\sh(x)}$. En $+\infty$, $\frac{\e^{-x}-1}{1+\sh(x)} \sim \frac{-1}{\frac{\e^x}{2}}=-2\e^{-x}$, qui tend vers $0$. Or $\ln(1+u) \sim u$ en $0$ donc un équivalent est $-2\e^{-x}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{equivpoly}
+Notons $a_dX^d$ le terme dominant de $P$, avec $d \geq 1$ et $a_d \neq 0$. On a $P(n) \sim a_dn^d$ et $P(n+1) \sim a_d(n+1)^d$. Or $\frac{(n+1)^d}{n^d}=\of{1+\frac{1}{n}}^d$ tend vers $1$ (l'exposant $d$ est fixé) donc $P(n+1) \sim P(n)$.
+\end{corrige}
+
+\begin{corrige}{equivfact}
+Soit $n \geq 2$. On isole les deux derniers termes de la somme : $\frac{S_n}{n!}=1+\frac{(n-1)!}{n!}+\sum_{k=0}^{n-2}\frac{k!}{n!}$. Pour $0 \leq k \leq n-2$, on a $\frac{k!}{n!} \leq \frac{(n-2)!}{n!}=\frac{1}{n(n-1)}$. Il y a $n-1$ termes dans la dernière somme donc
+$$1 \leq \frac{S_n}{n!} \leq 1+\frac{1}{n}+(n-1) \times \frac{1}{n(n-1)}=1+\frac{2}{n}.$$
+D'après le théorème d'encadrement, $\frac{S_n}{n!}$ tend vers $1$, \cad $S_n \sim n!$.
+\end{corrige}
+
+\needspace{14\baselineskip}
+\section{Calculs de limites}
+
+\begin{corrige}{limsuites}
+\begin{enumerate}
+\item On a $\of{1+\frac{1}{n}}^n=\e^{n\ln\of{1+\frac{1}{n}}}$. Or $n\ln\of{1+\frac{1}{n}} \sim n \times \frac{1}{n}=1$ donc la limite est $\e$.
+\item Soit $n \geq 1$. On a $0 \leq \frac{n!}{n^n}=\frac{1}{n} \times \frac{2}{n} \times \dots \times \frac{n}{n} \leq \frac{1}{n}$ car tous les facteurs sont inférieurs ou égaux à $1$. Par encadrement, la limite est $0$.
+\item On a $\sqrt[n]{n^2}=\e^{\frac{2\ln(n)}{n}}$. Or $\frac{\ln(n)}{n}$ tend vers $0$ par croissances comparées donc la limite est $1$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{limzero}
+\begin{enumerate}
+\item Lorsque $u$ tend vers $0$, on a $\ln\of{\cos(u)} \sim \cos(u)-1 \sim -\frac{u^2}{2}$. Le quotient est donc équivalent à $\frac{a^2x^2}{b^2x^2}$ et la limite est $\frac{a^2}{b^2}$.
+\item On écrit l'expression sous la forme $\e^{\ln\abs{x} \times \ln\of{\cos(x)}}$. L'exposant est équivalent à $-\frac{x^2\ln\abs{x}}{2}$, qui tend vers $0$ par croissances comparées, donc la limite est $1$.
+\item On a $\mathrm{th}(x)=x-\frac{x^3}{3}+o(x^3)$ et $\tan(x)=x+\frac{x^3}{3}+o(x^3)$ d'où $\frac{1}{\mathrm{th}(x)}=\frac{1}{x}+\frac{x}{3}+o(x)$ et $\frac{1}{\tan(x)}=\frac{1}{x}-\frac{x}{3}+o(x)$. Leur différence est donc $\frac{2x}{3}+o(x)$ et, en divisant par $x$, on trouve que la limite est $\frac{2}{3}$.
+\item On reprend les mêmes développements : $\frac{\tan(x)}{\mathrm{th}(x)}=\frac{1+\frac{x^2}{3}+o(x^2)}{1-\frac{x^2}{3}+o(x^2)}=1+\frac{2x^2}{3}+o(x^2)$. Son logarithme est donc équivalent à $\frac{2x^2}{3}$. Par ailleurs, $1-\cos(x) \sim \frac{x^2}{2}$ donc l'exposant tend vers $\frac{2}{3} \times 2=\frac{4}{3}$ et la limite est $\e^{\frac{4}{3}}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{limpoint}
+À chaque fois, on pose un changement de variable pour se ramener en $0$, et on passe par l'exponentielle pour les puissances.
+\begin{enumerate}
+\item On pose $x=\frac{\pi}{2}+h$. L'expression est égale à $\e^{\frac{\ln\of{\cos(h)}}{2h}}$. Or $\frac{\ln\of{\cos(h)}}{2h} \sim -\frac{h}{4}$, qui tend vers $0$, donc la limite est $1$.
+\item On pose $x=\e-h$ avec $h>0$ tendant vers $0$. On a $\ln(x)=1+\ln\of{1-\frac{h}{\e}}$ donc $\ln\of{\ln(x)} \sim -\frac{h}{\e}$. L'exposant $\ln(h)\ln\of{\ln(x)}$ est ainsi équivalent à $-\frac{h\ln(h)}{\e}$, qui tend vers $0$, et la limite est $1$.
+\item Avec les mêmes notations, on a $\tan\of{\frac{\pi x}{2\e}}=\tan\of{\frac{\pi}{2}-\frac{\pi h}{2\e}}=\frac{1}{\tan\of{\frac{\pi h}{2\e}}} \sim \frac{2\e}{\pi h}$. L'exposant est donc équivalent à $\frac{2\e}{\pi h} \times \of{-\frac{h}{\e}}=-\frac{2}{\pi}$, et la limite est $\e^{-\frac{2}{\pi}}$.
+\item Posons $x=\frac{\pi}{2}+h$. On a $1-2\sin(x)=1-2\cos(h)$, qui tend vers $-1$, et $\tan(3x)=\tan\of{\frac{3\pi}{2}+3h}=-\frac{1}{\tan(3h)}$. L'expression est donc équivalente à $\frac{1}{3h}$. Elle tend vers $+\infty$ à droite et vers $-\infty$ à gauche, donc il n'y a pas de limite en $\frac{\pi}{2}$.
+\item On pose $x=2+h$. La dérivée de $x \longmapsto 2^x+3^x-12$ en $2$ est $4\ln(2)+9\ln(3)$ donc $2^x+3^x-12=1+\of{4\ln(2)+9\ln(3)}h+o(h)$. Par ailleurs, $\tan\of{\frac{\pi x}{4}}=\tan\of{\frac{\pi}{2}+\frac{\pi h}{4}}=-\frac{1}{\tan\of{\frac{\pi h}{4}}} \sim -\frac{4}{\pi h}$. L'exposant tend donc vers $-\frac{4\of{4\ln(2)+9\ln(3)}}{\pi}$ et la limite est $\e^{-\frac{16\ln(2)+36\ln(3)}{\pi}}$.
+\item Posons $x=1+h$. Pour développer $\arctan$ en $1$, on commence par sa dérivée, qui est $\frac{1}{1+x^2}=\frac{1}{2+2h+h^2}=\frac{1}{2}-\frac{h}{2}+o(h)$. En intégrant, on a $\arctan(1+h)=\frac{\pi}{4}+\frac{h}{2}-\frac{h^2}{4}+o(h^2)$ d'où
+$$\frac{1}{\frac{\pi}{4}-\arctan(x)}=\frac{1}{-\frac{h}{2}\of{1-\frac{h}{2}+o(h)}}=-\frac{2}{h}\of{1+\frac{h}{2}+o(h)}=-\frac{2}{h}-1+o(1).$$
+Il ne reste plus qu'à ajouter $\frac{2}{h}$, et on trouve que la limite est $-1$.
+\end{enumerate}
+\end{corrige}
+
+\begin{corrige}{liminfini}
+\begin{enumerate}
+\item On a $\ln(x+1)=\ln(x)+\ln\of{1+\frac{1}{x}}=\ln(x)\of{1+\frac{1}{x\ln(x)}+o\of{\frac{1}{x\ln(x)}}}$ donc
+$$\ln^\alpha(x+1)-\ln^\alpha(x)=\ln^\alpha(x)\of{\frac{\alpha}{x\ln(x)}+o\of{\frac{1}{x\ln(x)}}}=\frac{\alpha\ln^{\alpha-1}(x)}{x}+o\of{\frac{\ln^{\alpha-1}(x)}{x}}.$$
+Par croissances comparées, la limite est $0$.
+\item On remarque que $\frac{\pi x}{2x+1}=\frac{\pi}{2} \times \frac{1}{1+\frac{1}{2x}}$ tend vers $\frac{\pi}{2}$. On l'écrit donc $\frac{\pi}{2}-u(x)$ avec $u(x) \sim \frac{\pi}{4x}$, et ainsi $\sin\of{\frac{\pi x}{2x+1}}=\cos\of{u(x)}$. Il vient $$x^2\ln\of{\cos\of{u(x)}} \sim -\frac{x^2u(x)^2}{2} \to -\frac{\pi^2}{32}$$ et la limite est $\e^{-\frac{\pi^2}{32}}$.
+\item On a $\frac{\pi x}{3x+1}=\frac{\pi}{3}-\frac{\pi}{9x}+o\of{\frac{1}{x}}$ et $\frac{\pi x}{6x+1}=\frac{\pi}{6}-\frac{\pi}{36x}+o\of{\frac{1}{x}}$ donc
+$$\cos\of{\frac{\pi x}{3x+1}}=\frac{1}{2}+\frac{\sqrt{3}}{2} \times \frac{\pi}{9x}+o\of{\frac{1}{x}} \quad \text{et} \quad \sin\of{\frac{\pi x}{6x+1}}=\frac{1}{2}-\frac{\sqrt{3}}{2} \times \frac{\pi}{36x}+o\of{\frac{1}{x}}.$$
+La somme est donc égale à $1+\frac{\pi\sqrt{3}}{24x}+o\of{\frac{1}{x}}$. Son logarithme, multiplié par $x$, tend vers $\frac{\pi\sqrt{3}}{24}$ et on en déduit que la limite est $\e^{\frac{\pi\sqrt{3}}{24}}$.
+\item On développe chacune des deux racines cubiques. D'une part, $\sqrt[3]{x^3+1}=x\of{1+\frac{1}{x^3}}^{\frac{1}{3}}=x+o\of{\frac{1}{x}}$. D'autre part, on a $(1+u)^{\frac{1}{3}}=1+\frac{u}{3}-\frac{u^2}{9}+o(u^2)$ et, en prenant $u=\frac{3}{x}+\frac{2}{x^3}$, il vient
+$$\sqrt[3]{x^3+3x^2+2}=x\of{1+\frac{1}{x}-\frac{1}{x^2}+o\of{\frac{1}{x^2}}}=x+1-\frac{1}{x}+o\of{\frac{1}{x}}.$$
+La différence est donc $1-\frac{1}{x}+o\of{\frac{1}{x}}$. Son logarithme, multiplié par $x$, tend vers $-1$ et par conséquent la limite est $\frac{1}{\e}$.
+\end{enumerate}
+\end{corrige}
+
+\end{document}
