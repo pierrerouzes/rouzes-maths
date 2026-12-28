@@ -271,3 +271,11 @@
 @media(max-width:560px){.sim .sim-formules{grid-template-columns:minmax(0,1fr)}}
 
 .simu .qs p+p{margin-top:1em}
+
+/* Dérivée, droites de l'espace */
+.sim .sim-tangente{stroke:var(--enc);stroke-width:1.8}.sim .sim-arete{stroke:var(--gris);stroke-width:1.4}.sim .sim-arete-cachee{stroke:var(--gris);stroke-width:1;stroke-dasharray:4 4;opacity:.7}.sim .sim-lisere{stroke:var(--pap);stroke-width:10}
+.sim .sim-svg .sim-nom{stroke:var(--pap);stroke-width:4px;paint-order:stroke}
+
+/* Rectangles, aire sous une courbe, autres solutions */
+.sim .sim-rect-haut{fill:var(--gren);fill-opacity:.16;stroke:var(--gren);stroke-width:.8}.sim .sim-rect-bas{fill:#c9d6e4;stroke:var(--bleu);stroke-width:.8}
+.sim .sim-aire{fill:var(--gren);fill-opacity:.16;stroke:none}.sim .sim-autre{fill:none;stroke:var(--gris);stroke-width:1.1;opacity:.55}

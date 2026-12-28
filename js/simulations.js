@@ -45,6 +45,11 @@ const Simulations = (() => {
   const pct = x => precise(100 * x, 2) + "\u00a0%";
 
   // Un nombre dans une phrase, en formule ; un nombre non défini reste un mot.
+  // « x = 1,5 » si la valeur affichée est exacte, sinon « x ≈ 1,33 ».
+  const egal = (v, nom, digits = 2) => "$" + nom +
+    (Math.abs(v * 10 ** digits - Math.round(v * 10 ** digits)) < 1e-9 ? "=" : "\\approx") +
+    num(v, digits) + "$";
+
   const dol = t => /\d/.test(t) ? "$" + t + "$" : t;
 
   function html(tag, cls, content) {
@@ -82,8 +87,14 @@ const Simulations = (() => {
   const label = (p, x, y, t, c = "", anchor = "middle") =>
     svgNode(p, "text", { x, y, "text-anchor": anchor }, c, t);
 
+  // Nom d'un point, en italique comme dans une formule.
+  const lettre = (p, x, y, t, c = "") => {
+    const e = label(p, x, y, "", c + " sim-math sim-nom");
+    e.innerHTML = Formules.svg(t);
+  };
+
   // Structure commune : commandes, SVG, résultat textuel.
-  function panel(el, title) {
+  function panel(el, title, height = H) {
     el.replaceChildren();
 
     const controls = html("div", "sim-controls");
@@ -93,8 +104,10 @@ const Simulations = (() => {
       role: "img",
       "aria-label": title,
       width: "100%",
-      height: H
+      height
     }, "sim-svg");
+
+    if (height !== H) svg.style.height = height + "px";
 
     const status = html("p", "dit");
     status.setAttribute("role", "status");
@@ -117,7 +130,7 @@ const Simulations = (() => {
 
       w = clamp(frame.clientWidth || 280, 280, 900);
 
-      svg.setAttribute("viewBox", "0 0 " + w + " " + H);
+      svg.setAttribute("viewBox", "0 0 " + w + " " + height);
       svg.replaceChildren();
       render(w);
     }
@@ -311,8 +324,8 @@ const Simulations = (() => {
   function graph(ui, w, xmin, xmax, ymin, ymax, options = {}) {
     const left = 60;
     const right = w - 20;
-    const top = 16;
-    const bottom = H - 38;
+    const top = options.top ?? 16;
+    const bottom = options.bottom ?? H - 38;
 
     const X = x =>
       left + (x - xmin) / (xmax - xmin) * (right - left);
@@ -337,16 +350,16 @@ const Simulations = (() => {
       options.integerX
     );
 
-    const yt = ticks(ymin, ymax, 6);
+    const yt = options.yTicks || ticks(ymin, ymax, 6).map(y => [y, num(y, 4)]);
 
     for (const x of xt) {
       line(svg, X(x), top, X(x), bottom, "sim-grid");
       label(svg, X(x), bottom + 21, num(x, 4), "sim-tick");
     }
 
-    for (const y of yt) {
+    for (const [y, t] of yt) {
       line(svg, left, Y(y), right, Y(y), "sim-grid");
-      label(svg, left - 7, Y(y), num(y, 4), "sim-tick", "end");
+      label(svg, left - 7, Y(y), t, "sim-tick", "end");
     }
 
     rect(svg, left, top, right - left, bottom - top, "sim-border");
@@ -360,12 +373,12 @@ const Simulations = (() => {
     }
 
     const defs = svgNode(svg, "defs");
-    const clip = svgNode(defs, "clipPath", { id: ui.id });
+    const clip = svgNode(defs, "clipPath", { id: ui.id + (options.clip || "") });
 
     rect(clip, left, top, right - left, bottom - top);
 
     const g = svgNode(svg, "g", {
-      "clip-path": "url(#" + ui.id + ")"
+      "clip-path": "url(#" + ui.id + (options.clip || "") + ")"
     });
 
     return {
@@ -572,7 +585,7 @@ const Simulations = (() => {
   }
 
   /* ================================================================
-     LES SIX SIMULATIONS
+     LES SIMULATIONS
      ================================================================ */
 
   return {
@@ -1341,6 +1354,1046 @@ const Simulations = (() => {
         points.forEach(p => {
           handle(ui, g, p.x, p.y, String(p.i));
         });
+      });
+    },
+
+    /* --------------------------------------------------------------
+       7. SECOND DEGRÉ : L'ÉQUATION f(x) = k
+       -------------------------------------------------------------- */
+
+    parabole(el) {
+      const ui = panel(el, "Parabole coupée par une droite horizontale");
+
+      const reglage = (nom, min, max, v, titre) => range(
+        ui.controls, nom, min, max, 0.1, v,
+        t => num(t, 1), ui.redraw, titre
+      );
+
+      const a = reglage("$a$", -2, 2, 0.5, "Coefficient a");
+      const b = reglage("$b$", -4, 4, -1, "Coefficient b");
+      const c = reglage("$c$", -4, 4, -2, "Coefficient c");
+      const k = reglage("$k$", -7, 7, 2, "Hauteur de la droite");
+
+      let g;
+
+      draggable(ui, (_, u, v) => {
+        k.set(clamp(g.invY(v), -7, 7));
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        // Calculs en dixièmes : le signe du discriminant est exact.
+        const [A, B, C, K] = [a, b, c, k].map(r => Math.round(10 * r.value));
+        const f = x => (A * x * x + B * x + C) / 10;
+
+        g = graph(ui, w, -6, 6, -8, 8);
+        curve(g, f, "sim-curve");
+        segment(g, -6, K / 10, 6, K / 10, "sim-dashed");
+
+        const occupied = [];
+
+        const point = (x, y, cls) => {
+          dot(g.g, g.X(x), g.Y(y), 6, cls);
+          occupied.push({ x: g.X(x) - 8, y: g.Y(y) - 8, w: 16, h: 16 });
+        };
+
+        handle(ui, g, 5.6, K / 10, "k");
+        dot(g.g, g.X(5.6), g.Y(K / 10), 5, "sim-open");
+        annotate(ui, g, occupied, -5.4, K / 10, "y = k");
+
+        if (A === 0) {
+          ui.say(
+            "Pour $a=0$, la fonction $f$ n’est plus du second degré : sa courbe est une droite."
+          );
+          return;
+        }
+
+        const xs = -B / (2 * A);
+        const D = B * B - 4 * A * (C - K);
+
+        point(xs, f(xs), "sim-point");
+        annotate(ui, g, occupied, xs, f(xs), "S");
+
+        const roots = D < 0 ? [] : D === 0 ? [xs]
+          : [(-B - Math.sqrt(D)) / (2 * A), (-B + Math.sqrt(D)) / (2 * A)]
+            .sort((x, y) => x - y);
+
+        roots.forEach(x => {
+          segment(g, x, K / 10, x, 0, "sim-important-line");
+          point(x, K / 10, "sim-point-important");
+        });
+
+        ui.say(
+          "Le discriminant de l’équation $f(x)-k=0$ est $\\Delta=b^2-4a(c-k)=" +
+          num(D / 100, 2) + "$. " +
+          (D < 0
+            ? "L’équation $f(x)=k$ n’a pas de solution réelle."
+            : D === 0
+              ? "L’équation $f(x)=k$ a une seule solution, l’abscisse du sommet : " +
+                egal(xs, "x") + "."
+              : "L’équation $f(x)=k$ a deux solutions : " +
+                egal(roots[0], "x_1") + " et " + egal(roots[1], "x_2") + ".") +
+          "\nLe sommet $S$ a pour abscisse " + egal(xs, "-\\dfrac{b}{2a}") +
+          " et pour ordonnée " + egal(f(xs), "f\\left(-\\dfrac{b}{2a}\\right)") + " : c’est le " +
+          (A > 0 ? "minimum" : "maximum") + " de $f$."
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       8. PRODUIT SCALAIRE ET PROJETÉ ORTHOGONAL
+       -------------------------------------------------------------- */
+
+    projection(el) {
+      const ui = panel(el, "Deux vecteurs et projeté orthogonal");
+
+      const ab = range(
+        ui.controls, "$AB$", 1, 6, 0.1, 5,
+        v => num(v, 1), ui.redraw, "Longueur AB"
+      );
+      const ac = range(
+        ui.controls, "$AC$", 0.5, 5, 0.1, 4,
+        v => num(v, 1), ui.redraw, "Longueur AC"
+      );
+      const an = range(
+        ui.controls, "$\\widehat{BAC}$", 0, 180, 1, 50,
+        v => num(v, 0) + "\u00a0°", ui.redraw, "Angle BAC en degrés"
+      );
+
+      let u0, X, Y;
+
+      draggable(ui, (key, u, v) => {
+        const x = (u - X(0)) / u0;
+        const y = (Y(0) - v) / u0;
+
+        if (key === "B") {
+          ab.set(x);
+        } else {
+          ac.set(Math.hypot(x, y));
+          an.set(y <= 0
+            ? (x >= 0 ? 0 : 180)
+            : Math.atan2(y, x) * 180 / Math.PI);
+        }
+
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        // Même unité sur les deux axes : l'angle est dessiné en vraie grandeur.
+        u0 = Math.min((w - 50) / 11.4, 52);
+        X = x => w / 2 + (x - 0.5) * u0;
+        Y = y => 285 - y * u0;
+
+        const svg = ui.svg;
+        const L = ab.value;
+        const M = ac.value;
+        const t = an.value * Math.PI / 180;
+        const cos = an.value === 90 ? 0 : Math.cos(t);
+        const sin = an.value === 180 ? 0 : Math.sin(t);
+        const [cx, cy, hx] = [M * cos, M * sin, M * cos];
+
+        const fleche = (x, y, cls, tete) => {
+          const n = Math.hypot(x, y);
+          const [p, q] = [x / n, y / n];
+          const s = 11 / u0;
+          const [bx, by] = [x - s * p, y - s * q];
+
+          line(svg, X(0), Y(0), X(bx), Y(by), cls);
+          svgNode(svg, "polygon", {
+            points: [[x, y], [bx - s * q / 2.4, by + s * p / 2.4],
+              [bx + s * q / 2.4, by - s * p / 2.4]]
+              .map(z => X(z[0]) + "," + Y(z[1])).join(" ")
+          }, tete);
+        };
+
+        line(svg, 6, Y(0), w - 6, Y(0), "sim-axis");
+
+        if (cy > 0.02) {
+          line(svg, X(cx), Y(cy), X(hx), Y(0), "sim-dashed");
+
+          const s = Math.min(9, cy * u0 / 2);
+          const d = hx > 0 ? -s : s;
+
+          svgNode(svg, "path", {
+            d: "M" + (X(hx) + d) + "," + Y(0) + "v" + -s + "h" + -d
+          }, "sim-step");
+        }
+
+        // Arc de l'angle
+        if (an.value > 0) {
+          const r = Math.min(26, 0.6 * M * u0);
+
+          svgNode(svg, "path", {
+            d: "M" + (X(0) + r) + "," + Y(0) + "A" + r + "," + r + " 0 0 0 " +
+              (X(0) + r * cos) + "," + (Y(0) - r * sin)
+          }, "sim-step");
+        }
+
+        fleche(L, 0, "sim-curve", "sim-bar");
+        fleche(cx, cy, "sim-curve", "sim-bar");
+        line(svg, X(0), Y(0) + 9, X(hx), Y(0) + 9, "sim-important-line");
+        dot(svg, X(hx), Y(0), 5, "sim-point-important");
+
+        const nom = (x, y, dx, dy, t2, cls = "sim-annotation") =>
+          lettre(svg, X(x) + dx, Y(y) + dy, t2, cls);
+
+        nom(0, 0, 0, 26, "A");
+        nom(L, 0, 6, Math.abs(L - hx) * u0 < 18 ? -16 : 26, "B");
+        nom(cx, cy, hx < 0 ? -12 : 12, -13, "C");
+        nom(hx, 0, 0, Math.abs(hx) * u0 < 16 ? 42 : 26, "H", "sim-text-important");
+
+        const p = { X, Y };
+
+        handle(ui, p, L, 0, "B");
+        handle(ui, p, cx, cy, "C");
+
+        const ps = L * M * cos;
+        const cosT = num(cos, 3);
+        const s = Math.abs(cos - Math.round(cos * 1000) / 1000) < 1e-12 ? "=" : "\\approx";
+
+        ui.say(
+          "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=AB\\times AC\\times\\cos(\\widehat{BAC})$, soit $" +
+          num(L, 1) + "\\times" + num(M, 1) + "\\times\\cos(" + num(an.value, 0) +
+          "°)" + s + num(ps, 2) + "$.\n" +
+          (cos === 0
+            ? "Le point $H$ est confondu avec $A$ : les vecteurs sont orthogonaux et leur produit scalaire est nul."
+            : "Le projeté orthogonal $H$ de $C$ sur la droite $(AB)$ vérifie $AH" + s +
+              num(Math.abs(hx), 2) + "$. " +
+              (cos > 0
+                ? "Les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ ont le même sens, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=AB\\times AH$."
+                : "Les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de sens contraires, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-AB\\times AH$."))
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       9. DEUX JEUX DE MÊME ESPÉRANCE
+       -------------------------------------------------------------- */
+
+    jeux(el) {
+      const ui = panel(el, "Gain moyen au fil des parties pour deux jeux de même espérance");
+      const MAX = 500;
+
+      const type = formulas(ui.controls, "Gain au jeu 2", [
+        ["5", "$5$ €"], ["14", "$14$ €"], ["29", "$29$ €"]
+      ], ui.redraw);
+
+      const n = range(
+        ui.controls, "Parties", 20, MAX, 10, 200,
+        v => num(v, 0), ui.redraw, "Nombre de parties"
+      );
+
+      const buttons = html("div", "sim-buttons");
+      ui.controls.append(buttons);
+
+      let u1, u2;
+
+      const tirage = () => {
+        u1 = Array.from({ length: MAX }, Math.random);
+        u2 = Array.from({ length: MAX }, Math.random);
+      };
+
+      button(buttons, "Nouveau tirage", () => { tirage(); ui.redraw(); });
+      tirage();
+
+      ui.start(w => {
+        const N = n.value;
+        const G = Number(type.value);
+
+        // p(G+1) - 1 = 0,5 : l'espérance vaut 0,5 pour chaque choix.
+        const p = 1.5 / (G + 1);
+
+        const moyennes = (u, q, gain) => {
+          let s = 0;
+          return u.slice(0, N).map((v, i) => (s += v < q ? gain : -1) / (i + 1));
+        };
+
+        const m1 = moyennes(u1, 0.5, 2);
+        const m2 = moyennes(u2, p, G);
+        const g = graph(ui, w, 1, N, -1.2, 3.2);
+
+        segment(g, 1, 0.5, N, 0.5, "sim-dashed");
+
+        const trace = (m, cls) => svgNode(g.g, "path", {
+          d: m.map((v, i) => (i ? "L" : "M") + g.X(i + 1) + "," + g.Y(v)).join("")
+        }, cls);
+
+        trace(m2, "sim-important-line");
+        trace(m1, "sim-curve");
+
+        const sigma = (G + 1) * Math.sqrt(p * (1 - p));
+
+        ui.say(
+          "Jeu 1 (en bleu) : on gagne $2$ € avec la probabilité $0,5$, sinon on perd $1$ €. L’espérance est $0,5$ € et l’écart type $1,5$ €.\n" +
+          "Jeu 2 (en grenat) : on gagne $" + G + "$ € avec la probabilité $" + num(p, 2) +
+          "$, sinon on perd $1$ €. L’espérance est aussi $0,5$ € et l’écart type vaut environ $" +
+          num(sigma, 2) + "$ €.\n" +
+          "Après $" + num(N, 0) + "$ parties, le gain moyen par partie est d’environ $" +
+          num(m1[N - 1], 2) + "$ € au jeu 1 et $" + num(m2[N - 1], 2) + "$ € au jeu 2."
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       10. LIRE LES VARIATIONS SUR LA COURBE DE LA DÉRIVÉE
+       -------------------------------------------------------------- */
+
+    derivee(el) {
+      const ui = panel(el, "Courbe de la dérivée, puis courbe de la fonction", 540);
+
+      const models = {
+        cube: { d: x => x * x - 1, f: x => x ** 3 / 3 - x },
+        aff: { d: x => 1 - x, f: x => x - x * x / 2 },
+        carre: { d: x => (x - 1) ** 2, f: x => (x - 1) ** 3 / 3 }
+      };
+
+      const type = formulas(ui.controls, "Dérivée", [
+        ["cube", "$f'(x)=x^2-1$"],
+        ["aff", "$f'(x)=1-x$"],
+        ["carre", "$f'(x)=(x-1)^2$"]
+      ], ui.redraw);
+
+      const x = range(
+        ui.controls, "$x$", -3, 3, 0.05, -2,
+        v => num(v, 2), ui.redraw, "Abscisse"
+      );
+
+      const c = range(
+        ui.controls, "Décalage", -2, 2, 0.1, 0,
+        v => num(v, 1), ui.redraw, "Décalage vertical de la courbe de f"
+      );
+
+      let g;
+
+      draggable(ui, (_, u) => {
+        x.set(clamp(g.invX(u), -3, 3));
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        const m = models[type.value];
+        const a = x.value;
+        const d = Math.abs(m.d(a)) < 1e-9 ? 0 : m.d(a);
+        const f = t => m.f(t) + c.value;
+
+        const signe = (p, h) => {
+          // Grenat où la dérivée est négative, bleu où elle est positive.
+          curve(p, t => m.d(t) >= -1e-9 ? h(t) : NaN, "sim-curve");
+          curve(p, t => m.d(t) <= 1e-9 ? h(t) : NaN, "sim-important-line");
+        };
+
+        g = graph(ui, w, -3.2, 3.2, -4, 6, { top: 30, bottom: 236, clip: "a" });
+        const q = graph(ui, w, -3.2, 3.2, -6, 6, { top: 296, bottom: 502, clip: "b" });
+
+        const titre = (y, t) => {
+          const e = label(ui.svg, 60, y, "Courbe de ", "sim-annotation", "start");
+          svgNode(e, "tspan", {}, "mi", t);
+        };
+
+        titre(14, "f\u2009′");
+        titre(280, "f");
+
+        signe(g, m.d);
+        signe(q, f);
+
+        line(ui.svg, g.X(a), g.top, g.X(a), g.bottom, "sim-dashed");
+        line(ui.svg, q.X(a), q.top, q.X(a), q.bottom, "sim-dashed");
+
+        const l = 0.9 / Math.sqrt(1 + d * d / 4);
+        segment(q, a - l, f(a) - d * l, a + l, f(a) + d * l, "sim-tangente");
+
+        dot(g.g, g.X(a), g.Y(m.d(a)), 6, "sim-point");
+        dot(q.g, q.X(a), q.Y(f(a)), 6, "sim-point");
+        handle(ui, g, a, clamp(m.d(a), -4, 6), "x");
+        handle(ui, q, a, clamp(f(a), -6, 6), "x");
+
+        ui.say(
+          "Pour $x=" + num(a, 2) + "$, on lit $f'(x)" +
+          (Math.abs(d * 100 - Math.round(d * 100)) < 1e-9 ? "=" : "\\approx") + num(d, 2) +
+          "$ : c’est le coefficient directeur de la tangente à la courbe de $f$.\n" +
+          (d > 0
+            ? "La courbe de $f'$ est au-dessus de l’axe des abscisses : autour de ce réel, $f$ est strictement croissante."
+            : d < 0
+              ? "La courbe de $f'$ est en dessous de l’axe des abscisses : autour de ce réel, $f$ est strictement décroissante."
+              : type.value === "carre"
+                ? "La dérivée s’annule sans changer de signe : la tangente est horizontale, mais $f$ n’a pas d’extremum local."
+                : "La dérivée s’annule en changeant de signe : $f$ admet un " +
+                  (type.value === "cube" && a < 0 || type.value === "aff" ? "maximum" : "minimum") + " local.")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       11. VÉRIFIER N'EST PAS DÉMONTRER
+       -------------------------------------------------------------- */
+
+    recurrence(el) {
+      const ui = panel(el, "Rangs vérifiés de 1 à 150");
+      const MAX = 150;
+
+      const premier = m => {
+        if (m < 2) return false;
+        for (let d = 2; d * d <= m; d++) if (m % d === 0) return false;
+        return true;
+      };
+
+      const carre = m => Math.round(Math.sqrt(m)) ** 2 === m;
+
+      // 7^n modulo 6, calculé de proche en proche.
+      const div = n => {
+        let r = 1;
+        for (let i = 0; i < n; i++) r = r * 7 % 6;
+        return r === 1;
+      };
+
+      const models = {
+        euler: { p: n => premier(n * n + n + 41) },
+        long: { p: n => premier(n * n - 79 * n + 1601) },
+        pell: { p: n => !carre(991 * n * n + 1) },
+        div: { p: div }
+      };
+
+      for (const m of Object.values(models)) {
+        m.ok = Array.from({ length: MAX }, (_, i) => m.p(i + 1));
+      }
+
+      const type = formulas(ui.controls, "Propriété", [
+        ["euler", "$n^2+n+41$ est un nombre premier"],
+        ["long", "$n^2-79n+1601$ est un nombre premier"],
+        ["pell", "$991n^2+1$ n’est pas un carré parfait"],
+        ["div", "$7^n-1$ est divisible par $6$"]
+      ], ui.redraw);
+
+      const n = range(
+        ui.controls, "Rangs vérifiés", 1, MAX, 1, 30,
+        v => num(v, 0), ui.redraw, "Dernier rang vérifié"
+      );
+
+      ui.start(w => {
+        const { ok } = models[type.value];
+        const N = n.value;
+        const col = 15;
+        const s = Math.min(30, (w - 70) / col);
+        const x0 = (w - s * col + 34) / 2;
+        const y0 = (H - 10 * s) / 2;
+
+        ok.forEach((v, i) => {
+          const l = Math.floor(i / col);
+
+          rect(
+            ui.svg, x0 + (i % col) * s + 1, y0 + l * s + 1, s - 2, s - 2,
+            i >= N ? "sim-track" : v ? "sim-bar" : "sim-bar-important"
+          );
+
+          if (i % col === 0) {
+            label(ui.svg, x0 - 8, y0 + (l + 0.5) * s, num(i + 1, 0), "sim-tick", "end");
+          }
+        });
+
+        const k = ok.indexOf(false);
+        const faux = k >= 0 && k < N;
+
+        ui.say(
+          (faux
+            ? "La propriété est vraie du rang $1$ au rang $" + k + "$, mais elle est fausse au rang $" + (k + 1) + "$ : " +
+              (type.value === "euler"
+                ? "$40^2+40+41=1\u202f681=41^2$."
+                : "$80^2-79\\times80+1\u202f601=1\u202f681=41^2$.")
+            : "La propriété est vraie pour tous les rangs vérifiés, de $1$ à $" + N + "$.") + "\n" +
+          (faux
+            ? "Un seul rang où elle est fausse suffit : la propriété n’est pas vraie pour tout $n\\geqslant1$."
+            : type.value === "div"
+              ? "Ici, une démonstration par récurrence est possible, car $7^{n+1}-1=7(7^n-1)+6$."
+              : type.value === "pell"
+                ? "Elle reste vraie bien plus loin que ce tableau, et pourtant elle n’est pas vraie pour tout $n\\geqslant1$."
+                : "Ces vérifications ne permettent pas de conclure pour les rangs suivants.")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       12. LIMITE D'UNE SUITE ET BANDE
+       -------------------------------------------------------------- */
+
+    bande(el) {
+      const ui = panel(el, "Termes d’une suite et bande autour d’un réel");
+      const MAX = 70;
+
+      const models = {
+        inv: { u: n => 2 + 3 / (n + 1), l: 2, e: n => 3 / (n + 1) },
+        alt: { u: n => 2 + 3 * (-0.8) ** n, l: 2, e: n => 3 * 0.8 ** n },
+        osc: { u: n => 2 + (n % 2 ? -1 : 1), l: 3, e: n => n % 2 ? 2 : 0 }
+      };
+
+      const type = formulas(ui.controls, "Suite", [
+        ["inv", "$u_n=2+\\dfrac{3}{n+1}$"],
+        ["alt", "$u_n=2+3\\times(-0,8)^n$"],
+        ["osc", "$u_n=2+(-1)^n$"]
+      ], ui.redraw);
+
+      const eps = range(
+        ui.controls, "$\\varepsilon$", 0.05, 1.5, 0.01, 0.5,
+        v => num(v, 2), ui.redraw, "Demi-largeur de la bande"
+      );
+
+      ui.start(w => {
+        const m = models[type.value];
+        const E = eps.value;
+        const g = graph(ui, w, -1, MAX, -1.5, 5.5, { integerX: true });
+
+        rect(
+          g.g, g.X(-1), g.Y(m.l + E),
+          g.X(MAX) - g.X(-1), g.Y(m.l - E) - g.Y(m.l + E), "sim-band"
+        );
+        segment(g, -1, m.l, MAX, m.l, "sim-dashed");
+
+        // Premier rang à partir duquel l'écart, décroissant, est inférieur à ε.
+        // La petite marge évite de compter un écart égal à ε, à l'arrondi près.
+        let N = 0;
+        if (type.value !== "osc") {
+          while (m.e(N) >= E * (1 - 1e-12)) N++;
+          segment(g, N, -1.5, N, 5.5, "sim-dashed");
+        }
+
+        for (let n = 0; n <= MAX; n++) {
+          dot(
+            g.g, g.X(n), g.Y(m.u(n)), w < 500 ? 2.6 : 3.6,
+            m.e(n) < E * (1 - 1e-12) ? "sim-point" : "sim-point-important"
+          );
+        }
+
+        ui.say(type.value === "osc"
+          ? "Les termes de rang pair valent $3$ et sont dans la bande $]" + num(m.l - E, 2) + "\\,;" + num(m.l + E, 2) +
+            "[$. Ceux de rang impair valent $1$ et restent en dehors, aussi loin que l’on aille : la suite ne tend pas vers $3$."
+          : "Pour $\\varepsilon=" + num(E, 2) + "$, tous les termes sont dans l’intervalle $]" +
+            num(m.l - E, 2) + "\\,;" + num(m.l + E, 2) + "[$ à partir du rang $" + N + "$" +
+            (N ? ", et le terme de rang $" + (N - 1) + "$ n’y est pas." : ".")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       13. POSITIONS RELATIVES DE DEUX DROITES DE L'ESPACE
+       -------------------------------------------------------------- */
+
+    droites(el) {
+      const ui = panel(el, "Cube et deux droites de l’espace", 400);
+
+      const S = {
+        A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0],
+        E: [0, 0, 1], F: [1, 0, 1], G: [1, 1, 1], H: [0, 1, 1]
+      };
+
+      const FACES = [
+        ["ABCD", [0, 0, -1]], ["EFGH", [0, 0, 1]], ["ABFE", [0, -1, 0]],
+        ["DCGH", [0, 1, 0]], ["ADHE", [-1, 0, 0]], ["BCGF", [1, 0, 0]]
+      ];
+
+      const ARETES = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"];
+
+      const models = {
+        AFBG: "non", ABCG: "non", AGBH: "sec", ABHG: "par"
+      };
+
+      const type = formulas(ui.controls, "Droites", Object.keys(models).map(k =>
+        [k, "$(" + k.slice(0, 2) + ")$ et $(" + k.slice(2) + ")$"]
+      ), ui.redraw);
+
+      const az = range(
+        ui.controls, "Tourner", 0, 360, 1, 325,
+        v => num(v, 0) + "\u00a0°", ui.redraw, "Rotation autour de l’axe vertical"
+      );
+      const ele = range(
+        ui.controls, "Incliner", -90, 90, 1, 20,
+        v => num(v, 0) + "\u00a0°", ui.redraw, "Hauteur du regard"
+      );
+
+      // On tourne aussi en faisant glisser le dessin ; au doigt,
+      // un geste vertical fait toujours défiler la page.
+      const svg = ui.svg;
+      let prise = null;
+
+      svg.style.touchAction = "pan-y";
+      svg.style.cursor = "grab";
+      svg.addEventListener("pointerdown", e => {
+        if (e.button) return;
+        prise = [e.pointerId, e.clientX, e.clientY, az.value, ele.value];
+        svg.setPointerCapture(e.pointerId);
+      });
+      svg.addEventListener("pointermove", e => {
+        if (!prise || prise[0] !== e.pointerId) return;
+        az.set((((prise[3] - (e.clientX - prise[1]) * 0.5) % 360) + 360) % 360);
+        if (e.pointerType === "mouse") ele.set(prise[4] + (e.clientY - prise[2]) * 0.5);
+        ui.redraw();
+      });
+      for (const t of ["pointerup", "pointercancel"]) {
+        svg.addEventListener(t, () => { prise = null; });
+      }
+
+      ui.start(w => {
+        const a = az.value * Math.PI / 180;
+        const h = ele.value * Math.PI / 180;
+        const u = Math.min(150, w * 0.42);
+
+        // Projection orthogonale : droite et haut de l'écran, puis
+        // direction de l'œil (la profondeur augmente vers l'observateur).
+        const droite = [Math.cos(a), Math.sin(a), 0];
+        const oeil = [Math.sin(a) * Math.cos(h), -Math.cos(a) * Math.cos(h), Math.sin(h)];
+        const haut = [-Math.sin(a) * Math.sin(h), Math.cos(a) * Math.sin(h), Math.cos(h)];
+        const sc = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+
+        const proj = p => {
+          const c = p.map(t => t - 0.5);
+          return [w / 2 + u * sc(c, droite), 200 - u * sc(c, haut), sc(c, oeil)];
+        };
+
+        const trait = (p, q, c) => line(svg, p[0], p[1], q[0], q[1], c);
+        const vue = Object.fromEntries(FACES.map(([f, n]) => [f, sc(n, oeil) > 1e-9]));
+
+        for (const x of ARETES) {
+          const visible = FACES.some(([f]) =>
+            f.includes(x[0]) && f.includes(x[1]) && vue[f]);
+
+          trait(proj(S[x[0]]), proj(S[x[1]]), visible ? "sim-arete" : "sim-arete-cachee");
+        }
+
+        const k = type.value;
+        const genre = models[k];
+
+        const D = [k.slice(0, 2), k.slice(2)].map((d, i) => {
+          const [p, q] = [S[d[0]], S[d[1]]];
+          const v = q.map((t, j) => t - p[j]);
+          const e = 0.35 / Math.hypot(...v) ;
+          const en = t => p.map((z, j) => z + t * v[j]);
+
+          return {
+            p: proj(en(-e)), q: proj(en(1 + e)),
+            c: i ? "sim-important-line" : "sim-curve"
+          };
+        });
+
+        // Point commun apparent des deux segments dessinés.
+        const [d1, d2] = D;
+        const v1 = [d1.q[0] - d1.p[0], d1.q[1] - d1.p[1]];
+        const v2 = [d2.q[0] - d2.p[0], d2.q[1] - d2.p[1]];
+        const det = v1[0] * v2[1] - v1[1] * v2[0];
+        const r = [d2.p[0] - d1.p[0], d2.p[1] - d1.p[1]];
+        const s = (r[0] * v2[1] - r[1] * v2[0]) / det;
+        const t = (r[0] * v1[1] - r[1] * v1[0]) / det;
+        const croise = Math.abs(det) > 1 && s >= 0 && s <= 1 && t >= 0 && t <= 1;
+
+        if (croise && genre === "non") {
+          const z1 = d1.p[2] + s * (d1.q[2] - d1.p[2]);
+          const z2 = d2.p[2] + t * (d2.q[2] - d2.p[2]);
+
+          // La droite de devant est dessinée en dernier, avec un liseré.
+          if (z1 > z2) D.reverse();
+        }
+
+        D.forEach((d, i) => {
+          if (i && croise && genre === "non") trait(d.p, d.q, "sim-lisere");
+          trait(d.p, d.q, d.c);
+        });
+
+        if (genre === "sec") {
+          const o = proj([0.5, 0.5, 0.5]);
+          dot(svg, o[0], o[1], 5.5, "sim-point");
+          lettre(svg, o[0] + 14, o[1] - 14, "I", "sim-annotation");
+        }
+
+        for (const [nom, p] of Object.entries(S)) {
+          const [x, y] = proj(p);
+          const n = Math.hypot(x - w / 2, y - 200) || 1;
+
+          lettre(
+            svg, x + 17 * (x - w / 2) / n + (n < 5 ? 12 : 0),
+            y + 17 * (y - 200) / n, nom, "sim-annotation"
+          );
+        }
+
+        const noms = "Les droites $(" + k.slice(0, 2) + ")$ (en bleu) et $(" + k.slice(2) + ")$ (en grenat) ";
+
+        ui.say(noms + (
+          genre === "non"
+            ? "ne sont pas coplanaires : elles ne sont ni sécantes ni parallèles.\n" +
+              (croise
+                ? "Sur ce dessin, elles semblent se couper. L’une passe pourtant devant l’autre, et il suffit de tourner le cube pour les voir se séparer."
+                : "Vues d’ici, les parties dessinées ne se croisent pas.")
+            : genre === "sec"
+              ? "sont sécantes en $I$, le centre du cube.\nElles se coupent en ce point quel que soit l’angle sous lequel on regarde le cube."
+              : "sont parallèles, car $\\overrightarrow{AB}=\\overrightarrow{HG}$.\nQuand on tourne le cube, leurs dessins restent parallèles ou se superposent (si l’on regarde exactement dans leur direction, on ne voit plus que deux points)."
+        ));
+      });
+    },
+
+    /* --------------------------------------------------------------
+       14. ÉVOLUTION LINÉAIRE, ÉVOLUTION EXPONENTIELLE
+       -------------------------------------------------------------- */
+
+    modeles(el) {
+      const ui = panel(el, "Suite arithmétique et suite géométrique de même premier terme");
+
+      const r = range(
+        ui.controls, "$r$", 10, 200, 10, 100,
+        v => num(v, 0), ui.redraw, "Raison de la suite arithmétique"
+      );
+      const t = range(
+        ui.controls, "$t$", 1, 15, 0.5, 5,
+        v => num(v, 1) + "\u00a0%", ui.redraw, "Taux d’évolution en pourcentage"
+      );
+      const m = range(
+        ui.controls, "$n$ maximal", 5, 60, 1, 40,
+        v => num(v, 0), ui.redraw, "Dernier rang affiché"
+      );
+
+      ui.start(w => {
+        const M = m.value;
+        const q = 1 + t.value / 100;
+        const u = n => 1000 + r.value * n;
+        const v = n => 1000 * q ** n;
+        const top = 1.06 * Math.max(u(M), v(M));
+        const g = graph(ui, w, 0, M, 0, top, { integerX: true });
+
+        // Premier rang où v dépasse strictement u ; l'égalité ne peut
+        // se produire qu'au rang 1, lorsque r = 10 t.
+        let N = 1;
+        while (v(N) <= u(N) + 1e-6) N++;
+
+        if (N <= M) segment(g, N, 0, N, top, "sim-dashed");
+
+        for (let n = 0; n <= M; n++) {
+          const R = w < 500 ? 2.6 : 3.6;
+          dot(g.g, g.X(n), g.Y(u(n)), R, "sim-point");
+          dot(g.g, g.X(n), g.Y(v(n)), R, "sim-point-important");
+        }
+
+        ui.say(
+          "En bleu : $u_{n+1}=u_n+" + num(r.value, 0) + "$, donc $u_n=1\u202f000+" + num(r.value, 0) + "n$.\n" +
+          "En grenat : $v_{n+1}=" + num(q, 3) + "\\,v_n$, donc $v_n=1\u202f000\\times" + num(q, 3) + "^n$.\n" +
+          (N === 1
+            ? "On a $v_n>u_n$ dès le rang $1$."
+            : "On a $v_n>u_n$ à partir du rang $" + num(N, 0) + "$" + (N > M ? ", en dehors du graphique." : "."))
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       15. MÉTHODE DES RECTANGLES
+       -------------------------------------------------------------- */
+
+    rectangles(el) {
+      const ui = panel(el, "Encadrement d’une intégrale par des rectangles");
+
+      const models = {
+        carre: { f: x => x * x, I: 1 / 3, t: "\\int_0^1x^2\\,\\mathrm dx=\\dfrac13" },
+        exp: { f: x => Math.exp(-x), I: 1 - Math.exp(-1), t: "\\int_0^1\\mathrm e^{-x}\\,\\mathrm dx=1-\\mathrm e^{-1}" },
+        ln: { f: x => 1 / (1 + x), I: Math.LN2, t: "\\int_0^1\\dfrac{1}{1+x}\\,\\mathrm dx=\\ln(2)" }
+      };
+
+      const type = formulas(ui.controls, "Fonction", [
+        ["carre", "$f(x)=x^2$"],
+        ["exp", "$f(x)=\\mathrm e^{-x}$"],
+        ["ln", "$f(x)=\\dfrac{1}{1+x}$"]
+      ], ui.redraw);
+
+      const n = range(
+        ui.controls, "Rectangles", 1, 100, 1, 4,
+        v => num(v, 0), ui.redraw, "Nombre de rectangles"
+      );
+
+      ui.start(w => {
+        const m = models[type.value];
+        const N = n.value;
+        const g = graph(ui, w, -0.1, 1.1, 0, 1.1);
+        let s = 0;
+        let S = 0;
+
+        for (let k = 0; k < N; k++) {
+          const [a, b] = [k / N, (k + 1) / N];
+          const [bas, haut] = [m.f(a), m.f(b)].sort((x, y) => x - y);
+          const larg = g.X(b) - g.X(a);
+
+          s += bas / N;
+          S += haut / N;
+          rect(g.g, g.X(a), g.Y(haut), larg, g.Y(0) - g.Y(haut), "sim-rect-haut");
+          rect(g.g, g.X(a), g.Y(bas), larg, g.Y(0) - g.Y(bas), "sim-rect-bas");
+        }
+
+        curve(g, x => x < 0 || x > 1 ? NaN : m.f(x), "sim-curve", 600);
+
+        // Arrondis par défaut et par excès : l'encadrement affiché reste vrai.
+        const bas4 = Math.floor(s * 1e4 + 1e-7) / 1e4;
+        const haut4 = Math.ceil(S * 1e4 - 1e-7) / 1e4;
+
+        ui.say(
+          "La somme $s$ des aires des rectangles situés sous la courbe et la somme $S$ des aires des grands rectangles donnent l’encadrement\n" +
+          "$" + num(bas4, 4) + "\\leqslant\\displaystyle\\int_0^1f(x)\\,\\mathrm dx\\leqslant" + num(haut4, 4) + "$.\n" +
+          "L’écart entre les deux sommes est " + egal(S - s, "S-s", 4) + ".\n" +
+          "Valeur exacte : $\\displaystyle" + m.t + "\\approx" + num(m.I, 4) + "$."
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       16. ÉQUATION DIFFÉRENTIELLE y' = ay + b
+       -------------------------------------------------------------- */
+
+    equadiff(el) {
+      const ui = panel(el, "Solution d’une équation différentielle et condition initiale");
+
+      const reglage = (nom, min, max, v, titre) => range(
+        ui.controls, nom, min, max, 0.1, v,
+        x => num(x, 1), ui.redraw, titre
+      );
+
+      const a = reglage("$a$", -1.5, 1.5, -0.5, "Coefficient a");
+      const b = reglage("$b$", -3, 3, 1, "Coefficient b");
+      const y0 = reglage("$f(0)$", -5, 5, -3, "Condition initiale");
+
+      let g;
+
+      draggable(ui, (_, u, v) => {
+        y0.set(clamp(g.invY(v), -5, 5));
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        // Calculs en dixièmes : on sait exactement si la solution est constante.
+        const [A, B, Y] = [a, b, y0].map(r => Math.round(10 * r.value));
+        const al = A / 10;
+        const be = B / 10;
+        const c = -B / A;
+
+        const sol = i => A === 0
+          ? x => i + be * x
+          : x => (i - c) * Math.exp(al * x) + c;
+
+        g = graph(ui, w, 0, 8, -6, 6);
+
+        for (let i = -12; i <= 12; i += 1.5) curve(g, sol(i), "sim-autre", 240);
+        if (A !== 0) segment(g, 0, c, 8, c, "sim-dashed");
+
+        curve(g, sol(Y / 10), "sim-curve");
+
+        // Tangente au point d'abscisse 0 : son coefficient directeur est a f(0) + b.
+        const d = (A * Y + 10 * B) / 100;
+        const l = 1.2 / Math.sqrt(1 + d * d / 4);
+        segment(g, 0, Y / 10, l, Y / 10 + d * l, "sim-tangente");
+
+        dot(ui.svg, g.X(0), g.Y(Y / 10), 6, "sim-point-important");
+        handle(ui, g, 0, Y / 10, "f");
+
+        const terme = (k, lettre2) => k === 0 ? "" : (k < 0 ? "-" : "") +
+          (Math.abs(k) === 10 ? "" : num(Math.abs(k) / 10, 1)) + lettre2;
+        const cst = k => k === 0 ? "" : (k < 0 ? "-" : "+") + num(Math.abs(k) / 10, 1);
+        const eq = A === 0 ? "y'=" + num(be, 1) : "y'=" + terme(A, "y") + cst(B);
+        const debut = "Équation $" + eq + "$, avec $f(0)=" + num(Y / 10, 1) + "$.\n";
+
+        if (A === 0) {
+          ui.say(debut + "Pour $a=0$, la dérivée est constante : $f(x)=" +
+            (B === 0 ? num(Y / 10, 1) : terme(B, "x") + cst(Y)) + "$.");
+          return;
+        }
+
+        const C = Y / 10 - c;
+
+        ui.say(
+          debut + "La solution constante (en pointillés) est " + egal(c, "-\\dfrac ba") + ".\n" +
+          (A * Y + 10 * B === 0
+            ? "La condition initiale est égale à cette constante : la solution est la fonction constante elle-même."
+            : "La solution est $f(x)=C\\mathrm e^{" + terme(A, "x") + "}-\\dfrac ba$, avec " +
+              egal(C, "C=f(0)+\\dfrac ba") + ". " +
+              (A < 0
+                ? "Comme $a<0$, $f(x)$ tend vers $-\\dfrac ba$ lorsque $x$ tend vers $+\\infty$."
+                : "Comme $a>0$ et $C" + (C > 0 ? ">" : "<") + "0$, $f(x)$ tend vers $" +
+                  (C > 0 ? "+" : "-") + "\\infty$ lorsque $x$ tend vers $+\\infty$."))
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       17. PROBABILITÉ ET AIRE SOUS UNE DENSITÉ
+       -------------------------------------------------------------- */
+
+    densite(el) {
+      const ui = panel(el, "Densité et aire entre deux bornes");
+
+      const models = {
+        poly: { f: x => x < 0 || x > 4 ? NaN : 3 * x * (4 - x) / 32, F: x => (6 * x * x - x ** 3) / 32, h: 0.5,
+          l: "$[0\\,;4]$" },
+        unif: { f: x => x < 0 || x > 4 ? NaN : 0.25, F: x => x / 4, h: 0.5, l: "$[0\\,;4]$" },
+        expo: { f: x => x < 0 ? NaN : Math.exp(-x), F: x => 1 - Math.exp(-x), h: 1.1, l: "$[0\\,;+\\infty[$" }
+      };
+
+      const type = formulas(ui.controls, "Densité", [
+        ["poly", "$f(x)=\\dfrac{3}{32}x(4-x)$"],
+        ["unif", "$f(x)=\\dfrac14$"],
+        ["expo", "$f(x)=\\mathrm e^{-x}$"]
+      ], ui.redraw);
+
+      // Une borne déplacée au-delà de l'autre l'entraîne avec elle.
+      const c = range(
+        ui.controls, "$c$", 0, 4, 0.05, 1, v => num(v, 2),
+        () => { if (c.value > d.value) d.set(c.value); ui.redraw(); }, "Borne inférieure"
+      );
+      const d = range(
+        ui.controls, "$d$", 0, 4, 0.05, 2.5, v => num(v, 2),
+        () => { if (d.value < c.value) c.set(d.value); ui.redraw(); }, "Borne supérieure"
+      );
+
+      let g;
+
+      draggable(ui, (key, u) => {
+        const x = clamp(g.invX(u), 0, 4);
+
+        if (key === "c") {
+          c.set(Math.min(x, d.value));
+        } else {
+          d.set(Math.max(x, c.value));
+        }
+
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        const m = models[type.value];
+        const [p, q] = [c.value, d.value];
+
+        g = graph(ui, w, -0.3, 5, 0, m.h);
+
+        const pts = Array.from({ length: 121 }, (_, i) => {
+          const x = p + (q - p) * i / 120;
+          return g.X(x) + "," + g.Y(m.f(x));
+        });
+
+        svgNode(g.g, "path", {
+          d: "M" + g.X(p) + "," + g.Y(0) + "L" + pts.join("L") + "L" + g.X(q) + "," + g.Y(0) + "Z"
+        }, "sim-aire");
+
+        curve(g, m.f, "sim-curve");
+
+        for (const x of [p, q]) segment(g, x, 0, x, m.f(x), "sim-important-line");
+
+        dot(ui.svg, g.X(p), g.Y(0), 6, "sim-point-important");
+        dot(ui.svg, g.X(q), g.Y(0), 6, "sim-point-important");
+        handle(ui, g, p, 0, "c");
+        handle(ui, g, q, 0, "d");
+
+        const P = m.F(q) - m.F(p);
+
+        ui.say(
+          "La variable aléatoire $X$ est à valeurs dans " + m.l + ".\n" +
+          (p === q
+            ? "$P(X=" + num(p, 2) + ")=0$ : pour $c=d$, l’aire est nulle."
+            : egal(P, "P(" + num(p, 2) + "\\leqslant X\\leqslant " + num(q, 2) +
+                ")$ $=\\displaystyle\\int_{" + num(p, 2) + "}^{" + num(q, 2) + "}f(x)\\,\\mathrm dx", 3) + ".")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       18. ÉCHELLE LOGARITHMIQUE
+       -------------------------------------------------------------- */
+
+    echelle(el) {
+      const ui = panel(el, "Suite géométrique, échelle linéaire ou logarithmique");
+      const MAX = 12;
+
+      const type = formulas(ui.controls, "Échelle", [
+        ["lin", "linéaire"], ["log", "logarithmique"]
+      ], ui.redraw);
+
+      const q = range(
+        ui.controls, "$q$", 1.2, 2.1, 0.1, 2,
+        v => num(v, 1), ui.redraw, "Raison de la suite"
+      );
+      const n = range(
+        ui.controls, "$n$", 0, MAX, 1, 5,
+        v => num(v, 0), ui.redraw, "Rang"
+      );
+
+      ui.start(w => {
+        const log = type.value === "log";
+        const u = k => 10 * q.value ** k;
+        const h = k => log ? Math.log10(u(k)) : u(k);
+        const N = n.value;
+
+        const g = log
+          ? graph(ui, w, -0.5, MAX + 0.5, 0, 5.2, {
+            integerX: true,
+            yTicks: [0, 1, 2, 3, 4, 5].map(k => [k, num(10 ** k, 0)])
+          })
+          : graph(ui, w, -0.5, MAX + 0.5, 0, 1.08 * u(MAX), { integerX: true });
+
+        segment(g, N, 0, N, h(N), "sim-important-line");
+        segment(g, -0.5, h(N), N, h(N), "sim-dashed");
+
+        for (let k = 0; k <= MAX; k++) {
+          dot(g.g, g.X(k), g.Y(h(k)), k === N ? 6 : 4.2, k === N ? "sim-point-important" : "sim-point");
+        }
+
+        ui.say(
+          "$u_n=10\\times" + num(q.value, 1) + "^n$. Pour $n=" + N + "$ : " + egal(u(N), "u_{" + N + "}", 1) +
+          " et " + egal(Math.log10(u(N)), "\\log(u_{" + N + "})", 2) + ".\n" +
+          (log
+            ? "La hauteur du point est proportionnelle à $\\log(u_n)$ : d’une graduation à la suivante, on multiplie par $10$."
+            : "La hauteur du point est proportionnelle à $u_n$ : d’une graduation à la suivante, on ajoute toujours le même nombre.")
+        );
+      });
+    },
+
+    /* --------------------------------------------------------------
+       19. PARTAGE D'UNE DÉPENSE
+       -------------------------------------------------------------- */
+
+    partage(el) {
+      const ui = panel(el, "Part de chacun en fonction du nombre de participants");
+      const MAX = 40;
+
+      const D = range(
+        ui.controls, "Dépense", 100, 600, 20, 240,
+        v => num(v, 0) + "\u00a0€", ui.redraw, "Dépense totale en euros"
+      );
+      const n = range(
+        ui.controls, "$x$", 1, MAX, 1, 6,
+        v => num(v, 0), ui.redraw, "Nombre de participants"
+      );
+
+      let g;
+
+      draggable(ui, (_, u) => {
+        n.set(clamp(g.invX(u), 1, MAX));
+        ui.redraw();
+      });
+
+      ui.start(w => {
+        const k = D.value;
+        const N = n.value;
+        const f = x => k / x;
+
+        g = graph(ui, w, 0, MAX + 1, 0, 1.06 * k, { integerX: true });
+
+        rect(g.g, g.X(0), g.Y(f(N)), g.X(N) - g.X(0), g.Y(0) - g.Y(f(N)), "sim-aire");
+        curve(g, x => x < 1 || x > MAX ? NaN : f(x), "sim-autre");
+
+        for (let i = 1; i <= MAX; i++) {
+          dot(g.g, g.X(i), g.Y(f(i)), i === N ? 6 : w < 500 ? 2.6 : 3.6, i === N ? "sim-point-important" : "sim-point");
+        }
+
+        handle(ui, g, N, f(N), "x");
+
+        const euros = v => {
+          const e = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
+          return [e ? "=" : "\\approx", num(v, 2)];
+        };
+        const [s, p] = euros(f(N));
+        const baisse = f(N) - f(N + 1);
+        const [s2, p2] = euros(baisse);
+
+        ui.say(
+          "Pour $" + N + "$ participant" + (N > 1 ? "s" : "") + ", chacun paie $f(" + N + ")=\\dfrac{" + num(k, 0) + "}{" + N + "}" + s + p + "$ €.\n" +
+          "Avec un participant de plus, la part de chacun baisse" + (s2 === "=" ? " de $" : " d’environ $") + p2 + "$ €."
+        );
       });
     }
   };
