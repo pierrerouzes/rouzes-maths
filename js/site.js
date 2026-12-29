@@ -159,8 +159,8 @@ if (chap) { large(chap); document.fonts?.ready.then(() => large(chap)); chap.add
 
 /* Entraînement au calcul */
 if ($('sea')) {
-  const fe = Site.figure($('fe'), 'ell', { nu: 1, fixe: 1, v: 1.6 }), ni = +(location.hash.match(/^#niveau-([0-3])$/)?.[1] ?? 1);
+  const ni = +(location.hash.match(/^#niveau-([0-3])$/)?.[1] ?? 1);
   Site.neuf({ th: $('sea').dataset.theme, ni, num: String(1000 + Math.floor(Math.random() * 9000)) });
-  const maj = () => { Site.choix(maj); Site.seance($('sea'), k => { const e = 1.6 - .148 * k; fe.met(e); $('sco').innerHTML = `${k} juste${k > 1 ? 's' : ''} sur 10, ${Site.K('\\varepsilon=' + n(e, 2).replace(',', '{,}'), false)}`; }); }; maj();
+  const maj = () => { Site.choix(maj); Site.seance($('sea'), k => { $('sco').textContent = `${k} juste${k > 1 ? 's' : ''} sur 10`; }); }; maj();
 }
 }
