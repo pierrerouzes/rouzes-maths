@@ -60,7 +60,7 @@ cale(); document.fonts?.ready.then(cale); let lar = innerWidth; addEventListener
 if ($('gal')) {
   const F = [...document.querySelectorAll('#gal article')], B = [...document.querySelectorAll('#vig button')];
   const vis = i => { F.forEach((f, k) => f.hidden = k !== i); B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const m = F[i].querySelector('.m'); m.style.fontSize = ''; const r = m.clientWidth / m.scrollWidth; if (r < 1) m.style.fontSize = Math.max(15, parseFloat(getComputedStyle(m).fontSize) * r * .98) + 'px'; };
-  B.forEach((b, i) => b.onclick = () => vis(i)); vis(4); document.fonts?.ready.then(() => vis(B.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
+  B.forEach((b, i) => b.onclick = () => vis(i)); vis(Math.max(0, F.findIndex(f => !f.hidden))); document.fonts?.ready.then(() => vis(B.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
 }
 
 /* Figures sur les limites */
@@ -124,10 +124,11 @@ if ($('colle')) {
   let L, T; const pages = {}, hasard = a => a[Math.floor(Math.random() * a.length)];
   const charge = () => L ||= fetch('../exercices.json').then(r => r.json()).then(t => { T = Object.fromEntries(t.map(x => [x.id, x])); return t.flatMap(x => x.e.map(e => ({ id: x.id, gr: x.gr, k: e[0], d: Math.abs(e[1]), a: Math.sign(e[1]) }))); });
   const lire = id => pages[id] ||= fetch(`../${id}/`).then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => new DOMParser().parseFromString(h, 'text/html'));
-  const possibles = (E, n) => { const t = $('cot').value; return E.filter(e => (!t || e.id === t || e.gr === t) && (!$('cop').value || e.a === +$('cop').value) && (!n || e.d === +n)); };
+  const possibles = (E, n) => { const t = $('cot').value; return E.filter(e => (!t || e.id === t || e.gr === t) && (!$('cop').value || e.a === +$('cop').value) && (!n || n.includes(e.d))); };
   // Un exercice encore absent de la colle, si possible d'un autre thème que les autres
   const tire = (E, n, C) => { const cle = e => e.id + e.k, libre = L => L.filter(e => !C.some(c => cle(c) === cle(e))), P = libre(possibles(E, n)), Q = P.length ? P : libre(possibles(E, '')), N = Q.filter(e => !C.some(c => c.id === e.id)); return hasard(N.length ? N : Q); };
-  const niveau = i => $('con').value === '123' ? String(i + 1) : $('con').value;
+  // Tous les niveaux : un exercice ★ d'abord, puis des ★★ ou ★★★ ; la colle est toujours rangée par difficulté croissante
+  const niveau = i => $('con').value === '123' ? String(i + 1) : $('con').value || (i ? '23' : '1'), range = () => colle.sort((a, b) => a.d - b.d);
   let colle = [], tour = 0;
   async function montre() {
     const moi = ++tour, A = [];
@@ -135,15 +136,15 @@ if ($('colle')) {
     if (moi !== tour) return; const vus = new Set();
     A.forEach((a, i) => { const e = colle[i], h = a.querySelector('h3'), t = h.firstChild; a.id = 'colle-' + (i + 1); t.data = t.data.replace(/^\d+/, i + 1); a.querySelectorAll('a[href^="#"]').forEach(l => l.href = `../${e.id}/${l.getAttribute('href')}`);
       const s = document.createElement('span'); s.className = 'g pt'; s.innerHTML = `<a href="../${e.id}/#exercice-${e.k}">${T[e.id].t}, exercice ${e.k}</a>`; a.firstElementChild.append(s);
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'lien'; b.textContent = 'Changer cet exercice'; b.onclick = async () => { const E = await charge(); const n = tire(E, niveau(i), colle); if (n) { colle[i] = n; garde(); await montre(); $('colle-' + (i + 1)).querySelector('button').focus(); } }; a.firstElementChild.append(b); });
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lien'; b.textContent = 'Changer cet exercice'; b.onclick = async () => { const E = await charge(); const n = tire(E, niveau(i), colle); if (n) { colle[i] = n; garde(); await montre(); $('colle-' + (colle.indexOf(n) + 1))?.querySelector('button').focus(); } }; a.firstElementChild.append(b); });
     $('cor').replaceChildren(...A); $('coa').hidden = false; large($('cor')); document.fonts?.ready.then(() => large($('cor')));
     $('cod').textContent = !colle.length ? 'Aucun exercice pour ce choix.' : colle.length < 3 ? `Il n’y a que ${colle.length} exercice${colle.length > 1 ? 's' : ''} pour ce choix.` : $('con').value === '123' && new Set(colle.map(e => e.d)).size < 3 ? 'Ce thème n’a pas d’exercice de chaque niveau : la colle est complétée avec un autre niveau.' : '';
   }
-  const garde = () => history.replaceState(null, '', '#' + colle.map(e => `${e.id}-${e.k}`).join(','));
+  const garde = () => range() && history.replaceState(null, '', '#' + colle.map(e => `${e.id}-${e.k}`).join(','));
   $('colle').onsubmit = async ev => { ev.preventDefault(); let E; try { E = await charge(); } catch { L = 0; $('cod').textContent = 'Les exercices n’ont pas pu être chargés. Vérifiez votre connexion, puis recommencez.'; return; } colle = []; for (let i = 0; i < 3; i++) { const e = tire(E, niveau(i), colle); if (e) colle.push(e); } garde(); montre(); };
   $('cor').addEventListener('toggle', e => { const z = e.target.querySelector?.('.co'); if (e.target.open && z && !z.dataset.fait) { z.dataset.fait = 1; z.innerHTML = tex(z.innerHTML).replace(/href="#/g, `href="../${colle[+e.target.closest('.ex').id.slice(6) - 1].id}/#`); large(z); } }, true);
   copie($('col'), () => location.href);
-  const depuis = async () => { const H = location.hash.slice(1).split(',').map(x => x.match(/^([a-z-]+)-(\d+)$/)).filter(Boolean).slice(0, 5); if (!H.length) return; const E = await charge().catch(() => []); colle = H.map(([, id, k]) => E.find(e => e.id === id && e.k === +k)).filter(Boolean); if (colle.length) montre(); };
+  const depuis = async () => { const H = location.hash.slice(1).split(',').map(x => x.match(/^([a-z-]+)-(\d+)$/)).filter(Boolean).slice(0, 5); if (!H.length) return; const E = await charge().catch(() => []); colle = H.map(([, id, k]) => E.find(e => e.id === id && e.k === +k)).filter(Boolean); range(); if (colle.length) montre(); };
   addEventListener('hashchange', depuis); depuis();
 }
 
