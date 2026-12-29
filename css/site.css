@@ -151,3 +151,11 @@ details:not([open]) .ou,details[open] .fe{display:none}
 .une{display:block;max-width:none;width:auto;padding:18px 20px 16px;text-align:center}.une h1{font-size:clamp(32px,4.6vw,60px)!important;line-height:1.12;text-wrap:balance}.une h1 span{display:block;margin-top:4px;font-size:.52em;line-height:1.3}.une .qui{margin:8px 0 0;font-size:18px;font-style:italic;text-wrap:balance}
 /* Feigenbaum : deux dessins l'un sous l'autre sur téléphone */
 @media(max-width:760px){#p-feig canvas{height:600px}}
+
+/* Corrigés du calcul : une ligne par égalité ; sur téléphone, le premier membre passe seul sur sa ligne */
+.duo:has(#sea){grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr)}
+.cor>*,.cor .ph{margin:0!important}.cor .ph .nb,.exc details .ph .nb{white-space:nowrap}
+.cor .ph .katex,.exc details .ph .katex{padding-block:2px}
+.etr{display:none}
+@media(max-width:860px){.duo:has(#sea){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.lar{display:none}.etr{display:block}.cor{padding-left:12px}.cor .m,.cx .exc details .m{font-size:17px}.cor .tsi,.cx .exc details .tsi{font-size:14px}}

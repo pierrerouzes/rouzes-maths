@@ -3,8 +3,6 @@ const Site = (() => {
   const $ = i => document.getElementById(i), TH = Calcul.themes, ordre = ['dev', 'fac', 'frac', 'equ', 'ine', 'lim', 'lnexp', 'der', 'prim'];
   const K = (t, d = true) => window.katex ? katex.renderToString(d ? '\\displaystyle ' + t : t, { throwOnError: false }) : t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const M = s => s.replace(/\$([^$]+)\$/g, (m, t) => K(t, false));
-  // Phrases mêlées de formules : le texte sort de KaTeX et se coupe normalement
-  const phrase = t => { const L = []; let i = 0, a = 0, p = 0; while (i < t.length) { if (!p && t.startsWith('\\text{', i)) { let j = i + 6, q = 1; do { if (t[j] === '{') q++; if (t[j] === '}') q--; j++; } while (q); if (i > a) L.push([0, t.slice(a, i)]); L.push([1, t.slice(i + 6, j - 1)]); i = a = j; continue; } if (t[i] === '\\') i++; else if (t[i] === '{') p++; else if (t[i] === '}') p--; i++; } if (a < t.length) L.push([0, t.slice(a)]); if (!L.some(([x, y]) => x && y.length > 9)) return `<div class="m">${K(t)}</div>`; try { return `<p class="ph">${L.map(([x, y]) => x ? y.replace(/&/g, '&amp;').replace(/</g, '&lt;') : katex.renderToString('\\displaystyle ' + y, { throwOnError: true, strict: false })).join('')}</p>`; } catch { return `<div class="m">${K(t)}</div>`; } };
   const n = (v, d = 1) => v.toFixed(d).replace('.', ',');
   const tire = () => String(1000 + Math.floor(Math.random() * 9000));
   const cons = c => Calcul.consigne(c).replace(/\$([^$]+)\$/g, (m, t) => K(t, false));
@@ -65,7 +63,7 @@ const Site = (() => {
   const neuf = o => { Object.assign(S, { i: 0, res: {}, vu: {} }, o); S.L = Calcul.planche(S.th, S.ni, S.num); };
   const score = () => Object.values(S.res).filter(x => x === 1).length;
   const juge = (i, txt) => { const c = Calcul.check(S.L[i], txt); if (c.ok && S.res[i] === undefined) S.res[i] = 1; if (c.ok) S.vu[i] = 1; if (c.ok === false && !c.presque && S.res[i] === undefined) S.res[i] = 0; return c; };
-  const corrige = e => `<div class="cor">${e.et.map(phrase).join('')}<div class="m fin">${K(e.ta)}</div></div>`;
+  const corrige = e => `<div class="cor">${Calcul.corrige(e, (t, d) => K('\\displaystyle ' + t, d))}</div>`;
   const AIDE = { prim: 'Une primitive suffit, à une constante près. Écrivez x^3/3, e^(2x), ln(x)…', val: 'Donnez la valeur exacte : 3/4, 2ln(3), e^2-1…', set: 'Séparez les solutions par un point-virgule. S’il n’y en a pas, écrivez « aucune ».', expr: 'Écrivez x^2 pour x², e^(2x) pour l’exponentielle, 3/4 pour une fraction.', lim: 'Répondez par +∞, −∞ ou un nombre.', int: 'Écrivez par exemple ]−∞;2] U [3;+∞[.' };
   const TOUCHES = { val: ['/', '(', ')', 'e', 'e^(', 'ln(', '√(', '-'], set: ['ln(', 'e^(', '/', '(', ')', ';', '-'], expr: ['x', '^', '/', '(', ')', 'e^(', 'ln(', '√(', '-'], lim: ['+∞', '-∞', '0', '/', 'e^(', ')', '-'], int: [']-∞;', ';+∞[', '[', ']', ';', 'U', '/', 'ln(', ')'] };
   const nomNiv = i => i ? 'Niveau ' + i : 'Échauffement';
