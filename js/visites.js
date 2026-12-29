@@ -7,6 +7,8 @@ const envoi = () => {
   try {
     if (location.hash === '#ne-pas-compter') localStorage.setItem(cle, '1');
     if (location.hash === '#compter') localStorage.removeItem(cle);
+    // Lien « disable for this browser » des réglages de GoatCounter : un clic exclut, un second rétablit
+    if (location.hash === '#toggle-goatcounter') localStorage.getItem(cle) ? localStorage.removeItem(cle) : localStorage.setItem(cle, '1');
     exclu = localStorage.getItem(cle) === '1';
   } catch { /* stockage refusé par le navigateur : la visite est comptée */ }
   if (exclu || !/^(www\.)?rouzes-maths\.fr$/.test(location.hostname) || navigator.webdriver || window !== window.parent) return;
