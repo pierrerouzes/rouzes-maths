@@ -12,3 +12,6 @@
 
 /* développements par leçon */
 .lec{margin:18px 0 0}.lec dt{border-top:1px solid var(--fil);padding-top:16px;margin-top:16px;scroll-margin-top:90px;line-height:1.45}.lec dt b{color:var(--gren);margin-right:.5em}.lec dd{margin:6px 0 0 2.9em;display:flex;flex-wrap:wrap;gap:4px 22px}.lec dd a{padding:4px 0}.lec dd span{color:var(--gris);font-style:italic}.lec dt:target{background:rgba(0,0,0,.05)}@media(max-width:600px){.lec dd{margin-left:0;flex-direction:column}}
+
+/* grands écrans : la marge de .w grandit avec l'écran ; la colonne de texte garde ici la largeur qu'elle a sur un portable, sinon les longues formules sont coupées */
+@media(min-width:1281px){.w.dvp{max-width:none;margin-left:calc(50% - 610px);margin-right:0;padding-right:0;width:calc(4vw + 1152px)}}
