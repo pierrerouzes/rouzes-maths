@@ -142,18 +142,6 @@ if (mj) {
   }).observe(cm);
 }
 
-/* Jeu du chaos : points dans le carré [0, 1]², y vers le haut */
-if ($('p-chaos')) {
-  const poly = (n, d = 0) => Array.from({ length: n }, (_, k) => [.5 + .5 * Math.cos(Math.PI / 2 + d + 2 * Math.PI * k / n), .5 + .5 * Math.sin(Math.PI / 2 + d + 2 * Math.PI * k / n)]), COUL = [BLEU, GREN, '#6b7f96', '#13233a', '#b0596a'], MAX = 60000;
-  const FOU = [[.01, 0, 0, 0, .16, 0], [.86, .85, .04, -.04, .85, 1.6], [.93, .2, -.26, .23, .22, 1.6], [1, -.15, .28, .26, .24, .44]];
-  const R = { tri: [[[0, 0], [1, 0], [.5, .866]], .5], carre: [[[0, 0], [1, 0], [1, 1], [0, 1]], .5], penta: [poly(5), 1 / (1 + (1 + Math.sqrt(5)) / 2)] };
-  let g = 'tri', x, y, der, L; const raz = () => { L = []; x = al(); y = al(); der = -1; if (g === 'fern') x = y = 0; };
-  const un = () => { if (g === 'fern') { const h = al(), [, a, b, c, d, f] = FOU.find(t => h < t[0]); [x, y] = [a * x + b * y, c * x + d * y + f]; L.push([.5 + x / 10, y / 10, 0]); return; } const [S, r] = R[g]; let k; do k = Math.floor(al() * S.length); while (g === 'carre' && k === der); der = k; x = S[k][0] + (x - S[k][0]) * r; y = S[k][1] + (y - S[k][1]) * r; L.push([x, y, k]); };
-  raz(); for (let i = 0; i < 6000; i++) un(); let im = 0;
-  figure('p-chaos', { pas: () => { if (L.length < 30 && ++im % 8) return; const k = Math.min(300, 1 + Math.floor(L.length / 40)); for (let i = 0; i < k; i++) un(); return L.length < MAX; }, choix: v => { g = v; raz(); for (let i = 0; i < 6000; i++) un(); }, actions: { raz: () => { raz(); return 'stop'; } },
-    dessine: (c, W, H) => { const k = Math.min(W, H) - 24, X = a => W / 2 + (a - .5) * k, Y = b => H - 12 - b * k * (g === 'tri' ? 1.1 : 1), kx = g === 'tri' ? 1.1 : 1, e = L.length < 300 ? 3 : L.length < 9000 ? 1.5 : 1; COUL.forEach((q, j) => { c.fillStyle = q; for (const p of L) if (p[2] === j) c.fillRect(W / 2 + (p[0] - .5) * k * kx - e / 2, Y(p[1]) - e / 2, e, e); }); if (g !== 'fern') { c.fillStyle = ENC; R[g][0].forEach(s => { c.beginPath(); c.arc(W / 2 + (s[0] - .5) * k * kx, Y(s[1]), 3.5, 0, 7); c.fill(); }); } return `${nb(L.length)} point${L.length > 1 ? 's' : ''}.` + (g === 'fern' ? '' : ' La couleur indique le dernier sommet tiré.'); } });
-}
-
 /* Planche de Galton */
 if ($('p-galton')) {
   const rn = $('p-galton-n'), rp = $('p-galton-p'); let n, p, cases, N, B, im; const vide = () => { n = +rn.value; p = +rp.value; cases = Array(n + 1).fill(0); N = 0; B = []; im = 0; }, mille = k => { for (let i = 0; i < k; i++) { let s = 0; for (let j = 0; j < n; j++) s += al() < p; cases[s]++; N++; } };
@@ -167,16 +155,6 @@ if ($('p-galton')) {
       c.fillStyle = BLEU; for (const b of B) { const a = X(b.r, b.d), z = b.r < n ? X(b.r + 1, b.d + (b.s ? 1 : 0)) : a, y0 = Y(b.r), e = b.t; c.beginPath(); c.arc(a + (z - a) * e, y0 + v * e * e - 7 * Math.sin(Math.PI * e) * (1 - e), 4.2, 0, 7); c.fill(); }
       const moy = N ? cases.reduce((s, q, k) => s + q * k, 0) / N : 0; return `$${nb(N)}$ billes.` + (N ? ` Case moyenne : $${dec(moy, 2)}$, pour une espérance de $${dec(n * p, 2)}$.` : ''); } });
   rn.oninput2 = rp.oninput2 = () => { vide(); mille(400); };
-}
-
-/* Aiguille de Buffon : unités de l'écart a entre les rainures */
-if ($('p-buffon')) {
-  const LAMES = 5, r = $('p-buffon-l'); let l, N, C, A; const vide = () => { l = +r.value; N = C = 0; A = []; }, jette = k => { for (let i = 0; i < k; i++) { const y = al() * LAMES, t = al() * Math.PI, h = l / 2 * Math.sin(t), q = Math.abs(y - Math.round(y)) <= h; N++; C += q; A.push([al(), y, t, q]); } if (A.length > 700) A.splice(0, A.length - 700); };
-  vide(); jette(150);
-  figure('p-buffon', { pas: () => { jette(N < 60 ? (al() < .15 ? 1 : 0) : Math.min(40, Math.ceil(N / 200))); return N < 1e6; }, actions: { mille: () => jette(1000), raz: () => { vide(); return 'stop'; } },
-    dessine: (c, W, H) => { const a = H / LAMES; c.strokeStyle = '#6b7f96'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i <= LAMES; i++) { const y = Math.min(H - .5, Math.max(.5, i * a)); c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); c.lineCap = 'round'; const f = Math.min(1, 220 / A.length + .3); for (const q of [false, true]) { c.strokeStyle = q ? GREN : BLEU; c.lineWidth = 1.6; c.globalAlpha = f; c.beginPath(); for (const [u, y, t, s] of A) if (s === q) { const X = u * W, dx = l * a / 2 * Math.cos(t), dy = l * a / 2 * Math.sin(t); c.moveTo(X - dx, y * a - dy); c.lineTo(X + dx, y * a + dy); } c.stroke(); } c.globalAlpha = 1;
-      return `$${nb(N)}$ aiguilles, $${nb(C)}$ touchent une rainure (en grenat).` + (C ? ` Estimation de $\\pi$ : $${dec(2 * l * N / C, 4)}$.` : '') + (N > 700 ? ' On ne voit que les $700$ dernières.' : ''); } });
-  r.oninput2 = () => { vide(); jette(150); };
 }
 
 /* Diagramme de Feigenbaum : à gauche les termes de la suite, à droite le diagramme (points calculés une fois, gardés en image) */
