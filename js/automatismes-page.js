@@ -1,7 +1,9 @@
 // Page « Automatismes » : douze questions tirées selon les chapitres cochés, réponse vérifiée tout de suite. Banque et vérification : js/automatismes.js
 {
 const $ = i => document.getElementById(i), A = Automatismes, Z = $('aut'), cl = Z.dataset.classe, B = [...document.querySelectorAll('#chap button[data-c]')];
-const M = s => s.replace(/\$([^$]+)\$([.,;:?!)]*)/g, (m, t, p) => `<span class="nb">${katex.renderToString(t, { throwOnError: false, strict: false })}${p}</span>`);
+// Formule longue : la ponctuation entre dans la formule (voir construire.js)
+const colle = (t, f) => f && t.length >= 24 ? [t + f.replace(/^(?:&nbsp;|\u00a0| )/, '\\ ').replace(/[;:?!]/g, '\\text{$&}'), ''] : [t, f || ''];
+const M = s => s.replace(/\$([^$]+)\$([.,;:?!)]*)/g, (m, t, p) => ([t, p] = colle(t, p)) && `<span class="nb">${katex.renderToString(t, { throwOnError: false, strict: false })}${p}</span>`);
 const tire = () => String(1000 + Math.floor(Math.random() * 9000)), SAIT = B.map(b => b.dataset.c);
 let S;
 // L'adresse garde le numéro et les chapitres : la même adresse redonne la même série
