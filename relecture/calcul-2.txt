@@ -1,0 +1,288 @@
+Macros : \of{a}=(a), \abs=valeur absolue, \set{a}={a}, \dint{a}{b}=intégrale de a à b, \dsum, \dprod{a}{b}=somme, produit, \limite{a}{b}=lim, \smallO=o, \e=exponentielle.
+
+===== Planche 10 : Intégrales (MPSI). Calculer.
+[10.1] $\dint01(x^2+1)^2\,\dx$
+Corrigé : On développe, puis on intègre terme à terme : $\dint01(x^2+1)^2\,\dx=\dint01(x^4+2x^2+1)\,\dx=\frac15+\frac23+1=\frac{28}{15}$.
+
+[10.2] $\dint1\e\frac{\ln x}x\,\dx$
+Corrigé : On reconnaît la forme $u'u$, avec $u=\ln$, donc $\dint1\e\frac{\ln x}x\,\dx=\left[\frac{\ln^2x}2\right]_1^\e=\frac12$.
+
+[10.3] $\dint0{\frac\pi2}\sin^2x\,\dx$
+Corrigé : On commence par linéariser : $\dint0{\frac\pi2}\sin^2x\,\dx=\dint0{\frac\pi2}\frac{1-\cos2x}2\,\dx=\left[\frac x2-\frac{\sin2x}4\right]_0^{\frac\pi2}=\frac\pi4$.
+
+[10.4] $\dint{-1}2\abs{x^2-1}\,\dx$
+Corrigé : Nous découpons l'intégrale suivant le signe de $x^2-1$, qui est négatif sur $\left[-1;1\right]$ et positif sur $\left[1;2\right]$. D'après la relation de Chasles, $\dint{-1}2\abs{x^2-1}\,\dx=\dint{-1}1(1-x^2)\,\dx+\dint12(x^2-1)\,\dx=\frac43+\frac43=\frac83$.
+
+[10.5] $\dint01x\,\e^{2x}\,\dx$
+Corrigé : Intégrons par parties, en dérivant $x$ et en primitivant $\e^{2x}$. Il vient $\dint01x\,\e^{2x}\,\dx=\left[\frac x2\,\e^{2x}\right]_0^1-\frac12\dint01\e^{2x}\,\dx=\frac{\e^2}2-\frac{\e^2-1}4=\frac{\e^2+1}4$.
+
+[10.6] $\dint01\sqrt{1-x^2}\,\dx$
+Corrigé : On pose $x=\sin t$, avec $t\in\left[0;\frac\pi2\right]$. Alors $\dx=\cos t\,\dt$ et $\sqrt{1-x^2}=\cos t$, car $\cos t\geq0$. Ainsi $\dint01\sqrt{1-x^2}\,\dx=\dint0{\frac\pi2}\cos^2t\,\dt=\dint0{\frac\pi2}\frac{1+\cos2t}2\,\dt=\frac\pi4$, ce qui n'est pas surprenant puisqu'il s'agit de l'aire d'un quart de disque de rayon $1$.
+
+[10.7] $\dint0{\ln3}\frac{\dx}{1+\e^x}$
+Corrigé : On pose $t=\e^x$, d'où $\dx=\frac{\dt}t$, et $t$ varie de $1$ à $3$. Or $\frac1{t(t+1)}=\frac1t-\frac1{t+1}$, donc $\dint0{\ln3}\frac{\dx}{1+\e^x}=\dint13\frac{\dt}{t(t+1)}=\left[\ln\frac t{t+1}\right]_1^3=\ln\frac34-\ln\frac12=\ln\frac32$.
+
+[10.8] $\dint01\frac{3x+1}{(x+1)(x+2)}\,\dx$
+Corrigé : On décompose en éléments simples : $\frac{3x+1}{(x+1)(x+2)}=\frac5{x+2}-\frac2{x+1}$. Par conséquent, l'intégrale vaut $5\ln\frac32-2\ln2=5\ln3-7\ln2$.
+
+[10.9] $\dint0{\frac\pi2}\frac{\cos x}{\cos x+\sin x}\,\dx$
+Corrigé : Notons $I$ cette intégrale. En posant $t=\frac\pi2-x$, on échange les rôles du cosinus et du sinus, et l'on obtient $I=\dint0{\frac\pi2}\frac{\sin t}{\sin t+\cos t}\,\dt$. On additionne alors les deux expressions de $I$ : $2I=\dint0{\frac\pi2}1\,\dx=\frac\pi2$, d'où $I=\frac\pi4$.
+
+[10.10] $\dint0{\frac\pi2}\frac{\dx}{2+\cos x}$
+Corrigé : On pose $t=\tan\frac x2$, d'où $\cos x=\frac{1-t^2}{1+t^2}$ et $\dx=\frac{2\,\dt}{1+t^2}$. Lorsque $x$ varie de $0$ à $\frac\pi2$, $t$ varie de $0$ à $1$. Or $2+\cos x=\frac{3+t^2}{1+t^2}$, donc $\dint0{\frac\pi2}\frac{\dx}{2+\cos x}=\dint01\frac{2\,\dt}{3+t^2}=\frac2{\sqrt3}\arctan\frac1{\sqrt3}=\frac{\pi\sqrt3}9$.
+
+
+===== Planche 11 : Limites et développements limités (MPSI). 
+[11.1] Déterminer $\limite{x\to+\infty}{\of{\sqrt{x^2+x}-x}}$.
+Corrigé : C'est une forme indéterminée, on multiplie donc par la quantité conjuguée. Pour $x>0$, $\sqrt{x^2+x}-x=\frac x{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+\frac1x}+1}$, et la limite cherchée est $\frac12$.
+
+[11.2] Déterminer $\limite{x\to0}{\frac{\e^{3x}-1}{\sin2x}}$.
+Corrigé : Au voisinage de $0$, $\e^{3x}-1\sim3x$ et $\sin2x\sim2x$. Par quotient d'équivalents, $\frac{\e^{3x}-1}{\sin2x}\sim\frac32$, donc la limite est $\frac32$.
+
+[11.3] Déterminer le développement limité à l'ordre $3$ en $0$ de $\e^x\cos x$.
+Corrigé : Nous multiplions les deux développements limités, en ne gardant que les termes de degré au plus $3$ : $\e^x\cos x=\of{1+x+\frac{x^2}2+\frac{x^3}6}\of{1-\frac{x^2}2}+\smallO{x^3}=1+x-\frac{x^3}3+\smallO{x^3}$. On remarque que les termes en $x^2$ se compensent.
+
+[11.4] Déterminer le développement limité à l'ordre $4$ en $0$ de $\ln(\cos x)$.
+Corrigé : Au voisinage de $0$, $\cos x>0$ et l'on peut écrire $\cos x=1+u$, avec $u=-\frac{x^2}2+\frac{x^4}{24}+\smallO{x^4}$. Comme $u$ tend vers $0$, on compose avec $\ln(1+u)=u-\frac{u^2}2+\smallO{u^2}$. Or $u^2=\frac{x^4}4+\smallO{x^4}$, d'où $\ln(\cos x)=-\frac{x^2}2+\frac{x^4}{24}-\frac{x^4}8+\smallO{x^4}=-\frac{x^2}2-\frac{x^4}{12}+\smallO{x^4}$.
+
+[11.5] Déterminer le développement limité à l'ordre $3$ en $0$ de $\frac{\ln(1+x)}{1+x}$.
+Corrigé : Comme $\ln(1+x)\sim x$, il suffit de développer $\frac1{1+x}$ à l'ordre $2$. Il vient $\frac{\ln(1+x)}{1+x}=\of{x-\frac{x^2}2+\frac{x^3}3}\of{1-x+x^2}+\smallO{x^3}=x-\frac32x^2+\frac{11}6x^3+\smallO{x^3}$.
+
+[11.6] Déterminer $\limite{n\to+\infty}{\of{1+\frac2n}^{3n}}$.
+Corrigé : L'exposant dépend de $n$, on passe donc à l'exponentielle : $\of{1+\frac2n}^{3n}=\e^{3n\ln\of{1+\frac2n}}$. Or $3n\ln\of{1+\frac2n}\sim3n\times\frac2n=6$, donc l'exposant tend vers $6$ et, par continuité de l'exponentielle, la limite est $\e^6$.
+
+[11.7] Déterminer $\limite{x\to0}{\frac{\sin x-x\cos x}{x^3}}$.
+Corrigé : On développe le numérateur à l'ordre $3$ : $\sin x-x\cos x=x-\frac{x^3}6-x+\frac{x^3}2+\smallO{x^3}=\frac{x^3}3+\smallO{x^3}$. En divisant par $x^3$, on voit que la limite est $\frac13$.
+
+[11.8] Déterminer un équivalent simple en $+\infty$ de $\sqrt{n+1}-\sqrt n$.
+Corrigé : On ne soustrait pas des équivalents ! On passe par la quantité conjuguée : $\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}$. Or $\sqrt{n+1}\sim\sqrt n$, donc $\frac{\sqrt{n+1}+\sqrt n}{\sqrt n}$ tend vers $2$, d'où $\sqrt{n+1}-\sqrt n\sim\frac1{2\sqrt n}$.
+
+[11.9] Déterminer $\limite{x\to0}{\of{\frac1{x^2}-\frac1{\sin^2x}}}$.
+Corrigé : On réduit au même dénominateur : $\frac1{x^2}-\frac1{\sin^2x}=\frac{\sin^2x-x^2}{x^2\sin^2x}$. D'une part, $\sin^2x=x^2-\frac{x^4}3+\smallO{x^4}$, donc le numérateur est équivalent à $-\frac{x^4}3$. D'autre part, $x^2\sin^2x\sim x^4$. Par quotient, la limite est $-\frac13$.
+
+[11.10] Déterminer $a$, $b$, $c$ tels que $\of{1+\frac1n}^n=a+\frac bn+\frac c{n^2}+\smallO{\frac1{n^2}}$.
+Corrigé : On écrit $\of{1+\frac1n}^n=\e^{n\ln\of{1+\frac1n}}$, avec $n\ln\of{1+\frac1n}=1-\frac1{2n}+\frac1{3n^2}+\smallO{\frac1{n^2}}$. On met $\e$ en facteur, puis on compose avec le développement limité de l'exponentielle en $0$, d'où $\of{1+\frac1n}^n=\e\,\of{1-\frac1{2n}+\frac1{3n^2}+\frac12\times\frac1{4n^2}+\smallO{\frac1{n^2}}}$. Ainsi $a=\e$, $b=-\frac\e2$ et $c=\frac{11\e}{24}$.
+
+
+===== Planche 12 : Polynômes et fractions rationnelles (MPSI). 
+[12.1] Effectuer la division euclidienne de $X^4-3X^2+X+1$ par $X^2+X+1$.
+Corrigé : On pose la division, et l'on obtient $X^4-3X^2+X+1=(X^2+X+1)(X^2-X-3)+5X+4$. Comme $\deg(5X+4)<2$, le quotient est $X^2-X-3$ et le reste est $5X+4$.
+
+[12.2] Factoriser $2X^3-3X^2-3X+2$ dans $\R[X]$.
+Corrigé : On remarque que $-1$ est racine, donc on peut factoriser par $X+1$. Il vient $2X^3-3X^2-3X+2=(X+1)(2X^2-5X+2)=(X+1)(X-2)(2X-1)$.
+
+[12.3] Décomposer en éléments simples $\frac{X+5}{(X-1)(X+2)}$.
+Corrigé : La fraction est de degré strictement négatif et ses pôles sont simples : elle s'écrit $\frac a{X-1}+\frac b{X+2}$. En multipliant par $X-1$ puis en évaluant en $1$, on trouve $a=\frac63=2$. De même, en multipliant par $X+2$ puis en évaluant en $-2$, on trouve $b=\frac3{-3}=-1$. Ainsi $\frac{X+5}{(X-1)(X+2)}=\frac2{X-1}-\frac1{X+2}$.
+
+[12.4] Déterminer le reste de la division euclidienne de $X^{100}$ par $X^2-3X+2$.
+Corrigé : Il est hors de question de poser la division ! Remarquons que $X^2-3X+2=(X-1)(X-2)$. Le reste est de degré au plus $1$, donc il existe un polynôme $Q$ et des réels $a$ et $b$ tels que $X^{100}=(X-1)(X-2)Q+aX+b$. En évaluant en $1$ et en $2$, on obtient $a+b=1$ et $2a+b=2^{100}$, d'où $a=2^{100}-1$ et $b=2-2^{100}$. Le reste est donc $(2^{100}-1)X+2-2^{100}$.
+
+[12.5] Factoriser $X^4+1$ dans $\R[X]$.
+Corrigé : On fait apparaître une différence de deux carrés : $X^4+1=(X^2+1)^2-2X^2=\of{X^2+\sqrt2X+1}\of{X^2-\sqrt2X+1}$. Les deux trinômes ont pour discriminant $-2$, donc ils sont irréductibles dans $\R[X]$.
+
+[12.6] Décomposer en éléments simples $\frac1{X(X-1)^2}$.
+Corrigé : La décomposition est de la forme $\frac aX+\frac b{X-1}+\frac c{(X-1)^2}$. On multiplie par $X(X-1)^2$, ce qui donne $1=a(X-1)^2+bX(X-1)+cX$. En évaluant en $0$, on trouve $a=1$, puis $c=1$ en évaluant en $1$. Enfin, le coefficient de $X^2$ est nul, donc $a+b=0$ et $b=-1$. Finalement, $\frac1{X(X-1)^2}=\frac1X-\frac1{X-1}+\frac1{(X-1)^2}$.
+
+[12.7] Décomposer en éléments simples dans $\R(X)$ : $\frac1{X(X^2+1)}$.
+Corrigé : L'astuce consiste à écrire $1=(X^2+1)-X^2$, d'où $\frac1{X(X^2+1)}=\frac{(X^2+1)-X^2}{X(X^2+1)}=\frac1X-\frac X{X^2+1}$, qui est bien de la forme attendue.
+
+[12.8] Calculer la somme des carrés des racines complexes de $X^3-2X^2+3X-5$.
+Corrigé : Notons $a$, $b$ et $c$ les racines complexes, comptées avec leur multiplicité. D'après les relations entre coefficients et racines, $a+b+c=2$ et $ab+bc+ca=3$. Or $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)$, donc $a^2+b^2+c^2=2^2-2\times3=-2$. (Ce résultat est négatif, ce qui prouve que les racines ne sont pas toutes réelles.)
+
+[12.9] Pour $n\in\N^*$, déterminer l'ordre de multiplicité de la racine $1$ dans $P=nX^{n+1}-(n+1)X^n+1$.
+Corrigé : On a $P(1)=n-(n+1)+1=0$, donc $1$ est bien racine de $P$. Dérivons : $P'=n(n+1)X^n-n(n+1)X^{n-1}=n(n+1)X^{n-1}(X-1)$. On voit que $1$ est racine simple de $P'$, donc $1$ est racine de $P$ d'ordre de multiplicité $2$.
+
+[12.10] Pour $n\in\N^*$, décomposer en éléments simples dans $\C(X)$ : $\frac1{X^n-1}$.
+Corrigé : Les pôles sont les racines $n$-ièmes de l'unité, c'est-à-dire les nombres $\omega_k=\e^{\frac{2ik\pi}n}$ avec $0\leq k\leq n-1$, et ils sont tous simples. Le coefficient associé à $\omega_k$ s'obtient en dérivant le dénominateur : il vaut $\frac1{n\,\omega_k^{n-1}}=\frac{\omega_k}n$, car $\omega_k^n=1$. Ainsi $\frac1{X^n-1}=\frac1n\dsum{k=0}{n-1}\frac{\omega_k}{X-\omega_k}$.
+
+
+===== Planche 13 : Trigonométrie hyperbolique (MPSI). On rappelle que $\ch x=\frac{\e^x+\e^{-x}}2$ et $\sh x=\frac{\e^x-\e^{-x}}2$. On pose $\th x=\frac{\sh x}{\ch x}$.
+[13.1] Calculer $\ch(\ln3)$, $\sh(\ln3)$ et $\th(\ln3)$.
+Corrigé : Comme $\e^{\ln3}=3$ et $\e^{-\ln3}=\frac13$, on a $\ch(\ln3)=\frac{3+\frac13}2=\frac53$ et $\sh(\ln3)=\frac{3-\frac13}2=\frac43$, d'où $\th(\ln3)=\frac45$.
+
+[13.2] Déterminer $\ch x$, puis $x$, sachant que $\sh x=\frac34$.
+Corrigé : On utilise la relation $\ch^2x-\sh^2x=1$, d'où $\ch^2x=1+\sh^2x=\frac{25}{16}$. Or $\ch x>0$, donc $\ch x=\frac54$. Par ailleurs, $\e^x=\ch x+\sh x=2$, donc $x=\ln2$.
+
+[13.3] Simplifier $(\ch x+\sh x)^n+(\ch x-\sh x)^n$, pour $n\in\N$ et $x\in\R$.
+Corrigé : On remarque que $\ch x+\sh x=\e^x$ et $\ch x-\sh x=\e^{-x}$, donc l'expression est égale à $\e^{nx}+\e^{-nx}=2\ch(nx)$.
+
+[13.4] Résoudre dans $\R$ : $\ch x=2$.
+Corrigé : Posons $X=\e^x$. L'équation s'écrit $X+\frac1X=4$, soit $X^2-4X+1=0$, d'où $X=2+\sqrt3$ ou $X=2-\sqrt3$. Ces deux nombres sont strictement positifs, et ils sont inverses l'un de l'autre, donc $S=\set{\ln(2+\sqrt3)\,;\,-\ln(2+\sqrt3)}$ (ce qui est cohérent, car la fonction $\ch$ est paire).
+
+[13.5] Pour $y\in\R$, résoudre dans $\R$ l'équation $\sh x=y$.
+Corrigé : Posons $X=\e^x$, de sorte que $X>0$. L'équation s'écrit $X-\frac1X=2y$, soit $X^2-2yX-1=0$, donc $X=y\pm\sqrt{y^2+1}$. Or $\sqrt{y^2+1}>\abs y$, donc seule la racine $y+\sqrt{y^2+1}$ est strictement positive, d'où $S=\set{\ln\of{y+\sqrt{y^2+1}}}$.
+
+[13.6] Pour $x>0$, écrire $\sh(2\ln x)$ sous forme de fraction rationnelle.
+Corrigé : Par définition, $\sh(2\ln x)=\frac{\e^{2\ln x}-\e^{-2\ln x}}2$. Or $\e^{2\ln x}=x^2$, donc $\sh(2\ln x)=\frac12\of{x^2-\frac1{x^2}}=\frac{x^4-1}{2x^2}$.
+
+[13.7] Simplifier $\ch a\ch b+\sh a\sh b$, puis exprimer $\ch2x$ en fonction de $\sh x$.
+Corrigé : On revient à la définition : $\ch a\ch b+\sh a\sh b=\frac{(\e^a+\e^{-a})(\e^b+\e^{-b})+(\e^a-\e^{-a})(\e^b-\e^{-b})}4=\frac{2\,\e^{a+b}+2\,\e^{-a-b}}4=\ch(a+b)$. En particulier, pour $a=b=x$, il vient $\ch2x=\ch^2x+\sh^2x=1+2\sh^2x$.
+
+[13.8] Résoudre dans $\R$ : $\ch2x=3\sh x$.
+Corrigé : On a $\ch2x=1+2\sh^2x$, donc l'équation équivaut à $2\sh^2x-3\sh x+1=(2\sh x-1)(\sh x-1)=0$, c'est-à-dire à $\sh x=\frac12$ ou $\sh x=1$. Or on sait que $\sh x=y$ équivaut à $x=\ln\of{y+\sqrt{y^2+1}}$, d'où $S=\set{\ln\frac{1+\sqrt5}2\,;\,\ln(1+\sqrt2)}$.
+
+[13.9] Exprimer $\ch3x$ en fonction de $\ch x$.
+Corrigé : Posons $u=\e^x$ et $v=\e^{-x}$, de sorte que $uv=1$ et $u+v=2\ch x$. Alors $2\ch3x=u^3+v^3=(u+v)^3-3uv(u+v)=8\ch^3x-6\ch x$, d'où $\ch3x=4\ch^3x-3\ch x$.
+
+[13.10] Linéariser $\ch^4x$.
+Corrigé : On développe avec la formule du binôme, puis on regroupe les exponentielles opposées : $\ch^4x=\frac{(\e^x+\e^{-x})^4}{16}=\frac{\e^{4x}+4\,\e^{2x}+6+4\,\e^{-2x}+\e^{-4x}}{16}=\frac{\ch4x+4\ch2x+3}8$.
+
+[13.11] Exprimer $\th(a+b)$ en fonction de $\th a$ et $\th b$.
+Corrigé : D'après les formules d'addition, $\th(a+b)=\frac{\sh a\ch b+\ch a\sh b}{\ch a\ch b+\sh a\sh b}$. Il reste à diviser le numérateur et le dénominateur par $\ch a\ch b$, qui n'est pas nul, d'où $\th(a+b)=\frac{\th a+\th b}{1+\th a\,\th b}$.
+
+[13.12] Dériver $f:x\mapsto\ln\of{\th\frac x2}$ sur $\R_+^*$.
+Corrigé : La fonction $\th$ est dérivable sur $\R$, de dérivée $\frac{\ch^2-\sh^2}{\ch^2}=\frac1{\ch^2}$. Pour tout $x>0$, on a donc $f'(x)=\frac1{2\ch^2\frac x2}\times\frac{\ch\frac x2}{\sh\frac x2}=\frac1{2\sh\frac x2\ch\frac x2}=\frac1{\sh x}$, puisque $\sh2u=2\sh u\ch u$.
+
+[13.13] Résoudre dans $\R$ : $5\ch x-4\sh x=3$.
+Corrigé : Revenons aux exponentielles : $5\ch x-4\sh x=\frac{\e^x+9\,\e^{-x}}2$. Posons $X=\e^x$. L'équation s'écrit $X+\frac9X=6$, soit $X^2-6X+9=(X-3)^2=0$, donc $S=\set{\ln3}$.
+
+[13.14] Résoudre dans $\R^2$ : $\begin{cases}\ch x+\ch y=\frac{35}{12}\\[9pt]\sh x+\sh y=\frac{25}{12}\end{cases}$
+Corrigé : Additionnons les deux équations, puis soustrayons-les : le système équivaut à $\e^x+\e^y=5$ et $\e^{-x}+\e^{-y}=\frac56$. Or $\e^{-x}+\e^{-y}=\frac{\e^x+\e^y}{\e^x\e^y}$, donc il équivaut encore à $\e^x+\e^y=5$ et $\e^x\e^y=6$. On connaît ainsi la somme et le produit de $\e^x$ et $\e^y$, qui sont donc les racines de $X^2-5X+6=(X-2)(X-3)$, d'où $S=\set{(\ln2;\ln3)\,;\,(\ln3;\ln2)}$.
+
+[13.15] Pour $x\in\R^*$ et $n\in\N$, calculer $\dsum{k=0}n\ch(kx)$.
+Corrigé : L'idée est de multiplier la somme par $2\sh\frac x2$ pour la rendre télescopique. En effet, $2\sh\frac x2\ch(kx)=\sh\of{\of{k+\frac12}x}-\sh\of{\of{k-\frac12}x}$, donc $2\sh\frac x2\dsum{k=0}n\ch(kx)=\sh\of{\of{n+\frac12}x}+\sh\frac x2$. Or $x\neq0$, donc $\sh\frac x2\neq0$ et l'on peut diviser, d'où $\dsum{k=0}n\ch(kx)=\frac12+\frac{\sh\of{\of{n+\frac12}x}}{2\sh\frac x2}$.
+
+[13.16] Pour $x\in\R^*$ et $n\in\N^*$, calculer $P_n=\dprod{k=1}n\ch\frac x{2^k}$, puis $\limite{n\to+\infty}{P_n}$.
+Corrigé : On sait que $\sh2u=2\sh u\ch u$. En prenant $u=\frac x{2^k}$, qui n'est pas nul, on obtient $\ch\frac x{2^k}=\frac{\sh\frac x{2^{k-1}}}{2\sh\frac x{2^k}}$. Le produit est donc télescopique, et $P_n=\frac{\sh x}{2^n\sh\frac x{2^n}}$. Par ailleurs, $\sh u\sim u$ en $0$, donc $2^n\sh\frac x{2^n}\to x$, ce qui prouve que $P_n\to\frac{\sh x}x$.
+
+[13.17] Pour $x\in\R^*$, simplifier $\frac2{\th2x}-\frac1{\th x}$, puis calculer $\dsum{k=0}n2^k\,\th(2^kx)$ pour $n\in\N$.
+Corrigé : On utilise les formules de duplication : $\frac2{\th2x}=\frac{2\of{\ch^2x+\sh^2x}}{2\sh x\ch x}=\frac1{\th x}+\th x$, donc $\frac2{\th2x}-\frac1{\th x}=\th x$. On applique cette égalité à $2^kx$ et on multiplie par $2^k$, d'où $2^k\,\th(2^kx)=\frac{2^{k+1}}{\th(2^{k+1}x)}-\frac{2^k}{\th(2^kx)}$. La somme est donc télescopique, et $\dsum{k=0}n2^k\,\th(2^kx)=\frac{2^{n+1}}{\th(2^{n+1}x)}-\frac1{\th x}$.
+
+[13.18] Simplifier $2\arctan(\e^x)-\arctan(\sh x)$ pour $x\in\R$.
+Corrigé : Notons $f(x)$ cette expression. La fonction $f$ est dérivable sur $\R$ et $f'(x)=\frac{2\,\e^x}{1+\e^{2x}}-\frac{\ch x}{1+\sh^2x}=\frac1{\ch x}-\frac1{\ch x}=0$, donc $f$ est constante sur l'intervalle $\R$. Or $f(0)=2\times\frac\pi4-0=\frac\pi2$, donc l'expression est égale à $\frac\pi2$ pour tout $x\in\R$.
+
+[13.19] Calculer $\dint01\sqrt{1+x^2}\,\dx$ en posant $x=\sh t$.
+Corrigé : Posons $\alpha=\ln(1+\sqrt2)$, de sorte que $\sh\alpha=1$ et $\ch\alpha=\sqrt2$. Avec $x=\sh t$, on a $\dx=\ch t\,\dt$ et $\sqrt{1+\sh^2t}=\ch t$, car $\ch t>0$. Il reste à linéariser : $\dint01\sqrt{1+x^2}\,\dx=\dint0\alpha\ch^2t\,\mathrm dt=\dint0\alpha\frac{1+\ch2t}2\,\mathrm dt=\frac\alpha2+\frac{\sh2\alpha}4=\frac\alpha2+\frac{\sh\alpha\ch\alpha}2=\frac{\sqrt2+\ln(1+\sqrt2)}2$.
+
+[13.20] Déterminer $\limite{x\to0}{\frac{\sh x\,\sin x-x^2}{x^6}}$.
+Corrigé : On a $\sh x=x+\frac{x^3}6+\frac{x^5}{120}+\smallO{x^5}$ et $\sin x=x-\frac{x^3}6+\frac{x^5}{120}+\smallO{x^5}$. Dans le produit, les termes en $x^4$ se compensent (il fallait donc bien aller jusqu'à l'ordre $5$), et il vient $\sh x\,\sin x=x^2+\of{\frac2{120}-\frac1{36}}x^6+\smallO{x^6}=x^2-\frac{x^6}{90}+\smallO{x^6}$. La limite est donc $-\frac1{90}$.
+
+
+===== Planche 14 : Équations différentielles (MPSI). Résoudre (solutions à valeurs réelles, sur $\R$ sauf indication contraire).
+[14.1] $y'+2y=4$
+Corrigé : La fonction constante égale à $2$ est une solution particulière, et les solutions de l'équation homogène sont les fonctions $x\mapsto C\,\e^{-2x}$. Les solutions sont donc les fonctions $y(x)=2+C\,\e^{-2x}$, avec $C\in\R$.
+
+[14.2] $y'=xy$ \ avec $y(0)=2$
+Corrigé : Une primitive de $x\mapsto x$ est $x\mapsto\frac{x^2}2$, donc $y(x)=C\,\e^{\frac{x^2}2}$ avec $C\in\R$. Or $y(0)=2$, d'où $C=2$ et $y(x)=2\,\e^{\frac{x^2}2}$.
+
+[14.3] $y''-5y'+6y=0$
+Corrigé : L'équation caractéristique $r^2-5r+6=(r-2)(r-3)=0$ admet deux racines réelles distinctes, donc les solutions sont $y(x)=A\,\e^{2x}+B\,\e^{3x}$, avec $A,B\in\R$.
+
+[14.4] $y''+2y'+5y=0$
+Corrigé : L'équation caractéristique $r^2+2r+5=0$ admet deux racines complexes conjuguées, qui sont $-1\pm2i$. Les solutions réelles sont donc $y(x)=\e^{-x}\of{A\cos2x+B\sin2x}$, avec $A,B\in\R$.
+
+[14.5] $xy'-y=x^2$ \ sur $\R_+^*$
+Corrigé : Sur $\R_+^*$, les solutions de l'équation homogène sont les fonctions $x\mapsto Cx$. On applique la méthode de variation de la constante, en posant $y(x)=C(x)\,x$ : l'équation équivaut à $C'(x)\,x^2=x^2$, c'est-à-dire à $C'(x)=1$. Ainsi $y(x)=x^2+Cx$, avec $C\in\R$.
+
+[14.6] $y'+y=\e^{-x}\cos x$
+Corrigé : Les solutions de l'équation homogène sont les fonctions $x\mapsto C\,\e^{-x}$. On fait varier la constante, en posant $y(x)=C(x)\,\e^{-x}$ : l'équation équivaut à $C'(x)=\cos x$, d'où $y(x)=(\sin x+C)\,\e^{-x}$, avec $C\in\R$.
+
+[14.7] $y'+y\tan x=\cos x$ \ sur $\left]-\frac\pi2;\frac\pi2\right[$
+Corrigé : Sur $\left]-\frac\pi2;\frac\pi2\right[$, une primitive de $-\tan$ est $x\mapsto\ln(\cos x)$, donc les solutions de l'équation homogène sont les fonctions $x\mapsto C\cos x$. Posons $y(x)=C(x)\cos x$ : l'équation équivaut à $C'(x)\cos x=\cos x$, soit $C'(x)=1$ puisque $\cos x\neq0$. Finalement, $y(x)=(x+C)\cos x$, avec $C\in\R$.
+
+[14.8] $y''-2y'+y=\e^x$
+Corrigé : On remarque que $1$ est racine double de l'équation caractéristique $r^2-2r+1=0$. On cherche donc une solution particulière de la forme $x\mapsto\lambda x^2\,\e^x$ et, en remplaçant dans l'équation, on trouve $2\lambda=1$. Ainsi $y(x)=\of{\frac{x^2}2+Ax+B}\e^x$, avec $A,B\in\R$.
+
+[14.9] $y''+y=\cos x$
+Corrigé : Nous allons passer par les complexes, en cherchant une solution particulière de $z''+z=\e^{ix}$. Comme $i$ est racine simple de $r^2+1$, on la cherche sous la forme $z(x)=\lambda x\,\e^{ix}$, ce qui donne $2i\lambda=1$, soit $\lambda=-\frac i2$. La partie réelle de $-\frac i2x\,\e^{ix}$ est $\frac x2\sin x$, d'où $y(x)=\frac x2\sin x+A\cos x+B\sin x$, avec $A,B\in\R$.
+
+[14.10] $x^2y''-2y=0$ \ sur $\R_+^*$, en posant $x=\e^t$
+Corrigé : Posons $z(t)=y(\e^t)$ pour tout $t\in\R$. En dérivant deux fois, on obtient, avec $x=\e^t$, $z'(t)=xy'(x)$ et $z''(t)=x^2y''(x)+xy'(x)$. L'équation équivaut donc à $z''-z'-2z=0$, qui est à coefficients constants. Or $r^2-r-2=(r-2)(r+1)$, donc $z(t)=A\,\e^{2t}+B\,\e^{-t}$. En revenant à $x$, on conclut que $y(x)=Ax^2+\frac Bx$, avec $A,B\in\R$.
+
+
+===== Planche 15 : Systèmes, matrices et déterminants (MPSI). 
+[15.1] Soit $A=\begin{pmatrix}1&2\\-1&3\end{pmatrix}$. Calculer $A^2-4A+5I_2$.
+Corrigé : On calcule d'abord $A^2=\begin{pmatrix}-1&8\\-4&7\end{pmatrix}$, puis $A^2-4A+5I_2=\begin{pmatrix}-1&8\\-4&7\end{pmatrix}-\begin{pmatrix}4&8\\-4&12\end{pmatrix}+\begin{pmatrix}5&0\\0&5\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}$.
+
+[15.2] Inverser $\begin{pmatrix}2&5\\1&3\end{pmatrix}$.
+Corrigé : Le déterminant vaut $2\times3-5\times1=1\neq0$, donc la matrice est inversible. On échange les coefficients diagonaux et on change le signe des deux autres : l'inverse est $\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$.
+
+[15.3] Résoudre $\begin{cases}x+y+z=6\\x-y+z=2\\2x+y-z=1\end{cases}$
+Corrigé : En soustrayant les deux premières lignes, on obtient $2y=4$, donc $y=2$. Il reste alors $x+z=4$ et $2x-z=-1$. On ajoute ces deux équations, ce qui donne $3x=3$, d'où $x=1$ et $z=3$. On vérifie que ces valeurs conviennent, donc $S=\set{(1;2;3)}$.
+
+[15.4] Calculer $\begin{vmatrix}1&2&3\\4&5&6\\7&8&10\end{vmatrix}$.
+Corrigé : On développe suivant la première ligne : le déterminant vaut $1\times(50-48)-2\times(40-42)+3\times(32-35)=2+4-9=-3$.
+
+[15.5] Inverser $\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}$.
+Corrigé : Résolvons le système $x+y+z=a$, $y+z=b$, $z=c$, qui est déjà triangulaire. En partant de la dernière équation, il vient $z=c$, $y=b-c$ et $x=a-b$. La matrice est donc inversible, d'inverse $\begin{pmatrix}1&-1&0\\0&1&-1\\0&0&1\end{pmatrix}$.
+
+[15.6] Pour $n\in\N^*$, calculer $\begin{pmatrix}2&1\\0&2\end{pmatrix}^n$.
+Corrigé : On écrit la matrice sous la forme $2I_2+N$, où $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ vérifie $N^2=0$. Or $2I_2$ et $N$ commutent, on peut donc appliquer la formule du binôme, et il ne reste que deux termes : $2^nI_2+n\,2^{n-1}N=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$.
+
+[15.7] Calculer et factoriser $\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}$.
+Corrigé : C'est un déterminant de Vandermonde. On effectue $C_2\leftarrow C_2-C_1$ et $C_3\leftarrow C_3-C_1$, on développe suivant la première ligne, puis on met $b-a$ et $c-a$ en facteur dans les colonnes. Le déterminant est donc égal à $(b-a)(c-a)\begin{vmatrix}1&1\\b+a&c+a\end{vmatrix}=(b-a)(c-a)(c-b)$.
+
+[15.8] Déterminer, selon $m\in\R$, le rang de $\begin{pmatrix}1&1&m\\1&m&1\\m&1&1\end{pmatrix}$.
+Corrigé : Nous calculons d'abord le déterminant, qui vaut $-(m-1)^2(m+2)$. Si $m\neq1$ et $m\neq-2$, il est non nul, donc le rang est $3$. Si $m=1$, les trois colonnes sont égales (et non nulles), donc le rang est $1$. Enfin, si $m=-2$, le rang est au plus $2$ ; or les deux premières colonnes ne sont pas colinéaires, donc le rang est $2$.
+
+[15.9] Pour $n\in\N$, calculer $\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}^n$.
+Corrigé : On écrit la matrice sous la forme $I_3+J$, où $J$ est la matrice dont tous les coefficients valent $1$. On a $J^2=3J$, d'où $J^k=3^{k-1}J$ pour tout $k\geq1$. Or $I_3$ et $J$ commutent, donc la formule du binôme donne $(I_3+J)^n=I_3+\dsum{k=1}n\binom nk3^{k-1}J=I_3+\frac{4^n-1}3J$.
+
+[15.10] Calculer le déterminant de taille $n\geq2$ avec des $a$ sur la diagonale et des $b$ partout ailleurs.
+Corrigé : Ajoutons à la première colonne les $n-1$ autres colonnes. Tous ses coefficients deviennent égaux à $a+(n-1)b$, que l'on met en facteur. On retranche ensuite la première ligne à toutes les autres : on obtient un déterminant triangulaire, de diagonale $(1;a-b;\ldots;a-b)$. Le déterminant cherché vaut donc $\of{a+(n-1)b}(a-b)^{n-1}$.
+
+
+===== Planche 16 : Réduction (MP). 
+[16.1] Déterminer les valeurs propres de $\begin{pmatrix}4&1\\2&3\end{pmatrix}$.
+Corrigé : Notons $A$ cette matrice. On a $\chi_A=X^2-\tr(A)X+\det(A)=X^2-7X+10=(X-2)(X-5)$, donc les valeurs propres de $A$ sont $2$ et $5$.
+
+[16.2] Déterminer le polynôme caractéristique de $\begin{pmatrix}0&1&0\\0&0&1\\6&-11&6\end{pmatrix}$.
+Corrigé : On développe $\begin{vmatrix}X&-1&0\\0&X&-1\\-6&11&X-6\end{vmatrix}$ suivant la première colonne, ce qui donne $X\of{X^2-6X+11}-6=X^3-6X^2+11X-6$. (On retrouve les coefficients de la dernière ligne : c'est une matrice compagnon.)
+
+[16.3] Déterminer les sous-espaces propres de $\begin{pmatrix}1&2\\2&1\end{pmatrix}$.
+Corrigé : Notons $A$ cette matrice. On a $\chi_A=X^2-2X-3=(X-3)(X+1)$, donc les valeurs propres sont $3$ et $-1$. On résout ensuite $AX=3X$ et $AX=-X$ : $E_3$ est la droite dirigée par $\begin{pmatrix}1\\1\end{pmatrix}$, et $E_{-1}$ est la droite dirigée par $\begin{pmatrix}1\\-1\end{pmatrix}$.
+
+[16.4] Pour $n\in\N$, calculer $\begin{pmatrix}1&2\\2&1\end{pmatrix}^n$.
+Corrigé : Notons $A$ cette matrice, de polynôme caractéristique $(X-3)(X+1)$. Le reste de la division euclidienne de $X^n$ par ce polynôme est de la forme $\alpha X+\beta$ et, en évaluant en $3$ et en $-1$, on obtient $3\alpha+\beta=3^n$ et $-\alpha+\beta=(-1)^n$. Or, d'après le théorème de Cayley-Hamilton, $(A-3I_2)(A+I_2)=0$, donc $A^n=\alpha A+\beta I_2=\frac12\begin{pmatrix}3^n+(-1)^n&3^n-(-1)^n\\3^n-(-1)^n&3^n+(-1)^n\end{pmatrix}$.
+
+[16.5] La matrice $\begin{pmatrix}3&-1\\1&1\end{pmatrix}$ est-elle diagonalisable ?
+Corrigé : Notons $A$ cette matrice. On a $\chi_A=X^2-4X+4=(X-2)^2$, donc $2$ est la seule valeur propre de $A$. Supposons par l'absurde que $A$ soit diagonalisable. Elle serait alors semblable à $2I_2$, donc égale à $2I_2$, ce qui est absurde. Par conséquent, $A$ n'est pas diagonalisable.
+
+[16.6] Déterminer les valeurs propres de $\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$ et la dimension des sous-espaces propres.
+Corrigé : Notons $A$ cette matrice. On remarque que tous les coefficients de $A+I_3$ valent $1$, donc cette matrice est de rang $1$. D'après le théorème du rang, $\dim E_{-1}=2$, et $-1$ est donc racine au moins double de $\chi_A$. Or la trace de $A$ est nulle, donc la troisième valeur propre est $2$, avec $\dim E_2=1$.
+
+[16.7] Exprimer $u_n$ en fonction de $n$, où $u_0=0$, $u_1=1$ et $u_{n+2}=5u_{n+1}-6u_n$ pour tout $n\in\N$.
+Corrigé : L'équation caractéristique est $r^2-5r+6=(r-2)(r-3)=0$, donc il existe des réels $\lambda$ et $\mu$ tels que $u_n=\lambda2^n+\mu3^n$ pour tout $n\in\N$. Les conditions initiales donnent $\lambda+\mu=0$ et $2\lambda+3\mu=1$, d'où $\lambda=-1$ et $\mu=1$. Ainsi $u_n=3^n-2^n$ pour tout $n\in\N$.
+
+[16.8] Résoudre $\begin{cases}x'=x+2y\\y'=2x+y\end{cases}$ \ où $x$ et $y$ sont des fonctions de $\R$ dans $\R$.
+Corrigé : Ajoutons et soustrayons les deux équations : le système équivaut à $(x+y)'=3(x+y)$ et $(x-y)'=-(x-y)$. On sait résoudre ces deux équations, et l'on en déduit que $x(t)=A\,\e^{3t}+B\,\e^{-t}$ et $y(t)=A\,\e^{3t}-B\,\e^{-t}$, avec $A,B\in\R$.
+
+[16.9] Pour $n\in\N$, calculer $\begin{pmatrix}3&-1\\1&1\end{pmatrix}^n$.
+Corrigé : Notons $A$ cette matrice et posons $N=A-2I_2$. On a $\chi_A=(X-2)^2$, donc $N^2=0$ d'après le théorème de Cayley-Hamilton. Or $A=2I_2+N$ et les matrices $2I_2$ et $N$ commutent, donc, d'après la formule du binôme, $A^n=2^nI_2+n\,2^{n-1}N=2^{n-1}\begin{pmatrix}n+2&-n\\n&2-n\end{pmatrix}$ (y compris pour $n=0$).
+
+[16.10] Pour $t\in\R$, calculer $\exp(tA)$ avec $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+Corrigé : On remarque que $A^2=-I_2$, donc $A^{2k}=(-1)^kI_2$ et $A^{2k+1}=(-1)^kA$ pour tout $k\in\N$. Par ailleurs, la série $\sum\frac{t^n}{n!}A^n$ converge absolument, on peut donc séparer les termes pairs et les termes impairs. On reconnaît les développements en série entière du cosinus et du sinus, d'où $\exp(tA)=\cos(t)\,I_2+\sin(t)\,A=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$.
+
+
+===== Planche 17 : Séries et intégrales sur un intervalle quelconque (MP). 
+[17.1] Calculer $\dsum{n=1}{+\infty}\of{\frac23}^n$.
+Corrigé : C'est une série géométrique de raison $\frac23\in\left]-1;1\right[$, donc elle converge. Attention, la somme commence à $n=1$ : elle vaut $\frac{\frac23}{1-\frac23}=2$.
+
+[17.2] Calculer $\dsum{n=0}{+\infty}\frac{n+1}{n!}$.
+Corrigé : On écrit $\frac{n+1}{n!}=\frac n{n!}+\frac1{n!}$, et $\frac n{n!}=\frac1{(n-1)!}$ pour $n\geq1$. Les deux séries obtenues convergent et ont pour somme $\e$, donc $\dsum{n=0}{+\infty}\frac{n+1}{n!}=\dsum{n=1}{+\infty}\frac1{(n-1)!}+\dsum{n=0}{+\infty}\frac1{n!}=2\e$.
+
+[17.3] Calculer $\dint0{+\infty}x\,\e^{-2x}\,\dx$.
+Corrigé : Nous intégrons par parties sur $\left[0;R\right]$, puis on fait tendre $R$ vers $+\infty$. Le crochet tend vers $0$ par croissances comparées et l'intégrale restante converge, d'où $\dint0{+\infty}x\,\e^{-2x}\,\dx=\left[-\frac x2\,\e^{-2x}\right]_0^{+\infty}+\frac12\dint0{+\infty}\e^{-2x}\,\dx=0+\frac12\times\frac12=\frac14$.
+
+[17.4] Calculer $\dint01\ln x\,\dx$.
+Corrigé : Une primitive de $\ln$ sur $\left]0;1\right]$ est $x\mapsto x\ln x-x$. Elle vaut $-1$ en $1$ et, par croissances comparées, elle tend vers $0$ en $0^+$. L'intégrale converge donc, et elle vaut $-1-0=-1$.
+
+[17.5] Calculer $\dsum{n=2}{+\infty}\frac1{n^2-1}$.
+Corrigé : Pour tout $n\geq2$, $\frac1{n^2-1}=\frac12\of{\frac1{n-1}-\frac1{n+1}}$. Par télescopage, la somme partielle jusqu'à l'indice $N$ vaut $\frac12\of{1+\frac12-\frac1N-\frac1{N+1}}$. On fait tendre $N$ vers $+\infty$, et l'on obtient $\dsum{n=2}{+\infty}\frac1{n^2-1}=\frac34$.
+
+[17.6] Calculer $\dsum{n=1}{+\infty}\frac n{2^n}$.
+Corrigé : On sait que $\dsum{n=0}{+\infty}x^n=\frac1{1-x}$ pour $\abs x<1$. Or une série entière se dérive terme à terme à l'intérieur de son intervalle de convergence, donc $\dsum{n=1}{+\infty}nx^{n-1}=\frac1{(1-x)^2}$. On multiplie par $x$, puis on prend $x=\frac12$, et la somme cherchée vaut $\frac12\times4=2$.
+
+[17.7] Déterminer le rayon de convergence de $\sum\binom{2n}nx^n$.
+Corrigé : Posons $a_n=\binom{2n}n$, qui n'est jamais nul. On a $\frac{a_{n+1}}{a_n}=\frac{(2n+2)(2n+1)}{(n+1)^2}=\frac{2(2n+1)}{n+1}\to4$, donc, d'après la règle de d'Alembert, le rayon de convergence est $R=\frac14$.
+
+[17.8] Calculer $\dint1{+\infty}\frac{\dx}{x(x+1)}$.
+Corrigé : On a $\frac1{x(x+1)}=\frac1x-\frac1{x+1}$, donc une primitive sur $\left[1;+\infty\right[$ est $x\mapsto\ln\frac x{x+1}$, qui tend vers $0$ en $+\infty$. L'intégrale converge donc, et elle vaut $0-\ln\frac12=\ln2$.
+
+[17.9] Pour $\abs x<1$, calculer $\dsum{n=0}{+\infty}n^2x^n$.
+Corrigé : On écrit $n^2=n(n-1)+n$, puis on dérive terme à terme la somme $\dsum{n=0}{+\infty}x^n=\frac1{1-x}$ une fois et deux fois : $\dsum{n=1}{+\infty}nx^{n-1}=\frac1{(1-x)^2}$ et $\dsum{n=2}{+\infty}n(n-1)x^{n-2}=\frac2{(1-x)^3}$. Par conséquent, $\dsum{n=0}{+\infty}n^2x^n=\frac{2x^2}{(1-x)^3}+\frac x{(1-x)^2}=\frac{x(1+x)}{(1-x)^3}$.
+
+[17.10] Calculer $\dint0{+\infty}\frac{\ln x}{1+x^2}\,\dx$.
+Corrigé : Notons $I$ cette intégrale. Elle converge, car $\abs{\frac{\ln x}{1+x^2}}\leq\abs{\ln x}$ sur $\left]0;1\right]$ et $\frac{\ln x}{1+x^2}=\smallO{\frac1{x^{3/2}}}$ en $+\infty$. Effectuons le changement de variable $t=\frac1x$ : il vient $I=\dint0{+\infty}\frac{-\ln t}{1+t^2}\,\dt=-I$, ce qui prouve que $I=0$.
+
+FIN DU LOT (90 calculs)

@@ -1,0 +1,290 @@
+Macros : \of{a}=(a), \abs=valeur absolue, \set{a}={a}, \dint{a}{b}=intégrale de a à b, \dsum, \dprod{a}{b}=somme, produit, \limite{a}{b}=lim, \smallO=o, \e=exponentielle.
+
+===== Planche 1 : Fractions, puissances et racines (MPSI). 
+[1.1] Calculer $\frac{\frac12-\frac13}{\frac14+\frac16}$.
+Corrigé : On réduit d'abord le numérateur et le dénominateur, puis on multiplie par l'inverse : $\frac{\frac12-\frac13}{\frac14+\frac16}=\frac{\frac16}{\frac5{12}}=\frac16\times\frac{12}5=\frac25$.
+
+[1.2] Simplifier $\frac{6^5\times10^3}{15^2\times12^4}$.
+Corrigé : On décompose chaque nombre en produit de facteurs premiers, d'où $\frac{6^5\times10^3}{15^2\times12^4}=\frac{2^5\,3^5\times2^3\,5^3}{3^2\,5^2\times2^8\,3^4}=\frac{2^8\,3^5\,5^3}{2^8\,3^6\,5^2}=\frac53$.
+
+[1.3] Simplifier $\sqrt{75}-2\sqrt{27}+\sqrt{48}$.
+Corrigé : On a $75=25\times3$, $27=9\times3$ et $48=16\times3$, donc $\sqrt{75}-2\sqrt{27}+\sqrt{48}=5\sqrt3-6\sqrt3+4\sqrt3=3\sqrt3$.
+
+[1.4] Simplifier $\frac1{\sqrt5-\sqrt3}-\frac1{\sqrt5+\sqrt3}$.
+Corrigé : On réduit au même dénominateur, ce qui fait apparaître une identité remarquable : $\frac1{\sqrt5-\sqrt3}-\frac1{\sqrt5+\sqrt3}=\frac{(\sqrt5+\sqrt3)-(\sqrt5-\sqrt3)}{(\sqrt5-\sqrt3)(\sqrt5+\sqrt3)}=\frac{2\sqrt3}{5-3}=\sqrt3$.
+
+[1.5] Pour $n\in\N^*$, écrire $\frac1n-\frac2{n+1}+\frac1{n+2}$ sous la forme d'une seule fraction.
+Corrigé : Prenons pour dénominateur commun $n(n+1)(n+2)$. Le numérateur est alors égal à $(n+1)(n+2)-2n(n+2)+n(n+1)=n^2+3n+2-2n^2-4n+n^2+n=2$, d'où $\frac1n-\frac2{n+1}+\frac1{n+2}=\frac2{n(n+1)(n+2)}$.
+
+[1.6] Pour $n\in\N$, simplifier $\frac{4^{n+1}-4^n}{2^{2n+1}+2^{2n}}$.
+Corrigé : Remarquons que $2^{2n}=4^n$. On peut donc factoriser par $4^n$ au numérateur et au dénominateur, d'où $\frac{4^{n+1}-4^n}{2^{2n+1}+2^{2n}}=\frac{4^n(4-1)}{4^n(2+1)}=1$.
+
+[1.7] Écrire $\sqrt{7+4\sqrt3}$ sans racines superposées.
+Corrigé : L'idée est d'écrire $7+4\sqrt3$ comme le carré d'une somme. On a $7+4\sqrt3=2^2+2\times2\sqrt3+\sqrt3^2=(2+\sqrt3)^2$. Or $2+\sqrt3>0$, donc $\sqrt{7+4\sqrt3}=2+\sqrt3$.
+
+[1.8] Pour $x\geq0$, écrire $\frac{\sqrt{x+1}-\sqrt x}{\sqrt{x+1}+\sqrt x}$ sans racine au dénominateur.
+Corrigé : On multiplie le numérateur et le dénominateur par la quantité conjuguée $\sqrt{x+1}-\sqrt x$, qui est non nulle. Il vient $\frac{\sqrt{x+1}-\sqrt x}{\sqrt{x+1}+\sqrt x}=\frac{(\sqrt{x+1}-\sqrt x)^2}{(x+1)-x}=2x+1-2\sqrt{x(x+1)}$.
+
+[1.9] Écrire $\frac1{1+\sqrt2+\sqrt3}$ sans racine au dénominateur.
+Corrigé : Nous allons faire disparaître les racines en deux fois. On multiplie d'abord le numérateur et le dénominateur par $1+\sqrt2-\sqrt3$ : le dénominateur devient $(1+\sqrt2)^2-3=2\sqrt2$. On multiplie ensuite par $\sqrt2$, d'où $\frac1{1+\sqrt2+\sqrt3}=\frac{1+\sqrt2-\sqrt3}{2\sqrt2}=\frac{2+\sqrt2-\sqrt6}4$.
+
+[1.10] Calculer $s=\sqrt[3]{\sqrt5+2}-\sqrt[3]{\sqrt5-2}$.
+Corrigé : Posons $a=\sqrt[3]{\sqrt5+2}$ et $b=\sqrt[3]{\sqrt5-2}$, de sorte que $s=a-b$. On a $a^3-b^3=4$ et $ab=\sqrt[3]{5-4}=1$. Or $(a-b)^3=a^3-b^3-3ab(a-b)$, donc $s^3=4-3s$, c'est-à-dire $(s-1)(s^2+s+4)=0$. Le trinôme $s^2+s+4$ a pour discriminant $\Delta=-15$, il n'a donc pas de racine réelle, ce qui prouve que $s=1$.
+
+
+===== Planche 2 : Développer et factoriser (MPSI). 
+[2.1] Développer $(2x-1)^3$.
+Corrigé : On applique l'identité $(a-b)^3=a^3-3a^2b+3ab^2-b^3$, d'où $(2x-1)^3=(2x)^3-3(2x)^2+3(2x)-1=8x^3-12x^2+6x-1$.
+
+[2.2] Développer $(x^2+x+1)(x^2-x+1)$.
+Corrigé : On reconnaît un produit de la forme $(A+B)(A-B)$, avec $A=x^2+1$ et $B=x$. Ainsi $(x^2+x+1)(x^2-x+1)=(x^2+1)^2-x^2=x^4+x^2+1$.
+
+[2.3] Factoriser $x^3-8$ dans $\R$.
+Corrigé : On utilise la factorisation de $a^3-b^3$, ce qui donne $x^3-8=x^3-2^3=(x-2)(x^2+2x+4)$. Par ailleurs, le discriminant de $x^2+2x+4$ vaut $\Delta=-12$ : ce trinôme n'a pas de racine réelle, on ne peut donc pas factoriser davantage.
+
+[2.4] Factoriser $ab-a-b+1$.
+Corrigé : On regroupe les termes qui contiennent $a$, puis on factorise par $b-1$ : $ab-a-b+1=a(b-1)-(b-1)=(a-1)(b-1)$.
+
+[2.5] Développer $(1+\sqrt2)^5$.
+Corrigé : D'après la formule du binôme, $(1+\sqrt2)^5=1+5\sqrt2+10\times2+10\times2\sqrt2+5\times4+4\sqrt2=41+29\sqrt2$.
+
+[2.6] Factoriser $x^4+4$ dans $\R$.
+Corrigé : L'astuce consiste à faire apparaître le début d'un carré : $x^4+4=(x^2+2)^2-4x^2=(x^2+2x+2)(x^2-2x+2)$. Les deux trinômes ont pour discriminant $-4$, donc ils ne se factorisent pas dans $\R$.
+
+[2.7] Déterminer le coefficient de $x^3$ dans $(1+x)^5(1-2x)^4$.
+Corrigé : On développe chaque facteur, sans aller plus loin que $x^3$. On a $(1+x)^5=1+5x+10x^2+10x^3+\cdots$ et $(1-2x)^4=1-8x+24x^2-32x^3+\cdots$. Il reste à regrouper les produits qui donnent $x^3$, et le coefficient cherché vaut $1\times(-32)+5\times24+10\times(-8)+10\times1=18$.
+
+[2.8] Factoriser $x^3-3x+2$.
+Corrigé : On remarque que $1$ est racine évidente. On peut donc factoriser par $x-1$, et il vient $x^3-3x+2=(x-1)(x^2+x-2)=(x-1)^2(x+2)$.
+
+[2.9] Factoriser $a^2(b-c)+b^2(c-a)+c^2(a-b)$.
+Corrigé : On ordonne l'expression suivant les puissances de $a$, puis on factorise par $b-c$ : $a^2(b-c)+b^2(c-a)+c^2(a-b)=a^2(b-c)-a(b^2-c^2)+bc(b-c)=(b-c)\bigl(a^2-a(b+c)+bc\bigr)$. Or les racines du trinôme en $a$ sont $b$ et $c$, donc l'expression est égale à $(b-c)(a-b)(a-c)$.
+
+[2.10] Factoriser $(a+b+c)^3-a^3-b^3-c^3$.
+Corrigé : Nous allons factoriser séparément $(a+b+c)^3-a^3$ et $b^3+c^3$. D'une part, $(a+b+c)^3-a^3=(b+c)\bigl((a+b+c)^2+a(a+b+c)+a^2\bigr)$. D'autre part, $b^3+c^3=(b+c)(b^2-bc+c^2)$. Par différence, l'expression est égale à $(b+c)(3a^2+3ab+3ac+3bc)=3(a+b)(b+c)(c+a)$.
+
+
+===== Planche 3 : Équations et inéquations (MPSI). Résoudre dans $\R$ (dans $\R^2$ pour le système).
+[3.1] $\abs{2x-3}=5$
+Corrigé : L'équation équivaut à $2x-3=5$ ou $2x-3=-5$, c'est-à-dire à $x=4$ ou $x=-1$, donc $S=\set{-1;4}$.
+
+[3.2] $x^4-5x^2+4=0$
+Corrigé : Posons $X=x^2$. L'équation s'écrit $X^2-5X+4=(X-1)(X-4)=0$, donc elle équivaut à $x^2=1$ ou $x^2=4$, d'où $S=\set{-2;-1;1;2}$.
+
+[3.3] $\frac1{x-1}\leq\frac2{x+1}$
+Corrigé : L'inéquation n'a de sens que si $x\neq1$ et $x\neq-1$. On passe tout dans le même membre (on ne multiplie surtout pas par $x-1$, dont on ne connaît pas le signe) : elle équivaut à $\frac1{x-1}-\frac2{x+1}=\frac{3-x}{(x-1)(x+1)}\leq0$. On dresse alors un tableau de signes, et l'on obtient $S=\left]-1;1\right[\,\cup\,\left[3;+\infty\right[$.
+
+[3.4] $\sqrt{x+3}=x-3$
+Corrigé : Une racine carrée étant positive, toute solution vérifie $x\geq3$. Pour un tel $x$, les deux membres sont positifs, donc l'équation équivaut à $x+3=(x-3)^2$, soit $x^2-7x+6=(x-1)(x-6)=0$. Or $1<3$, donc seul $6$ convient et $S=\set6$.
+
+[3.5] $\abs{x-1}+\abs{x+2}=5$
+Corrigé : Nous allons distinguer trois cas, suivant les signes de $x-1$ et de $x+2$. Si $x\geq1$, l'équation s'écrit $2x+1=5$, d'où $x=2$, qui convient. Si $-2\leq x\leq1$, elle s'écrit $3=5$, ce qui est impossible. Si $x\leq-2$, elle s'écrit $-2x-1=5$, d'où $x=-3$, qui convient aussi. Finalement, $S=\set{-3;2}$.
+
+[3.6] $\sqrt{2x+1}<x-1$
+Corrigé : La racine carrée est définie pour $x\geq-\frac12$. De plus, elle est positive, donc toute solution vérifie $x-1>0$, c'est-à-dire $x>1$. Supposons donc $x>1$ : les deux membres étant positifs, l'inéquation équivaut à $2x+1<x^2-2x+1$, soit $x(x-4)>0$, ou encore $x>4$ puisque $x>0$. Ainsi $S=\left]4;+\infty\right[$.
+
+[3.7] $\begin{cases}x+y=3\\xy=-10\end{cases}$
+Corrigé : On connaît la somme et le produit de $x$ et $y$. Ce sont donc les deux racines du trinôme $X^2-3X-10=(X-5)(X+2)$, d'où $S=\set{(5;-2)\,;\,(-2;5)}$.
+
+[3.8] $x^3-6x^2+11x-6\leq0$
+Corrigé : On remarque que $1$ est racine, donc $x^3-6x^2+11x-6=(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3)$. Un tableau de signes donne alors $S=\left]-\infty;1\right]\,\cup\,\left[2;3\right]$.
+
+[3.9] $x^2-2mx+m+2=0$, selon la valeur du paramètre réel $m$
+Corrigé : On calcule le discriminant : $\Delta=4(m^2-m-2)=4(m+1)(m-2)$. Si $m<-1$ ou $m>2$, alors $\Delta>0$ et l'équation admet deux solutions, qui sont $m\pm\sqrt{m^2-m-2}$. Si $m=-1$ ou $m=2$, alors $\Delta=0$ et $m$ est l'unique solution. Enfin, si $-1<m<2$, alors $\Delta<0$ et il n'y a aucune solution réelle.
+
+[3.10] $\sqrt{x+1}+\sqrt{x-2}=3$
+Corrigé : L'équation n'a de sens que pour $x\geq2$. Les deux membres étant positifs, on obtient une équation équivalente en élevant au carré : $2\sqrt{(x+1)(x-2)}=10-2x$. Le membre de gauche est positif, donc toute solution vérifie $x\leq5$, puis $x^2-x-2=(5-x)^2$, soit $9x=27$ et $x=3$. Réciproquement, $\sqrt4+\sqrt1=3$, donc $S=\set3$.
+
+
+===== Planche 4 : Sommes et produits (MPSI). Calculer, pour $n\in\N^*$ ($n\geq2$ au calcul 7).
+[4.1] $\dsum{k=1}n(2k-1)$
+Corrigé : Par linéarité de la somme, $\dsum{k=1}n(2k-1)=2\dsum{k=1}nk-n=2\times\frac{n(n+1)}2-n=n^2$.
+
+[4.2] $\dsum{k=0}n\frac{2^k}{3^k}$
+Corrigé : On reconnaît la somme des termes d'une suite géométrique de raison $\frac23\neq1$, donc $\dsum{k=0}n\frac{2^k}{3^k}=\frac{1-\of{\frac23}^{n+1}}{1-\frac23}=3-\frac{2^{n+1}}{3^n}$.
+
+[4.3] $\dsum{k=1}n\frac1{k(k+1)}$
+Corrigé : Remarquons que $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$ pour tout $k\geq1$. La somme est donc télescopique, et il vient $\dsum{k=1}n\frac1{k(k+1)}=\dsum{k=1}n\of{\frac1k-\frac1{k+1}}=1-\frac1{n+1}=\frac n{n+1}$.
+
+[4.4] $\dprod{k=1}n\of{1+\frac1k}$
+Corrigé : On réduit au même dénominateur, et l'on obtient un produit télescopique : $\dprod{k=1}n\of{1+\frac1k}=\dprod{k=1}n\frac{k+1}k=n+1$.
+
+[4.5] $\dsum{k=1}nk(k+1)$
+Corrigé : Nous développons $k(k+1)=k^2+k$, puis nous utilisons les formules donnant la somme des carrés et la somme des entiers : $\dsum{k=1}nk(k+1)=\frac{n(n+1)(2n+1)}6+\frac{n(n+1)}2=\frac{n(n+1)}6(2n+1+3)=\frac{n(n+1)(n+2)}3$.
+
+[4.6] $\dsum{k=0}n\binom nk(-1)^{n-k}2^k$
+Corrigé : On reconnaît le développement de $(2-1)^n$ par la formule du binôme, donc la somme vaut $(2-1)^n=1$.
+
+[4.7] $\dprod{k=2}n\of{1-\frac1{k^2}}$
+Corrigé : Comme $1-\frac1{k^2}=\frac{(k-1)(k+1)}{k^2}$, on peut séparer le produit en deux produits télescopiques : $\dprod{k=2}n\of{1-\frac1{k^2}}=\dprod{k=2}n\frac{k-1}k\times\dprod{k=2}n\frac{k+1}k=\frac1n\times\frac{n+1}2=\frac{n+1}{2n}$.
+
+[4.8] $\dsum{k=1}nk\times k!$
+Corrigé : L'astuce est d'écrire $k=(k+1)-1$, ce qui donne $k\times k!=(k+1)!-k!$. La somme est alors télescopique, et elle vaut $(n+1)!-1$.
+
+[4.9] $\dsum{k=1}nk\,2^k$
+Corrigé : Notons $S$ cette somme. L'idée est de calculer $2S-S$ après un changement d'indice : $2S-S=\dsum{k=2}{n+1}(k-1)2^k-\dsum{k=1}nk\,2^k=n\,2^{n+1}-\dsum{k=1}n2^k$. Or $\dsum{k=1}n2^k=2^{n+1}-2$, d'où $S=n\,2^{n+1}-(2^{n+1}-2)=(n-1)2^{n+1}+2$.
+
+[4.10] $\dsum{1\leq i\leq j\leq n}{}\frac ij$
+Corrigé : Pour $j$ fixé, l'indice $i$ varie de $1$ à $j$. Nous sommons donc d'abord par rapport à $i$ : $\dsum{1\leq i\leq j\leq n}{}\frac ij=\dsum{j=1}n\frac1j\dsum{i=1}ji=\dsum{j=1}n\frac{j+1}2=\frac12\of{\frac{n(n+1)}2+n}=\frac{n(n+3)}4$.
+
+
+===== Planche 5 : Trigonométrie (MPSI). 
+[5.1] Calculer $\cos\frac{5\pi}6+\sin\frac{7\pi}6+\tan\frac{3\pi}4$.
+Corrigé : On utilise les valeurs remarquables : $\cos\frac{5\pi}6+\sin\frac{7\pi}6+\tan\frac{3\pi}4=-\frac{\sqrt3}2-\frac12-1=-\frac{3+\sqrt3}2$.
+
+[5.2] Simplifier $\cos(\pi-x)+\sin\of{\frac\pi2+x}+\cos\of{\frac\pi2-x}-\sin(\pi+x)$.
+Corrigé : On a $\cos(\pi-x)=-\cos x$, $\sin\of{\frac\pi2+x}=\cos x$, $\cos\of{\frac\pi2-x}=\sin x$ et $\sin(\pi+x)=-\sin x$. L'expression est donc égale à $-\cos x+\cos x+\sin x+\sin x=2\sin x$.
+
+[5.3] Calculer $\cos\frac\pi{12}$.
+Corrigé : Remarquons que $\frac\pi{12}=\frac\pi3-\frac\pi4$. D'après la formule d'addition, $\cos\frac\pi{12}=\cos\frac\pi3\cos\frac\pi4+\sin\frac\pi3\sin\frac\pi4=\frac{\sqrt2+\sqrt6}4$.
+
+[5.4] Résoudre dans $\R$ : $2\sin x=\sqrt3$.
+Corrigé : L'équation équivaut à $\sin x=\frac{\sqrt3}2=\sin\frac\pi3$. Les solutions sont donc les réels $x=\frac\pi3+2k\pi$ et $x=\frac{2\pi}3+2k\pi$, avec $k\in\Z$.
+
+[5.5] Calculer $\cos\frac\pi8$.
+Corrigé : D'après la formule de duplication, $\cos^2\frac\pi8=\frac{1+\cos\frac\pi4}2=\frac{2+\sqrt2}4$. Or $\cos\frac\pi8>0$, donc $\cos\frac\pi8=\frac{\sqrt{2+\sqrt2}}2$.
+
+[5.6] Résoudre dans $\R$ : $\cos2x=\cos x$.
+Corrigé : L'équation équivaut à $2x=x+2k\pi$ ou $2x=-x+2k\pi$, avec $k\in\Z$, c'est-à-dire à $x=2k\pi$ ou $x=\frac{2k\pi}3$. On remarque que la seconde famille contient la première (il suffit de prendre $k$ multiple de $3$), donc les solutions sont les réels $x=\frac{2k\pi}3$, avec $k\in\Z$.
+
+[5.7] Résoudre dans $\R$ : $\cos x+\sqrt3\sin x=1$.
+Corrigé : On met $2$ en facteur : $\cos x+\sqrt3\sin x=2\of{\frac12\cos x+\frac{\sqrt3}2\sin x}=2\cos\of{x-\frac\pi3}$. L'équation équivaut donc à $\cos\of{x-\frac\pi3}=\frac12=\cos\frac\pi3$, d'où $x=\frac{2\pi}3+2k\pi$ ou $x=2k\pi$, avec $k\in\Z$.
+
+[5.8] Exprimer $\sin3x$ en fonction de $\sin x$.
+Corrigé : On écrit $3x=2x+x$, puis on utilise les formules d'addition et de duplication : $\sin3x=\sin2x\cos x+\cos2x\sin x=2\sin x\cos^2x+(1-2\sin^2x)\sin x$. Or $\cos^2x=1-\sin^2x$, donc $\sin3x=2\sin x(1-\sin^2x)+\sin x-2\sin^3x=3\sin x-4\sin^3x$.
+
+[5.9] Résoudre dans $\R$ : $\cos x+\cos2x+\cos3x=0$.
+Corrigé : On regroupe les deux termes extrêmes : $\cos x+\cos3x=2\cos2x\cos x$. L'équation s'écrit donc $\cos2x\,(2\cos x+1)=0$, et elle équivaut à $\cos2x=0$ ou $\cos x=-\frac12$. Ainsi $x=\frac\pi4+\frac{k\pi}2$ ou $x=\pm\frac{2\pi}3+2k\pi$, avec $k\in\Z$.
+
+[5.10] Calculer $\arctan\frac12+\arctan\frac13$.
+Corrigé : Notons $s$ cette somme. Comme $0<\frac13<\frac12<1$ et que la fonction $\arctan$ est strictement croissante, on a $0<s<\frac\pi2$. De plus, $\tan s=\frac{\frac12+\frac13}{1-\frac12\times\frac13}=1$. Or $\frac\pi4$ est le seul réel de $\left]0;\frac\pi2\right[$ dont la tangente vaut $1$, donc $s=\frac\pi4$.
+
+
+===== Planche 6 : Nombres complexes (MPSI). 
+[6.1] Écrire $\frac{2+i}{3-i}$ sous forme algébrique.
+Corrigé : On multiplie le numérateur et le dénominateur par le conjugué du dénominateur, d'où $\frac{2+i}{3-i}=\frac{(2+i)(3+i)}{3^2+1^2}=\frac{5+5i}{10}=\frac12+\frac12i$.
+
+[6.2] Écrire $-1+i\sqrt3$ sous forme exponentielle.
+Corrigé : Le module vaut $\sqrt{1+3}=2$. On le met en facteur, et l'on reconnaît un cosinus et un sinus : $-1+i\sqrt3=2\of{-\frac12+i\frac{\sqrt3}2}=2\,\e^{\frac{2i\pi}3}$.
+
+[6.3] Calculer $(1+i)^{10}$.
+Corrigé : On remarque que $(1+i)^2=2i$, donc $(1+i)^{10}=(2i)^5=32i^5=32i$.
+
+[6.4] Déterminer les racines carrées de $-5+12i$.
+Corrigé : Soit $z=x+iy$, avec $x$ et $y$ réels. En identifiant les parties réelles, les parties imaginaires et les modules, on voit que $z^2=-5+12i$ si et seulement si $x^2-y^2=-5$, $2xy=12$ et $x^2+y^2=\abs{-5+12i}=13$. Par somme et différence, cela équivaut à $x^2=4$, $y^2=9$ et $xy=6$. Ainsi $x$ et $y$ sont de même signe, et les racines carrées sont $2+3i$ et $-2-3i$.
+
+[6.5] Résoudre dans $\C$ : $z^2-(3+2i)z+1+3i=0$.
+Corrigé : Calculons le discriminant : $\Delta=(3+2i)^2-4(1+3i)=5+12i-4-12i=1$. Les solutions sont donc $\frac{3+2i\pm1}2$, d'où $S=\set{1+i\,;\,2+i}$.
+
+[6.6] Calculer $\of{\frac{1+i\sqrt3}{1-i}}^{12}$.
+Corrigé : Il vaut mieux passer à la forme exponentielle que développer ! On a $\frac{1+i\sqrt3}{1-i}=\frac{2\,\e^{i\pi/3}}{\sqrt2\,\e^{-i\pi/4}}=\sqrt2\,\e^{7i\pi/12}$, donc le nombre cherché est égal à $2^6\,\e^{7i\pi}=-64$.
+
+[6.7] Linéariser $\sin^4x$.
+Corrigé : Nous utilisons une formule d'Euler, puis la formule du binôme, et nous regroupons les exponentielles conjuguées : $\sin^4x=\of{\frac{\e^{ix}-\e^{-ix}}{2i}}^4=\frac{\e^{4ix}-4\,\e^{2ix}+6-4\,\e^{-2ix}+\e^{-4ix}}{16}=\frac{\cos4x-4\cos2x+3}8$.
+
+[6.8] Résoudre dans $\C$ : $z^3=8i$. Donner les solutions sous forme algébrique.
+Corrigé : Remarquons que $8i=\of{2\,\e^{i\pi/6}}^3$. Les solutions sont donc les nombres $2\,\e^{i\of{\frac\pi6+\frac{2k\pi}3}}$ avec $k\in\set{0;1;2}$, d'où $S=\set{\sqrt3+i\,;\,-\sqrt3+i\,;\,-2i}$.
+
+[6.9] Pour $\theta\in\R\setminus2\pi\Z$, simplifier $\frac{1+\e^{i\theta}}{1-\e^{i\theta}}$.
+Corrigé : On factorise le numérateur et le dénominateur par $\e^{i\theta/2}$ (c'est la technique de l'angle moitié, à bien connaître). Avec les formules d'Euler, il vient $\frac{1+\e^{i\theta}}{1-\e^{i\theta}}=\frac{\e^{i\theta/2}\times2\cos\frac\theta2}{\e^{i\theta/2}\times\of{-2i\sin\frac\theta2}}=\frac{i\cos\frac\theta2}{\sin\frac\theta2}$.
+
+[6.10] Pour $n\in\N$ et $\theta\in\R\setminus2\pi\Z$, calculer $\dsum{k=0}n\cos(k\theta)$.
+Corrigé : Cette somme est la partie réelle de $\dsum{k=0}n\e^{ik\theta}$, qui est une somme géométrique de raison $\e^{i\theta}\neq1$. On calcule cette dernière en factorisant par l'angle moitié : $\dsum{k=0}n\e^{ik\theta}=\frac{1-\e^{i(n+1)\theta}}{1-\e^{i\theta}}=\e^{in\theta/2}\,\frac{\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}$. En prenant la partie réelle, on obtient $\dsum{k=0}n\cos(k\theta)=\frac{\cos\frac{n\theta}2\,\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}$.
+
+
+===== Planche 7 : Logarithme et exponentielle (MPSI). 
+[7.1] Simplifier $\ln\of{\e^2\sqrt\e}-\ln\frac1\e$.
+Corrigé : On a $\ln\of{\e^2\sqrt\e}=\ln\of{\e^2}+\ln\sqrt\e=2+\frac12$ et $\ln\frac1\e=-1$, donc l'expression vaut $2+\frac12+1=\frac72$.
+
+[7.2] Simplifier $\e^{2\ln3}-\e^{-\ln2}$.
+Corrigé : On a $\e^{2\ln3}=\of{\e^{\ln3}}^2=3^2$ et $\e^{-\ln2}=\frac1{\e^{\ln2}}=\frac12$, donc l'expression vaut $3^2-\frac12=\frac{17}2$.
+
+[7.3] Résoudre dans $\R$ : $\e^{2x}-\e^x-6=0$.
+Corrigé : Posons $X=\e^x$, de sorte que $X>0$. L'équation s'écrit $X^2-X-6=(X-3)(X+2)=0$. Or $X>0$, donc $X=3$, c'est-à-dire $x=\ln3$, d'où $S=\set{\ln3}$.
+
+[7.4] Résoudre dans $\R$ : $\ln(x-1)+\ln(x+1)=\ln3$.
+Corrigé : L'équation n'a de sens que pour $x>1$. Pour un tel $x$, elle s'écrit $\ln(x^2-1)=\ln3$, ce qui équivaut à $x^2-1=3$, soit $x^2=4$. Comme $x>1$, on conclut que $S=\set2$.
+
+[7.5] Résoudre dans $\R$ : $2^{x+1}=3^x$.
+Corrigé : Les deux membres sont strictement positifs, on peut donc prendre le logarithme : l'équation équivaut à $(x+1)\ln2=x\ln3$, d'où $x=\frac{\ln2}{\ln3-\ln2}$.
+
+[7.6] Simplifier $\ln\of{(2+\sqrt3)^{20}}+\ln\of{(2-\sqrt3)^{20}}$.
+Corrigé : On remarque que $2+\sqrt3$ et $2-\sqrt3$ sont inverses l'un de l'autre. Ainsi, l'expression est égale à $20\ln\of{(2+\sqrt3)(2-\sqrt3)}=20\ln(4-3)=0$.
+
+[7.7] Résoudre dans $\R$ : $4^x-3\times2^{x+1}+8=0$.
+Corrigé : Posons $X=2^x$, de sorte que $4^x=X^2$ et $2^{x+1}=2X$. L'équation s'écrit $X^2-6X+8=(X-2)(X-4)=0$, donc elle équivaut à $2^x=2$ ou $2^x=4$, d'où $S=\set{1;2}$.
+
+[7.8] Résoudre dans $\R$ : $\ln(x-2)+\ln(x+1)\leq2\ln2$.
+Corrigé : L'inéquation n'a de sens que pour $x>2$. Pour un tel $x$, la fonction $\ln$ étant strictement croissante, elle équivaut à $(x-2)(x+1)\leq4$, soit $x^2-x-6=(x-3)(x+2)\leq0$, c'est-à-dire $x\leq3$ puisque $x+2>0$. On n'oublie pas la condition $x>2$, et l'on obtient $S=\left]2;3\right]$.
+
+[7.9] Résoudre dans $\R_+^*$ : $x^{\sqrt x}=\of{\sqrt x}^x$.
+Corrigé : Les deux membres sont strictement positifs, on peut donc prendre le logarithme : l'équation équivaut à $\sqrt x\ln x=\frac x2\ln x$, soit $\sqrt x\,\ln x\,(2-\sqrt x)=0$. Or $\sqrt x\neq0$, donc $\ln x=0$ ou $\sqrt x=2$, d'où $S=\set{1;4}$.
+
+[7.10] Résoudre dans $\R$ : $3^x+4^x=5^x$.
+Corrigé : On divise par $5^x$, qui n'est pas nul : l'équation équivaut à $\of{\frac35}^x+\of{\frac45}^x=1$. Le membre de gauche est une fonction strictement décroissante sur $\R$ (comme somme de deux telles fonctions), donc il y a au plus une solution. Or $3^2+4^2=5^2$, ce qui prouve que $S=\set2$.
+
+
+===== Planche 8 : Dérivées (MPSI). Calculer la dérivée de $f$ sur l'intervalle indiqué.
+[8.1] $f(x)=x^2\,\e^{-3x}$ \ sur $\R$
+Corrigé : On dérive un produit : pour tout $x\in\R$, $f'(x)=2x\,\e^{-3x}-3x^2\,\e^{-3x}=x(2-3x)\,\e^{-3x}$.
+
+[8.2] $f(x)=\frac{\ln x}x$ \ sur $\R_+^*$
+Corrigé : On dérive un quotient : pour tout $x>0$, $f'(x)=\frac{\frac1x\times x-\ln x}{x^2}=\frac{1-\ln x}{x^2}$.
+
+[8.3] $f(x)=\frac{2x-1}{x^2+1}$ \ sur $\R$
+Corrigé : Le dénominateur ne s'annule pas sur $\R$, donc, pour tout $x\in\R$, $f'(x)=\frac{2(x^2+1)-2x(2x-1)}{(x^2+1)^2}=\frac{2(1+x-x^2)}{(x^2+1)^2}$.
+
+[8.4] $f(x)=\cos^3(2x)$ \ sur $\R$
+Corrigé : La fonction $f$ est de la forme $u^3$, avec $u(x)=\cos(2x)$, donc $f'=3u'u^2$. Ainsi, pour tout $x\in\R$, $f'(x)=3\cos^2(2x)\times\of{-2\sin(2x)}=-6\sin(2x)\cos^2(2x)$.
+
+[8.5] $f(x)=\ln\of{x+\sqrt{x^2+1}}$ \ sur $\R$
+Corrigé : Pour tout $x\in\R$, on a $\sqrt{x^2+1}>\abs x$, donc $x+\sqrt{x^2+1}>0$, ce qui prouve que $f$ est bien définie et dérivable sur $\R$. De plus, $f'(x)=\frac{1+\frac x{\sqrt{x^2+1}}}{x+\sqrt{x^2+1}}=\frac{\sqrt{x^2+1}+x}{\sqrt{x^2+1}\of{x+\sqrt{x^2+1}}}=\frac1{\sqrt{x^2+1}}$.
+
+[8.6] $f(x)=x^x$ \ sur $\R_+^*$
+Corrigé : Attention, l'exposant dépend de $x$ : on ne peut pas utiliser la formule donnant la dérivée de $x^n$. On revient donc à la définition $f(x)=\e^{x\ln x}$, d'où $f'(x)=(\ln x+1)\,\e^{x\ln x}=(\ln x+1)\,x^x$ pour tout $x>0$.
+
+[8.7] $f(x)=\arctan\of{\frac{1+x}{1-x}}$ \ sur $\left]-\infty;1\right[$
+Corrigé : Posons $u(x)=\frac{1+x}{1-x}$. On a $u'(x)=\frac2{(1-x)^2}$, donc $f'(x)=\frac{u'(x)}{1+u(x)^2}=\frac2{(1-x)^2+(1+x)^2}=\frac1{1+x^2}$ pour tout $x<1$. On remarque que $f$ a la même dérivée que la fonction $\arctan$ !
+
+[8.8] $f(x)=\sqrt{\frac{1-x}{1+x}}$ \ sur $\left]-1;1\right[$
+Corrigé : Posons $u(x)=\frac{1-x}{1+x}$. On a $u>0$ sur $\left]-1;1\right[$ et $u'(x)=\frac{-2}{(1+x)^2}$. Comme $f'=\frac{u'}{2\sqrt u}$, il vient $f'(x)=\frac{-2}{(1+x)^2}\times\frac12\sqrt{\frac{1+x}{1-x}}=\frac{-1}{(1+x)\sqrt{1-x^2}}$.
+
+[8.9] $f(x)=\arcsin\of{\frac{2x}{1+x^2}}$ \ sur $\left]-1;1\right[$
+Corrigé : Posons $u(x)=\frac{2x}{1+x^2}$. On a $u'(x)=\frac{2(1-x^2)}{(1+x^2)^2}$ et $1-u(x)^2=\frac{(1-x^2)^2}{(1+x^2)^2}$. Or $1-x^2>0$ sur $\left]-1;1\right[$, donc $1-u(x)^2>0$ et $\sqrt{1-u(x)^2}=\frac{1-x^2}{1+x^2}$. Ainsi $f'(x)=\frac{u'(x)}{\sqrt{1-u(x)^2}}=\frac{2(1-x^2)}{(1+x^2)^2}\times\frac{1+x^2}{1-x^2}=\frac2{1+x^2}$.
+
+[8.10] $f(x)=x^2\,\e^x$ \ sur $\R$ : calculer la dérivée $n$-ième, pour $n\in\N$
+Corrigé : On applique la formule de Leibniz. Les dérivées de $x\mapsto x^2$ sont nulles à partir de l'ordre $3$, il ne reste donc que trois termes, et il vient $f^{(n)}(x)=\of{x^2+2nx+n(n-1)}\e^x$ pour tout $x\in\R$ (la formule reste vraie pour $n=0$ et $n=1$).
+
+
+===== Planche 9 : Primitives (MPSI). Déterminer une primitive $F$ de $f$ sur l'intervalle indiqué.
+[9.1] $f(x)=\frac{2x+1}{x^2+x+1}$ \ sur $\R$
+Corrigé : On reconnaît la forme $\frac{u'}u$, avec $u(x)=x^2+x+1$. Or $u>0$ sur $\R$ (son discriminant est strictement négatif), donc $F(x)=\ln(x^2+x+1)$ convient.
+
+[9.2] $f(x)=x\sqrt{x^2+1}$ \ sur $\R$
+Corrigé : On reconnaît la forme $\frac12u'\sqrt u$, avec $u(x)=x^2+1$. Une primitive de $u'\sqrt u$ est $\frac23u\sqrt u$, donc $F(x)=\frac13(x^2+1)\sqrt{x^2+1}$ convient.
+
+[9.3] $f(x)=\sin x\cos^4x$ \ sur $\R$
+Corrigé : On reconnaît la forme $-u'u^4$, avec $u=\cos$, donc $F(x)=-\frac15\cos^5x$ convient.
+
+[9.4] $f(x)=\frac1{x^2+4}$ \ sur $\R$
+Corrigé : On se ramène à la dérivée de la fonction $\arctan$ : $f(x)=\frac14\times\frac1{1+\of{\frac x2}^2}$, donc $F(x)=\frac12\arctan\frac x2$ convient.
+
+[9.5] $f(x)=x^2\ln x$ \ sur $\R_+^*$
+Corrigé : Nous intégrons par parties, en dérivant $\ln x$ et en primitivant $x^2$, d'où $F(x)=\frac{x^3}3\ln x-\int\frac{x^2}3\,\dx=\frac{x^3}3\ln x-\frac{x^3}9$.
+
+[9.6] $f(x)=\frac1{x^2-1}$ \ sur $\left]1;+\infty\right[$
+Corrigé : Décomposons $f(x)$ en éléments simples : $f(x)=\frac12\of{\frac1{x-1}-\frac1{x+1}}$. Or $x-1$ et $x+1$ sont strictement positifs sur $\left]1;+\infty\right[$, donc $F(x)=\frac12\ln\frac{x-1}{x+1}$ convient.
+
+[9.7] $f(x)=\tan^2x$ \ sur $\left]-\frac\pi2;\frac\pi2\right[$
+Corrigé : L'astuce consiste à écrire $f(x)=(1+\tan^2x)-1$. On reconnaît la dérivée de la fonction $\tan$, donc $F(x)=\tan x-x$ convient.
+
+[9.8] $f(x)=\arctan x$ \ sur $\R$
+Corrigé : Nous pouvons écrire $\arctan x=1\times\arctan x$, puis on intègre par parties en primitivant $1$, d'où $F(x)=x\arctan x-\int\frac x{1+x^2}\,\dx=x\arctan x-\frac12\ln(1+x^2)$.
+
+[9.9] $f(x)=\frac1{x^2+2x+5}$ \ sur $\R$
+Corrigé : Le trinôme n'a pas de racine réelle, on le met donc sous forme canonique : $x^2+2x+5=(x+1)^2+2^2$. Ainsi $F(x)=\frac12\arctan\frac{x+1}2$ convient.
+
+[9.10] $f(x)=\e^{2x}\cos x$ \ sur $\R$
+Corrigé : Remarquons que $f(x)$ est la partie réelle de $\e^{(2+i)x}$. Or une primitive de $x\mapsto\e^{(2+i)x}$ est $x\mapsto\frac{\e^{(2+i)x}}{2+i}=\frac{2-i}5\,\e^{2x}(\cos x+i\sin x)$. En prenant la partie réelle, on obtient $F(x)=\frac{\e^{2x}}5(2\cos x+\sin x)$. (On peut aussi intégrer deux fois par parties, mais c'est plus long.)
+
+FIN DU LOT (90 calculs)
