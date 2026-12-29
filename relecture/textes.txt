@@ -206,7 +206,7 @@ module.exports = [
       essai: 'somme(2)', nom: 'somme', tests: [[2], [1], [0], [10]],
       c: [r`<p>Au départ, la somme ne contient que $u_0$, donc <code>s</code> vaut $2$. Il reste à ajouter $u_1$, $u_2$, …, $u_n$, ce qui fait $n$ termes : on écrit <code>range(n)</code>. À chaque passage, on calcule d’abord le terme suivant, puis on l’ajoute à la somme.</p>`, 'SOL', r`<p>On peut vérifier à la main pour $n=2$ : on a $u_1=2{,}6$ et $u_2=3{,}08$, d’où $S_2=2+2{,}6+3{,}08=7{,}68$.</p>`] },
     { t: 'Refroidissement d’un café', d: 2, g: 'completer',
-      q: r`<p>Un café est servi à $80\,^\circ\mathrm C$ dans une pièce à $20\,^\circ\mathrm C$. On note $T_n$ sa température, en degrés Celsius, au bout de $n$ minutes. On admet que $T_0=80$ et que, pour tout $n\in\mathbb N$, $T_{n+1}=0{,}9\,T_n+2$.</p><p>Compléter la fonction pour que <code>attente(L)</code> renvoie le plus petit entier $n$ tel que $T_n\leqslant L$, où $L$ est un réel strictement supérieur à $20$. Au bout de combien de minutes la température est-elle inférieure ou égale à $40\,^\circ\mathrm C$ ?</p>`,
+      q: r`<p>Un café est servi à $80\,{}^\circ\mathrm C$ dans une pièce à $20\,{}^\circ\mathrm C$. On note $T_n$ sa température, en degrés Celsius, au bout de $n$ minutes. On admet que $T_0=80$ et que, pour tout $n\in\mathbb N$, $T_{n+1}=0{,}9\,T_n+2$.</p><p>Compléter la fonction pour que <code>attente(L)</code> renvoie le plus petit entier $n$ tel que $T_n\leqslant L$, où $L$ est un réel strictement supérieur à $20$. Au bout de combien de minutes la température est-elle inférieure ou égale à $40\,{}^\circ\mathrm C$ ?</p>`,
       code: `def attente(L):
     t = ......
     n = 0
@@ -350,4 +350,106 @@ def balayage(p):
       c: [r`<p>À la sortie de la boucle, <code>x</code> est la première valeur pour laquelle $f(x)\geqslant0$. Or, à l’étape précédente, on avait $f(x-p)<0$, et $f$ est strictement croissante. Ainsi, la solution est comprise entre $x-p$ et $x$.</p>`, 'SOL', r`<p>Avec un pas de $0{,}1$, on obtient $0{,}6\leqslant\alpha\leqslant0{,}7$ (aux erreurs d’arrondi près). Avec un pas de $0{,}001$, il faut $683$ passages dans la boucle pour obtenir $0{,}682\leqslant\alpha\leqslant0{,}683$, alors que la dichotomie n’en demande que $10$ pour la même précision, d’où son intérêt.</p>`] }] }
 ];
 
-FIN
+
+3) PAGE SUR LA CONVEXITÉ (HTML et LaTeX)
+const T = String.raw`
+<p>Le carré de la moyenne de $1$ et $3$ vaut $4$, tandis que la moyenne de leurs carrés vaut $5$. Cette inégalité n'est pas propre à la fonction carré : nous allons voir qu'elle est vraie pour toutes les fonctions convexes, c'est-à-dire, géométriquement, celles dont la courbe est toujours en dessous de ses cordes.</p>
+<h2>La courbe et ses cordes</h2>
+<defn><p>Soit $I$ un intervalle de $\mathbb R$ et $f:I\longrightarrow\mathbb R$. On dit que $f$ est convexe sur $I$ si, pour tous $x,y\in I$ et tout $t\in[0\,;1]$,</p>
+$$f\bigl((1-t)x+ty\bigr)\leqslant(1-t)f(x)+tf(y).$$
+<p>On dit que $f$ est strictement convexe si l'inégalité est stricte dès que $x\neq y$ et $t\in\,]0\,;1[$.</p></defn>
+<p>Notons $A$ et $B$ les points de la courbe de $f$ d'abscisses $x$ et $y$. Lorsque $t$ parcourt $[0\,;1]$, le point de coordonnées $\bigl((1-t)x+ty\,;(1-t)f(x)+tf(y)\bigr)$ parcourt le segment $[AB]$. Autrement dit, l'inégalité signifie que la courbe est en dessous de la corde entre $A$ et $B$.</p>
+<ex><p>Les fonctions $x\mapsto x^2$ et $x\mapsto\mathrm e^x$ sont strictement convexes sur $\mathbb R$. En effet, la dérivée de chacune est strictement croissante sur $\mathbb R$.</p></ex>
+<h2>L'inégalité de Jensen</h2>
+<thm n="inégalité de Jensen"><p>Soit $f$ une fonction convexe sur un intervalle $I$. Soient $n\geqslant1$, $x_1,\ldots,x_n\in I$ et $\lambda_1,\ldots,\lambda_n$ des réels positifs ou nuls tels que $\displaystyle\sum_{i=1}^n\lambda_i=1$. Alors</p>
+$$f\left(\sum_{i=1}^n\lambda_i x_i\right)\leqslant\sum_{i=1}^n\lambda_i f(x_i).$$</thm>
+<p>Les coefficients $\lambda_i$ sont appelés les poids. On remarque que, pour $n=2$, on retrouve la définition de la convexité. Par ailleurs, si tous les poids sont égaux à $\dfrac1n$, l'inégalité devient</p>
+$$f\left(\frac{x_1+\cdots+x_n}{n}\right)\leqslant\frac{f(x_1)+\cdots+f(x_n)}{n}.$$
+<p>Sur la figure, on considère quatre points $A_i$ de coordonnées $(x_i\,;f(x_i))$. Leur barycentre $G$, affecté des poids $\lambda_i$, et le point $M$ de la courbe de même abscisse ont pour coordonnées</p>
+$$G\left(\sum_{i=1}^4\lambda_i x_i\,;\sum_{i=1}^4\lambda_i f(x_i)\right)\quad\text{et}\quad M\left(\sum_{i=1}^4\lambda_i x_i\,;f\left(\sum_{i=1}^4\lambda_i x_i\right)\right).$$
+[FIGURE]
+<p>Lorsqu’il n’y a que deux poids non nuls, le point $G$ appartient à la corde qui joint les deux points correspondants. Le cas où $G=M$ est étudié dans la partie III.</p>
+<p><b>Démonstration.</b> Montrons l'inégalité par récurrence sur $n$.</p>
+<p>Pour $n=1$, on a $\lambda_1=1$, donc l'inégalité est une égalité.</p>
+<p>Soit $n\geqslant1$. Supposons le résultat vrai pour $n$ points et montrons-le pour $n+1$ points. Posons $s=\lambda_1+\cdots+\lambda_n=1-\lambda_{n+1}$.</p>
+<p>Si $s=0$, alors $\lambda_{n+1}=1$ et le résultat est immédiat. Sinon, posons</p>
+$$y=\sum_{i=1}^n\frac{\lambda_i}{s}x_i.$$
+<p>Les coefficients $\dfrac{\lambda_i}{s}$ sont positifs ou nuls et de somme $1$. Ainsi, $y$ est compris entre le plus petit et le plus grand des $x_i$ pour $1\leqslant i\leqslant n$, donc $y\in I$. D'après l'hypothèse de récurrence,</p>
+$$f(y)\leqslant\sum_{i=1}^n\frac{\lambda_i}{s}f(x_i).$$
+<p>Or, par convexité de $f$,</p>
+$$\begin{aligned}f\left(\sum_{i=1}^{n+1}\lambda_i x_i\right)&=f(sy+\lambda_{n+1}x_{n+1})\\&\leqslant sf(y)+\lambda_{n+1}f(x_{n+1})\\&\leqslant\sum_{i=1}^{n+1}\lambda_i f(x_i).\end{aligned}$$
+<p>La propriété est donc vraie au rang $n+1$, d'où le résultat par récurrence.</p>
+<h2>Le cas d'égalité</h2>
+<prop><p>Si $f$ est strictement convexe, il y a égalité dans l'inégalité de Jensen si et seulement si tous les $x_i$ associés à des poids strictement positifs sont égaux.</p></prop>
+<preuve><p> Si ces $x_i$ sont tous égaux à un même réel $a$, les deux membres de l'inégalité valent $f(a)$.</p>
+<p>Réciproquement, supposons que deux points distincts soient affectés de poids strictement positifs. Quitte à renuméroter les points, on peut supposer que $x_1\neq x_2$, $\lambda_1>0$ et $\lambda_2>0$. Posons</p>
+$$s=\lambda_1+\lambda_2\qquad\text{et}\qquad y=\frac{\lambda_1x_1+\lambda_2x_2}{s}.$$
+<p>Par stricte convexité de $f$,</p>
+$$sf(y)\lt\lambda_1f(x_1)+\lambda_2f(x_2).$$
+<p>Appliquons l'inégalité de Jensen aux $n-1$ points $y,x_3,\ldots,x_n$, affectés des poids $s,\lambda_3,\ldots,\lambda_n$. On obtient</p>
+$$\begin{aligned}f\left(\sum_{i=1}^n\lambda_i x_i\right)&\leqslant sf(y)+\sum_{i=3}^n\lambda_i f(x_i)\\&\lt\sum_{i=1}^n\lambda_i f(x_i).\end{aligned}$$
+<p>L'inégalité est donc stricte, ce qui prouve le résultat annoncé.</p></preuve>
+<h2>L'inégalité arithmético-géométrique</h2>
+<prop><p>Soient $a_1,\ldots,a_n$ des réels strictement positifs et $\lambda_1,\ldots,\lambda_n$ des poids positifs ou nuls de somme $1$. Alors</p>
+$$\prod_{i=1}^n a_i^{\lambda_i}\leqslant\sum_{i=1}^n\lambda_i a_i.$$<p>Il y a égalité si et seulement si tous les $a_i$ de poids non nul sont égaux.</p></prop>
+<preuve><p> La fonction $x\mapsto-\ln x$ est strictement convexe sur $]0\,;+\infty[$, car sa dérivée seconde vaut $\dfrac1{x^2}$. D'après l'inégalité de Jensen,</p>
+$$-\ln\left(\sum_{i=1}^n\lambda_i a_i\right)\leqslant-\sum_{i=1}^n\lambda_i\ln a_i.$$
+<p>On change les signes, puis on compose par la fonction exponentielle, qui est croissante. Il vient</p>
+$$\sum_{i=1}^n\lambda_i a_i\geqslant\exp\left(\sum_{i=1}^n\lambda_i\ln a_i\right)=\prod_{i=1}^n a_i^{\lambda_i}.$$
+<p>Le cas d'égalité est celui de l'inégalité de Jensen pour une fonction strictement convexe.</p></preuve>
+<rem><p>L'inégalité reste vraie si certains $a_i$ sont nuls, à condition de ne faire figurer dans le produit que les facteurs de poids strictement positif. En effet, si l'un de ces facteurs est nul, le produit est nul et la somme est positive ou nulle. Le cas d'égalité reste le même.</p></rem>
+<p>En particulier, avec des poids tous égaux à $\dfrac1n$, on obtient la majoration de la moyenne géométrique par la moyenne arithmétique :</p>
+$$\sqrt[n]{a_1\cdots a_n}\leqslant\frac{a_1+\cdots+a_n}{n}.$$
+<p>Pour deux nombres, c'est l'inégalité $\sqrt{ab}\leqslant\dfrac{a+b}{2}$, que l'on peut aussi déduire de $(\sqrt a-\sqrt b)^2\geqslant0$.</p>
+<h2>L'inégalité de Young</h2>
+<prop><p>Soient $p,q>1$ tels que $\dfrac1p+\dfrac1q=1$. On dit que $p$ et $q$ sont des exposants conjugués. Pour tous réels $a,b\geqslant0$, on a</p>
+$$ab\leqslant\frac{a^p}{p}+\frac{b^q}{q}.$$<p>Il y a égalité si et seulement si $a^p=b^q$.</p></prop>
+<preuve><p> Appliquons l'inégalité arithmético-géométrique aux deux nombres $a^p$ et $b^q$, avec les poids $\dfrac1p$ et $\dfrac1q$ :</p>
+$$ab=(a^p)^{1/p}(b^q)^{1/q}\leqslant\frac{a^p}{p}+\frac{b^q}{q}.$$<p>D'après le cas d'égalité précédent, il y a égalité si et seulement si $a^p=b^q$.</p></preuve>
+<h2>L'inégalité de Hölder</h2>
+<thm n="inégalité de Hölder"><p>Soient $p,q>1$ tels que $\dfrac1p+\dfrac1q=1$. Pour toutes familles de réels $a_1,\ldots,a_n$ et $b_1,\ldots,b_n$, avec $n\geqslant1$,</p>
+$$\sum_{i=1}^n|a_i b_i|\leqslant\left(\sum_{i=1}^n|a_i|^p\right)^{1/p}\left(\sum_{i=1}^n|b_i|^q\right)^{1/q}.$$</thm>
+<preuve><p> Posons</p>
+$$A=\left(\sum_{i=1}^n|a_i|^p\right)^{1/p}\qquad\text{et}\qquad B=\left(\sum_{i=1}^n|b_i|^q\right)^{1/q}.$$
+<p>Si $A=0$ ou $B=0$, les deux membres sont nuls. On suppose donc que $A$ et $B$ sont strictement positifs.</p>
+<p>Pour tout $i\in\{1,\ldots,n\}$, l'inégalité de Young donne</p>
+$$\frac{|a_i b_i|}{AB}\leqslant\frac{|a_i|^p}{pA^p}+\frac{|b_i|^q}{qB^q}.$$
+<p>En sommant ces inégalités, on obtient</p>
+$$\frac1{AB}\sum_{i=1}^n|a_i b_i|\leqslant\frac1p+\frac1q=1,$$
+<p>d'où le résultat, en multipliant par $AB$.</p></preuve>
+<rem><p>Pour $p=q=2$, on retrouve l'inégalité de Cauchy-Schwarz, puisque</p>
+$$\left|\sum_{i=1}^n a_i b_i\right|\leqslant\sum_{i=1}^n|a_i b_i|\leqslant\sqrt{\sum_{i=1}^n a_i^2}\sqrt{\sum_{i=1}^n b_i^2}.$$</rem>
+<h2>La convexité en probabilités</h2>
+<application><p>Soit $X$ une variable aléatoire prenant un nombre fini de valeurs $x_1,\ldots,x_n$ dans un intervalle $I$. En appliquant l'inégalité de Jensen à une fonction $f$ convexe sur $I$, avec les poids $\lambda_i=P(X=x_i)$, on obtient</p>
+$$f\bigl(E(X)\bigr)\leqslant E\bigl(f(X)\bigr).$$</application>
+<rem><p>Cette inégalité reste vraie pour des variables aléatoires plus générales, notamment lorsque $f$ est convexe sur $\mathbb R$ et que $X$ et $f(X)$ sont intégrables.</p></rem>
+<h2>Exercices</h2>
+<exo>Soient $x_1,\ldots,x_n$ des réels et $\lambda_1,\ldots,\lambda_n$ des poids positifs ou nuls de somme $1$. On pose $m=\displaystyle\sum_{i=1}^n\lambda_i x_i$. Montrer que, pour la fonction carré, l'écart entre les deux membres de l'inégalité de Jensen vaut</p>
+$$\sum_{i=1}^n\lambda_i x_i^2-m^2=\sum_{i=1}^n\lambda_i(x_i-m)^2.$$
+<p>En déduire le cas d'égalité.</p>
+<corrige><p>En développant,</p>
+$$\begin{aligned}\sum_{i=1}^n\lambda_i(x_i-m)^2&=\sum_{i=1}^n\lambda_i x_i^2-2m\sum_{i=1}^n\lambda_i x_i+m^2\sum_{i=1}^n\lambda_i\\&=\sum_{i=1}^n\lambda_i x_i^2-2m^2+m^2\\&=\sum_{i=1}^n\lambda_i x_i^2-m^2.\end{aligned}$$
+<p>Or chaque terme $\lambda_i(x_i-m)^2$ est positif ou nul. La somme est donc nulle si et seulement si chaque terme est nul, c'est-à-dire si et seulement si $x_i=m$ pour tout indice $i$ tel que $\lambda_i>0$.</p></corrige>
+<exo>Sans dériver, déterminer le maximum de la fonction $x\mapsto x^2(1-x)^3$ sur $[0\,;1]$, ainsi que le point où il est atteint.</p>
+<corrige><p>Soit $x\in[0\,;1]$. Appliquons l'inégalité arithmético-géométrique aux nombres $\dfrac{5x}{2}$ et $\dfrac{5(1-x)}{3}$, avec les poids $\dfrac25$ et $\dfrac35$. On obtient</p>
+$$\left(\frac{5x}{2}\right)^{2/5}\left(\frac{5(1-x)}3\right)^{3/5}\leqslant x+(1-x)=1.$$
+<p>En élevant à la puissance $5$, il vient</p>
+$$x^2(1-x)^3\leqslant\left(\frac25\right)^2\left(\frac35\right)^3=\frac{108}{3125}.$$
+<p>Il y a égalité si et seulement si $\dfrac{5x}{2}=\dfrac{5(1-x)}3$, c'est-à-dire si et seulement si $x=\dfrac25$. Le maximum vaut donc $\dfrac{108}{3125}$ et il est atteint uniquement en $\dfrac25$.</p></corrige>
+<exo>Soit $p>1$. À l'aide de l'inégalité de Hölder, montrer que, pour toutes familles de réels $a_1,\ldots,a_n$ et $b_1,\ldots,b_n$,</p>
+$$\left(\sum_{i=1}^n|a_i+b_i|^p\right)^{1/p}\leqslant\left(\sum_{i=1}^n|a_i|^p\right)^{1/p}+\left(\sum_{i=1}^n|b_i|^p\right)^{1/p}.$$
+<corrige><p>Posons $q=\dfrac{p}{p-1}$ et $S=\displaystyle\sum_{i=1}^n|a_i+b_i|^p$. Si $S=0$, l'inégalité est immédiate. On suppose donc que $S>0$.</p>
+<p>D'après l'inégalité triangulaire dans $\mathbb R$,</p>
+$$\begin{aligned}S&=\sum_{i=1}^n|a_i+b_i|\,|a_i+b_i|^{p-1}\\&\leqslant\sum_{i=1}^n|a_i|\,|a_i+b_i|^{p-1}+\sum_{i=1}^n|b_i|\,|a_i+b_i|^{p-1}.\end{aligned}$$
+<p>Or $(p-1)q=p$. En appliquant l'inégalité de Hölder à chacune des deux sommes, on obtient</p>
+$$S\leqslant\left(\sum_{i=1}^n|a_i|^p\right)^{1/p}S^{1/q}+\left(\sum_{i=1}^n|b_i|^p\right)^{1/p}S^{1/q}.$$
+<p>Comme $S>0$ et $1-\dfrac1q=\dfrac1p$, il suffit de diviser par $S^{1/q}$ pour obtenir l'inégalité voulue.</p></corrige>`;
+module.exports = { url: 'cpge/convexite/', titre: 'La convexité et l’inégalité de Jensen', desc: 'Fonctions convexes et inégalité de Jensen en prépa : démonstration, cas d’égalité, inégalités arithmético-géométrique, de Young et de Hölder, figure et exercices corrigés.', T };
+
+4) AUTOMATISMES, corrigés modifiés
+- Calculer 25 % d'un nombre : « Prendre 25 % d’un nombre revient à en prendre le quart, donc à le diviser par 4. »
+- 75 % : « Prendre 75 % d’un nombre revient à en prendre les trois quarts : on le divise par 4, puis on multiplie par 3. »
+- « Dans un lycée, 120 élèves étudient l'espagnol, ce qui représente 50 % des élèves. Combien y a-t-il d'élèves ? » : « On sait que 50 % des élèves représentent la moitié de l’effectif : on calcule donc 2 × 120. »
+- « Multiplier par 0,5 revient à prendre la moitié, donc à diviser par 2. » ; « Multiplier par 0,25 revient à prendre le quart, donc à diviser par 4. »
+
+FIN DU LOT
