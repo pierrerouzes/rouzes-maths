@@ -162,3 +162,5 @@ details:not([open]) .ou,details[open] .fe{display:none}
 .etr{display:none}
 @media(max-width:860px){.duo:has(#sea){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.lar{display:none}.etr{display:block}.cor{padding-left:12px}.cor .m,.cx .exc details .m{font-size:17px}.cor .tsi,.cx .exc details .tsi{font-size:14px}}
+/* formule importante centrée */
+.txa .ctr .m,.txa .ctr .katex-display,.txa .ctr .katex-display>.katex{text-align:center}
